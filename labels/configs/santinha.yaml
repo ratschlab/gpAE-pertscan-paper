@@ -1,0 +1,38 @@
+# Labels of the Santinha screen: 8 detected of 84 tested pairs, in three cell types.
+# Input: santinha_label_input.h5ad from data_prep/santinha/ (log-normalised).
+#
+# These labels were made with an earlier implementation of the same test. At these settings
+# pertscan makes the same 8 calls; the q-values differ slightly because the two implementations
+# draw different permutations. Unlike the other screens, Santinha used no gene-level s0, at least
+# 75 cells per pair, and kept each perturbation's own target gene (excluding it changes no call).
+#
+#   pertscan run --config labels/configs/santinha.yaml
+data:
+  h5ad: santinha_label_input.h5ad
+  already_normalized: true
+columns:
+  cell_type: cell_types_broad
+  perturbation: perturbation
+  control: control
+cell_types:
+  - "Deep_layer_neurons"
+  - "Interneurons"
+  - "Supp_layer_neurons"
+params:
+  top_n_features: 100
+  gene_s0_percentile: null
+  s0_percentile: 5
+  control_in_shuffle: true
+  strata_column: null
+  exclude_target_gene: false
+  signed_selection: false
+  min_cells_per_perturbation: 75
+  min_cells_per_pert_per_ct: 75
+  n_reps: 1000
+  n_jobs: -1
+  low_memory: false
+  block_size: 8192
+output:
+  stats_dir: ./results/labels/santinha/stats
+  significance_dir: ./results/labels/santinha/significance
+  file_prefix: ""

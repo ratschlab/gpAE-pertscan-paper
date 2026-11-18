@@ -1,0 +1,55 @@
+# The main environment: data preparation, labels, training (gpAE), scVI, ContrastiveVI, PCA,
+# Mixscape, the E-test, scoring and the analyses.
+#
+#     conda env create -f environments/main.yml
+#     conda activate gpae-pertscan-paper
+#
+# Python 3.10 and the package versions of the environment the paper's runs used. These are the
+# pins of gpAE's and pertscan's environment.yml plus the versions recorded in the run
+# environment. torch 2.5.1's Linux wheels include CUDA 12.4. scvi-tools is pinned because gpAE's
+# NB-VAE backbone calls scvi-tools internals. numpy is pinned because pertscan's simulator
+# reproduces a seed only within one numpy version.
+#
+# gpAE and pertscan (version 0.1.0 each) are installed from their repositories.
+name: gpae-pertscan-paper
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # numerics and single-cell data
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.15.2
+      - scikit-learn==1.6.1
+      - statsmodels==0.14.6
+      - numba==0.63.1
+      - anndata==0.11.3
+      - scanpy==1.11.5
+      - h5py==3.9.0
+      - pyarrow==23.0.1
+      - pyyaml==6.0.3
+      - joblib==1.5.3
+      - tqdm==4.67.1
+      # models: gpAE, scVI, ContrastiveVI
+      - torch==2.5.1
+      - lightning==2.6.1
+      - scvi-tools==1.3.3
+      - jax==0.6.2
+      - jaxlib==0.6.2
+      - numpyro==0.19.0
+      - pyro-ppl==1.9.1
+      - hydra-core==1.3.2
+      - omegaconf==2.3.0
+      - wandb==0.19.7
+      # scoring and analyses
+      - dcor==0.7
+      - umap-learn==0.5.7
+      - matplotlib==3.9.1
+      - seaborn==0.13.2
+      # baselines: Mixscape and the scPerturb E-test
+      - pertpy==0.10.0
+      - scperturb==0.1.0
+      # the two method packages; they will be pinned to their release tags at publication
+      - "gpAE @ git+https://github.com/ratschlab/gpAE-release.git"
+      - "pertscan @ git+https://github.com/ratschlab/pertscan-release.git"

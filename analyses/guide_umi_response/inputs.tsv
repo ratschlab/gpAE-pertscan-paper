@@ -1,0 +1,10 @@
+path	bytes	md5
+analyses/guide_umi_response/guide_umi/guide_cols_santinha.csv.gz	1021688	3c6f49afc1e2235f9d0e3501be5f1e69
+analyses/guide_umi_response/guide_umi/guide_cols_shi.csv.gz	13744510	aca8b82f0885123dcfb1c175449343bb
+analyses/posterior_response/response_score/santinha/arrays.npz	892605	89c2be9b76380b91710cfa679aa75dd1
+analyses/posterior_response/response_score/santinha/cells.csv.gz	1864366	e86b466bd69e318b474294a9e92cb98d
+analyses/posterior_response/response_score/shi/arrays.npz	47109814	4fb768d8d62a9887ee9503cd81028f68
+analyses/posterior_response/response_score/shi/cells.csv.gz	42349488	2f53f8cec2c2859feec1a13be2f11c22
+labels/tables/santinha/tiers.csv	6468	b37cb5c91c91b49cff3e3af80bac831e
+labels/tables/santinha/validated_pairs.csv	2168	8ed71272e39f1068f5c7cce6aa1717bd
+labels/tables/shi/tiers.csv	442212	73699a1e28628c134c8ba2c36c34918f

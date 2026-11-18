@@ -1,0 +1,5 @@
+# Files of the data deposit (see labels/tables/README.md)
+santinha/arrayed_truth.csv
+santinha/gene_tests/
+replogle_genome_wide/wilcoxon_per_arm.tsv
+replogle_genome_wide/stats/sam_fdr_df.tsv

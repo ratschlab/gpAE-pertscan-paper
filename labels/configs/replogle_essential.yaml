@@ -1,0 +1,38 @@
+# Labels of the Replogle essential screen (K562, day 6): 1,448 detected of 1,957 tested pairs, in
+# one partition (1,197 detected of the 1,605 pairs the benchmarks use). 46 of the perturbations are
+# non-targeting guide elements kept out of the control pool, which should have no effect; 2 of them
+# are detected. Input: replogle_essential_label_input.h5ad from data_prep/replogle_essential/
+# (log-normalised, up to 1,000 control cells). The genes listed in
+# replogle_essential_excluded_genes.tsv (from the same step) are left out of the listed
+# perturbations' features: the nearest gene that CRISPRi silenced together with each target, and two
+# second gene models of a target.
+#
+#   pertscan run --config labels/configs/replogle_essential.yaml --write-master
+data:
+  h5ad: replogle_essential_label_input.h5ad
+  already_normalized: true
+columns:
+  cell_type: cell_type
+  perturbation: perturbation
+  control: control
+cell_types:
+  - "K562"
+params:
+  top_n_features: 100
+  gene_s0_percentile: 5
+  s0_percentile: 5
+  control_in_shuffle: true
+  strata_column: null
+  exclude_target_gene: true
+  signed_selection: false
+  min_cells_per_perturbation: 40
+  min_cells_per_pert_per_ct: 40
+  n_reps: 1000
+  n_jobs: -1
+  low_memory: false
+  block_size: 8192
+  exclude_genes_tsv: replogle_essential_excluded_genes.tsv
+output:
+  stats_dir: ./results/labels/replogle_essential/stats
+  significance_dir: ./results/labels/replogle_essential/significance
+  file_prefix: ""

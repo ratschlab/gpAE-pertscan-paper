@@ -1,0 +1,80 @@
+# gpAE-pertscan-paper
+
+The code behind the paper *Perturbation-specific gene prioritization improves effect detection
+and representation learning for heterogeneous CRISPR screens* (Hugi et al., 2026).
+
+The paper's two methods are separate packages.
+- **[gpAE](https://github.com/ratschlab/gpAE-release)** is the gene-prioritized autoencoder.
+- **[pertscan](https://github.com/ratschlab/pertscan-release)** labels each perturbation as having a
+  detectable effect or not.
+
+## Layout
+
+| folder | what it holds |
+|---|---|
+| [`data_prep/`](data_prep/) | building the analysed datasets from public data |
+| [`labels/`](labels/) | the pertscan labels, the effect-size tiers and the DEG counts |
+| [`training/`](training/) | the configurations of the gpAE, NB-VAE, CRPS and MSE-AE models |
+| [`baselines/`](baselines/) | scVI, contrastiveVI, contrastiveVI+, PCA, the foundation models, Mixscape and the E-test |
+| [`scoring/`](scoring/) | the scoring of latent spaces and reconstructions |
+| [`analyses/`](analyses/) | one folder per analysis, each with a `summarise.py` that writes the numbers of its figures and tables |
+| [`environments/`](environments/) | the software environments |
+| [`scripts/`](scripts/) | `fetch_data.py`, which downloads the data deposit |
+
+Each folder has a short README. [`analyses/README.md`](analyses/README.md) lists every figure
+panel and table of the paper with the folder that computes it. The Methods of the paper give the
+settings.
+
+## Installation
+
+```bash
+git clone https://github.com/ratschlab/gpAE-pertscan-paper.git
+cd gpAE-pertscan-paper
+conda env create -f environments/main.yml
+conda activate gpae-pertscan-paper
+```
+
+contrastiveVI+ and the foundation models need their own environments, which
+[`environments/`](environments/README.md) describes.
+
+## Data
+
+The five datasets are public, and [`data_prep/`](data_prep/) says where each comes from. The data
+deposit on Zenodo (DOI to be added) holds what the analyses read: the per-pair scores, the
+intermediate tables and the larger label files. It also holds the simulated screens.
+
+```bash
+python scripts/fetch_data.py --out data/                          # all analyses, about 0.95 GB
+python scripts/fetch_data.py --out data/ --only latent_benchmark  # one analysis
+python scripts/fetch_data.py --out data/ --only screens           # the simulated screens, 5.7 GB
+```
+
+## Running an analysis
+
+Each analysis runs on a laptop from the deposit, for example the latent-space benchmark of Fig. 4:
+
+```bash
+python -m analyses.latent_benchmark.summarise --inputs data/ --out-dir results/latent_benchmark
+```
+
+## The pipeline
+
+1. [`data_prep/`](data_prep/) builds the object pertscan labels and the object the models train on.
+2. [`labels/`](labels/) runs pertscan and assigns the effect-size tiers.
+3. [`training/`](training/) and [`baselines/`](baselines/) train gpAE and the other methods.
+4. [`scoring/`](scoring/) scores every latent space against the labels and every reconstruction.
+5. [`analyses/`](analyses/) computes the numbers behind each figure and table.
+
+Steps 1 to 4 need a GPU and, for the largest datasets, a computing cluster.
+
+## Citation
+
+If you use this code, please cite:
+
+> Hugi, F. et al. *Perturbation-specific gene prioritization improves effect detection and
+> representation learning for heterogeneous CRISPR screens.* (2026). Reference to be completed
+> when the preprint is available.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

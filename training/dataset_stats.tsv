@@ -1,0 +1,6 @@
+dataset	n_cells	n_genes	n_cell_types	n_perturbations_per_cell_type	n_pairs	median_cells_per_pair	n_control_cells	pairs_per_cell_type	min_cells_per_pair	note
+shi	750644	11727	3	1764	5293	130	2773	1713;1604;1976	76	-
+santinha	39081	6968	3	28	84	462	2155	28;28;28	76	n_cells counts the cells of the three cell types before pairs with fewer than 76 cells are dropped; the model-input file holds the 38,941 cells that remain
+frangieh	111805	9562	3	210	630	168	3000	193;224;213	76	-
+replogle_essential	281303	8550	1	1605	1605	146	1000	1605	76	-
+replogle_genome_wide	1894175	8235	1	8916	8916	192	1000	8916	76	-

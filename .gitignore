@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.egg-info/
+build/
+dist/
+
+# Data and results live outside the repository. Scripts write where you point them.
+*.h5ad
+*.h5
+*.loom
+*.npz
+results/
+data/
+outputs/
+logs/
+.hydra/

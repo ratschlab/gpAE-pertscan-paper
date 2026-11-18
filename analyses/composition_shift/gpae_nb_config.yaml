@@ -1,0 +1,109 @@
+# @package _global_
+# gpAE-NB on the composition-shift object (Fig. 5d, Extended Data Fig. 5e), trained with seeds 42, 1
+# and 2. Every key and value is that of the paper's runs except the data paths, which you fill in,
+# the object's file name and the run names (names enter no seed).
+#
+# It is the paper's Santinha gpAE-NB config (the final recipe: one UMI-weighted training stage, no
+# refinement, a per-pair cap of 100) with the data wiring of the composition-shift object and only
+# the dataset-dependent values that `gpAE init --recipe paper --backbone nb_vae` derives for it:
+#   8,577 cells -> one scVI budget = 400 epochs = 7,000 steps; 3,000 + 3 x 7,000 = 24,000 steps in
+#   the one training stage; unweighted.n_iters 24,000; beta_kl 1.0 (min(1, 20,000 / N));
+#   kl_warmup_iters 900 (0.3 x 3,000);
+#   50 pseudo-perturbations in one cell type -> bonferroni_alpha 1/50 = 0.02, hill_n
+#   round(4 + log10 50) = 6;
+#   median 150 cells per arm < 200 -> variance_moderation s0, se_moderation_quantile 0.05.
+# Everything else (architecture, KL form, optimiser, classifier, cap 100, clf_tau 0, at least 76
+# cells per pair, the classifier input scale, logging) is the Santinha config. The UMI weight
+# (umi_rank_z) is 0 for every cell, so the iteration-1 UMI-weighted Welch is the plain Welch.
+#
+# Use: copy this file to <runs>/conf/experiment/santinha_composition_shift_gpae_nb.yaml (gpAE
+# finds an experiment under conf/experiment/ of the folder it runs in); the folder README gives
+# the training command.
+experiment_name: "santinha_composition_shift_gpae_nb"
+
+data:
+  # fill in: the object of build_dataset.py and its folder
+  raw_path: /path/to/composition_shift/object/santinha_composition_shift.h5ad
+  processed_dir: /path/to/composition_shift/object
+  processed_file_name: "santinha_composition_shift.h5ad"
+  u_column: 'umi_rank_z'
+  guide_column: 'guide_id'
+  perturbation_column: 'perturbation'
+
+task_name: "santinha_composition_shift_gpae_nb"
+
+use_all_as_train: true
+
+logger:
+  wandb_config:
+    name: "santinha_composition_shift_gpae_nb"
+    job_type: "composition_shift"
+
+cell_types_of_interest:
+  - 'cortical_neuronal'
+
+cell_type_column: "cortical_neuronal"
+control_condition: "control"
+
+model:
+  backbone: nb_vae
+  latent_dim: 50
+  hidden_units: [512, 512]
+  n_layers: 2
+  likelihood: "nb"
+  dispersion: "gene"
+  dropout: 0.1
+  counts_layer: "counts"
+  beta_kl: 1.0
+  kl_warmup_iters: 900
+
+optimizer:
+  lr: 1e-3
+
+probe:
+  init_pi: 0.9
+  clf_iters: 7000
+  weight_decay: 5e-4
+  lr: 1e-4
+  hidden: [16]
+  dropout: 0.5
+  ctrl_mean_r_threshold: 0.15
+  ctrl_weight_mode: "r_matched"
+  max_outer_iters: 1
+  welch_gamma: 1.0
+  variance_moderation: "s0"
+  se_moderation_quantile: 0.05
+  mask_weight: 1000
+  clf_tau: 0.0
+  cap_per_category: 100
+  bonferroni_alpha_r: 0.02
+  bonferroni_alpha_u: 0.02
+  oof_k_folds: 3
+  hill_n: 6.0
+  hill_B_max: null
+  min_cells_per_ctpert: 76
+  clf_input_scale:
+    enabled: true
+    target_std: 0.03
+
+batch_size: 512
+
+train_params:
+  quantile_depth: 5
+  reconstruction: 'sample'
+  init_ae_iters: 24000
+  cont_ae_iters: 0
+  eval_freq: 1000
+  logs_freq: 500
+  cache_freq: 2000
+  logs_freq_heavy: 1000
+
+unweighted:
+  n_iters: 24000
+  reconstruct: false
+
+perturbations_of_interest: null
+
+features: 'all'
+
+weighted_features: null

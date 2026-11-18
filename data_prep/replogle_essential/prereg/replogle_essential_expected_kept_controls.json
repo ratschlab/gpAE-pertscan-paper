@@ -1,0 +1,37 @@
+{
+ "stem": "replogle2022_K562_essential_nullelem",
+ "created": "2026-10-03 14:31:42 CEST",
+ "purpose": "the expected 1,000 kept controls, pre-registered so that the build (03_null_arms_cap_controls.py build --expect-kept-controls) byte-compares its draw against it",
+ "method": "cap_controls(): control-pool cells of the pinned split in file order, numpy default_rng(0).choice(rows, 1000, replace=False), cell type 'K562'; columns ['cell_type', 'base_row', 'guide_id', 'gem_group'] (= build's _ctrl1000_kept_controls.tsv minus obs_name; base_row = deposit row, 02 keeps every row in order)",
+ "produced_by": {
+  "python": "3.10.14",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3"
+ },
+ "inputs": {
+  "K562_essential.obs.pkl": "9c968275ab0291b34775a9ed2fbc135b",
+  "replogle2022_K562_essential_nullelem_element_split.tsv": "dd9e7913101711b5fb8d44145a41414f"
+ },
+ "counts": {
+  "pool_cells": 5527,
+  "kept": 1000,
+  "n_controls_before_after": [
+   {
+    "K562": 5527
+   },
+   {
+    "K562": 1000
+   }
+  ],
+  "pool_elements_represented": 49,
+  "per_element_min_median_max": [
+   4,
+   19.0,
+   47
+  ]
+ },
+ "tsv": {
+  "name": "replogle2022_K562_essential_nullelem_expected_kept_controls.tsv",
+  "md5": "fbfb7edc009d303dade956d992aee0c3"
+ }
+}

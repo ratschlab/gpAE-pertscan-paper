@@ -1,0 +1,13 @@
+dataset	variant	epochs_run	n_fit	source
+shi	auto	11	675580	the training log of the run (epochs run; cells fitted = ceil(0.9 x 750,644), the 90/10 split of scVI)
+shi	matched	20	675580	the training log of the run (--max-epochs round(27,000 x 512 / (0.9 x 750,644)) = 20)
+shi	es	400	675580	the training log of the run (at most 400 epochs, early stopping did not stop it earlier)
+frangieh	auto	72	100625	the training log of the run (scVI default, round(20,000 / 111,805 x 400) = 72)
+frangieh	matched	275	100625	the training log of the run (--max-epochs round(54,000 x 512 / (0.9 x 111,805)) = 275)
+frangieh	es	400	100625	the training log of the run (at most 400 epochs)
+replogle_essential	auto	28	253173	the training log of the run (scVI default, round(20,000 / 281,303 x 400) = 28)
+replogle_essential	matched	81	253173	the training log of the run (--max-epochs round(40,000 x 512 / (0.9 x 281,303)) = 81)
+replogle_essential	es	400	253173	the training log of the run (at most 400 epochs)
+replogle_genome_wide	auto	4	1704758	the training log of the run (scVI default, round(20,000 / 1,894,175 x 400) = 4)
+replogle_genome_wide	matched	8	1704758	the training log of the run (--max-epochs round(27,000 x 512 / (0.9 x 1,894,175)) = 8)
+replogle_genome_wide	es	400	1704758	the training log of the run: "training done. epochs actually run = 400"

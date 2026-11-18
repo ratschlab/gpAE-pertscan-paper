@@ -1,0 +1,91 @@
+# @package _global_
+# NB-VAE backbone on the simulated screens. With `gpAE train --unweighted` it trains the NB-VAE of
+# Fig. 3b,c (one segment of unweighted.n_iters = 38,000 steps) and, with oracle gene weights, the
+# oracle. Without --unweighted it trains the refinement loop at gene-weight cap 50 without sampling
+# boosts (a check that no figure draws).
+# Set data.raw_path and data.processed_dir to the screen on the command line (README.md).
+experiment_name: "simulated_screens_nbvae"
+data:
+  raw_path: ???
+  processed_dir: ???
+  processed_file_name: "prepared.h5ad"
+  u_column: 'umi_rank_z'
+  guide_column: 'guide'
+  perturbation_column: 'sim_pert'
+
+task_name: "simulated_screens_nbvae"
+use_all_as_train: true
+
+logger:
+  wandb_config:
+    name: "simulated_screens_nbvae"
+    job_type: "simulated_screens_nbvae"
+cell_types_of_interest:
+  - 'sim'
+
+cell_type_column: "predicted_group"
+control_condition: "Non_target"
+
+model:
+  backbone: nb_vae
+  latent_dim: 50
+  hidden_units: [512, 512]
+  n_layers: 2
+  likelihood: "nb"
+  dispersion: "gene"
+  dropout: 0.1
+  counts_layer: "counts"
+  beta_kl: 0.845
+  kl_warmup_iters: 1800
+
+optimizer:
+  lr: 1e-3
+
+probe:
+  init_pi: 0.9
+  clf_iters: 7000
+  weight_decay: 5e-4
+  lr: 1e-4
+  hidden: [16]
+  dropout: 0.5
+  ctrl_mean_r_threshold: 0.15
+  ctrl_weight_mode: "r_matched"
+  max_outer_iters: 3
+  welch_gamma: 1.0
+  variance_moderation: "s0"
+  se_moderation_quantile: 0.05
+  mask_weight: 1000
+  clf_tau: 0.0
+  cap_per_category: 50
+  bonferroni_alpha_r: 0.007751937984496124
+  bonferroni_alpha_u: 0.007751937984496124
+  oof_k_folds: 3
+  hill_n: 6.0
+  hill_B_max: null
+  min_cells_per_ctpert: 25
+  clf_input_scale:
+    enabled: true
+    target_std: 0.03
+
+  disable_boosts: true
+batch_size: 512
+
+train_params:
+  quantile_depth: 5
+  reconstruction: 'sample'
+  init_ae_iters: 6000
+  cont_ae_iters: 16000
+  eval_freq: 1000
+  logs_freq: 500
+  cache_freq: 2000
+  logs_freq_heavy: 1000
+
+unweighted:
+  n_iters: 38000
+  reconstruct: false
+
+perturbations_of_interest: null
+
+features: 'all'
+
+weighted_features: null

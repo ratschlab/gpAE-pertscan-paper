@@ -1,0 +1,11 @@
+quantity	run	value	source
+perturbations_tested	global	2035	sam_fdr_df.tsv of the two runs
+perturbations_tested	within_animal	2035	sam_fdr_df.tsv of the two runs
+calls_q_below_0.05	global	293	sam_fdr_df.tsv of the two runs
+calls_q_below_0.05	within_animal	294	sam_fdr_df.tsv of the two runs
+true_negatives_tested	global	94	sam_fdr_df.tsv of the two runs
+true_negatives_tested	within_animal	94	sam_fdr_df.tsv of the two runs
+true_negatives_called	global	1	sam_fdr_df.tsv of the two runs
+true_negatives_called	within_animal	1	sam_fdr_df.tsv of the two runs
+calls_shared	both	291	sam_fdr_df.tsv of the two runs
+z_correlation_pearson	both	0.9991423638968574	sam_fdr_df.tsv of the two runs

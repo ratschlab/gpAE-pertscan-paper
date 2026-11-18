@@ -1,0 +1,5 @@
+path	bytes	md5
+analyses/arrayed_recovery/curves.tsv	685187	a16c5d2eed759945020fab99d136f90f
+analyses/arrayed_recovery/depth_10fdr.tsv	4598	62b68a189247d70a78f3eff345f50ab8
+analyses/arrayed_recovery/per_combo.tsv	31494	46eb89a95ae23bd3fc12fc6f6e336cfc
+analyses/arrayed_recovery/summary.tsv	4843	6b4b28411b35e3f4d2689b31242e9051

@@ -1,0 +1,388 @@
+{
+ "stem": "replogle2022_K562_essential_nullelem",
+ "created": "2026-10-03 14:31:38 CEST",
+ "purpose": "neighbour candidates per target from annotation only (no expression), written before any score existed; 04_neighbour_genes.py de tests them on the file with at most 1,000 control cells",
+ "rule": "kind nearest = nearest non-self gene to the target's TSS anchor (hg38); tested if < 5000 bp and measured; secondary (< 10000 bp) and alt_anchor_nearest are descriptive",
+ "params": {
+  "max_dist": 5000.0,
+  "secondary_max": 10000.0,
+  "coord_tol": 250.0,
+  "alt_min": 1000.0
+ },
+ "inputs": {
+  "K562_essential.obs.pkl": "9c968275ab0291b34775a9ed2fbc135b",
+  "K562_essential.var.pkl": "d05c59e6cc1183171b5b7eb38f57c15a",
+  "tss_map.csv": "8f370c17f4770e566019a5f2b2a03094",
+  "gencode_v41_gname_gid_ALL_sorted": "6690eae7ab431a2396d2acbc4e6363fc"
+ },
+ "versions": {
+  "python": "3.10.14",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3"
+ },
+ "stats": {
+  "universe": {
+   "entries": 20850,
+   "tss_map": 20509,
+   "var_gene_start": 341,
+   "measured": 8563
+  },
+  "deposit_var_join": {
+   "symbol": 8046,
+   "none": 340,
+   "gencode_v41_name": 116,
+   "none+coordinates": 56,
+   "symbol_lost_to_other_model+coordinates": 2,
+   "ensembl_id": 2,
+   "chrom_mismatch": 1
+  },
+  "deposit_var_joined_to_tss_map": 8222,
+  "deposit_var_genes": 8563,
+  "coordinate_joins": [
+   [
+    "KIAA1522",
+    "NHSL3",
+    0
+   ],
+   [
+    "C1orf109",
+    "AIRIM",
+    0
+   ],
+   [
+    "HSPB11",
+    "IFT25",
+    230
+   ],
+   [
+    "HHLA3",
+    "ANKRD13C-DT",
+    25
+   ],
+   [
+    "FAM102B",
+    "EEIG2",
+    0
+   ],
+   [
+    "HIST2H2AA4",
+    "H2AC19",
+    0
+   ],
+   [
+    "GBA",
+    "GBA1",
+    0
+   ],
+   [
+    "FAM189B",
+    "ENTREP3",
+    0
+   ],
+   [
+    "C1orf112",
+    "FIRRM",
+    0
+   ],
+   [
+    "HIST3H2A",
+    "H2AC25",
+    0
+   ],
+   [
+    "AL445524.1",
+    "ENSG00000287856",
+    15
+   ],
+   [
+    "TBCE",
+    "ENSG00000285053",
+    0
+   ],
+   [
+    "CBWD2",
+    "ZNG1B",
+    0
+   ],
+   [
+    "AC007405.3",
+    "ERICH2",
+    0
+   ],
+   [
+    "FAM126B",
+    "HYCC2",
+    0
+   ],
+   [
+    "SMIM4",
+    "UQCC5",
+    0
+   ],
+   [
+    "C4orf48",
+    "NICOL1",
+    2
+   ],
+   [
+    "AC093323.1",
+    "MRFAP1L2",
+    0
+   ],
+   [
+    "KIAA1109",
+    "BLTP1",
+    2
+   ],
+   [
+    "SPATA5",
+    "AFG2A",
+    8
+   ],
+   [
+    "MRPS36",
+    "KGD4",
+    0
+   ],
+   [
+    "TTC37",
+    "SKIC3",
+    9
+   ],
+   [
+    "PRPF4B",
+    "PRP4K",
+    33
+   ],
+   [
+    "SKIV2L",
+    "SKIC2",
+    1
+   ],
+   [
+    "UHRF1BP1",
+    "BLTP3A",
+    68
+   ],
+   [
+    "SNHG5",
+    "ENSG00000271793",
+    199
+   ],
+   [
+    "FAM126A",
+    "HYCC1",
+    0
+   ],
+   [
+    "TTC26",
+    "IFT56",
+    0
+   ],
+   [
+    "CYHR1",
+    "TMEM276",
+    10
+   ],
+   [
+    "CBWD1",
+    "ZNG1A",
+    0
+   ],
+   [
+    "CBWD5",
+    "ZNG1E",
+    0
+   ],
+   [
+    "C9orf64",
+    "QNG1",
+    0
+   ],
+   [
+    "HSPA14",
+    "MSANTD7",
+    142
+   ],
+   [
+    "C11orf1",
+    "CFAP68",
+    0
+   ],
+   [
+    "C12orf4",
+    "FERRY3",
+    0
+   ],
+   [
+    "ARNTL2",
+    "BMAL2",
+    18
+   ],
+   [
+    "C12orf29",
+    "RLIG1",
+    0
+   ],
+   [
+    "UHRF1BP1L",
+    "BLTP3B",
+    0
+   ],
+   [
+    "C12orf73",
+    "UQCC6",
+    0
+   ],
+   [
+    "PSMA3-AS1",
+    "ARMH4",
+    5
+   ],
+   [
+    "TMEM251",
+    "LYSET",
+    0
+   ],
+   [
+    "OIP5-AS1",
+    "ENSG00000285920",
+    17
+   ],
+   [
+    "ADAL",
+    "MAPDA",
+    15
+   ],
+   [
+    "SPATA5L1",
+    "AFG2B",
+    0
+   ],
+   [
+    "WDR61",
+    "SKIC8",
+    67
+   ],
+   [
+    "C16orf91",
+    "UQCC4",
+    9
+   ],
+   [
+    "SLC9A3R2",
+    "NHERF2",
+    0
+   ],
+   [
+    "C16orf72",
+    "HAPSTR1",
+    0
+   ],
+   [
+    "CCDC113",
+    "CFAP263",
+    0
+   ],
+   [
+    "KIAA0100",
+    "BLTP2",
+    0
+   ],
+   [
+    "FAM104A",
+    "VCF1",
+    0
+   ],
+   [
+    "C17orf80",
+    "MTNAP1",
+    0
+   ],
+   [
+    "SLC9A3R1",
+    "NHERF1",
+    0
+   ],
+   [
+    "C18orf25",
+    "ARK2N",
+    0
+   ],
+   [
+    "ZADH2",
+    "PTGR3",
+    0
+   ],
+   [
+    "ZNF433-AS1",
+    "ENSG00000286098",
+    24
+   ],
+   [
+    "C19orf48",
+    "C19orf48P",
+    2
+   ],
+   [
+    "FAM104B",
+    "VCF2",
+    0
+   ]
+  ],
+  "tss_map_vs_var_gene_start_bp_joined": {
+   "<= 0": 0.746,
+   "<= 100": 0.9211,
+   "<= 1000": 0.9791,
+   "<= 5000": 0.9861
+  },
+  "targets": 2057,
+  "anchor_source": {
+   "tss_map_symbol": 1997,
+   "tss_map_gencode_v41_name": 49,
+   "unknown": 6,
+   "tss_map_coordinates": 5
+  },
+  "targets_with_alt_anchor_gt_alt_min": 40,
+  "targets_with_alt_anchor_gt_5kb": 25,
+  "same_symbol_models_of_targets": {
+   "HSPA14": [
+    "ENSG00000187522",
+    "ENSG00000284024"
+   ],
+   "TBCE": [
+    "ENSG00000284770",
+    "ENSG00000285053"
+   ]
+  },
+  "nearest": {
+   "ok": 2051,
+   "lt_5000": 781,
+   "lt_5000_measured": 524,
+   "lt_5000_measured_targets_ge40": 487,
+   "lt_5000_measured_targets_ge76": 398,
+   "lt_5000_unmeasured": 257,
+   "measured_neighbour_is_target_label": 172,
+   "dist_bp_median_measured": 198.0,
+   "status": {
+    "ok": 2051,
+    "target_tss_unknown": 6
+   }
+  },
+  "secondary": {
+   "pairs_lt_2kb": 61,
+   "pairs_lt_2kb_measured": 32,
+   "pairs_lt_10000": 297,
+   "pairs_lt_10000_measured": 144
+  },
+  "alt_anchor_nearest": {
+   "rows": 40,
+   "differs_from_nearest": 10,
+   "lt_5000_measured": 11
+  }
+ },
+ "tsv": {
+  "name": "replogle2022_K562_essential_nullelem_neighbour_candidates.tsv",
+  "md5": "660e8758e8fd40f5ba267023db57e4cf"
+ }
+}

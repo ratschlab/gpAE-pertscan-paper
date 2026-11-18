@@ -1,0 +1,4 @@
+path	bytes	md5
+analyses/penetrance/penetrance_by_dataset_tier.csv	20349	040a41e38cadf00a67da5636a130acd1
+analyses/penetrance/per_pair_penetrance_weighting.csv	9439308	1b2e8ccb6a68197296cd463695a8d8d1
+labels/tables/santinha/tiers.csv	6468	b37cb5c91c91b49cff3e3af80bac831e

@@ -1,0 +1,6 @@
+dataset	cells	steps	source
+shi	750644	27000	cells of the model input (data_prep/); steps of the final recipe (training/)
+santinha	38941	54000	cells of the model input (data_prep/); steps of the final recipe (training/)
+frangieh	111805	54000	cells of the model input (data_prep/); steps of the final recipe (training/)
+replogle_essential	281303	40000	cells of the model input (data_prep/); steps of the final recipe (training/)
+replogle_genome_wide	1894175	27000	cells of the model input (data_prep/); steps of the final recipe (training/)

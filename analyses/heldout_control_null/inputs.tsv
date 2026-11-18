@@ -1,0 +1,11 @@
+path	bytes	md5
+analyses/heldout_control_null/per_seed/frangieh.tsv	123786	349913b97993e5d99726d258b644dbfe
+analyses/heldout_control_null/per_seed/frangieh_pca.tsv	2902	36aa1755f76cf51bbdc789dabbf5b307
+analyses/heldout_control_null/per_seed/replogle_essential.tsv	86853	7fa85172591eb5fffa6edc6b5f49d6fa
+analyses/heldout_control_null/per_seed/replogle_essential_pca.tsv	2083	94d4f7225f71451e352e79e3daf7a8d2
+analyses/heldout_control_null/per_seed/replogle_genome_wide.tsv	75216	29b113b282d99f23107a6e843803f6be
+analyses/heldout_control_null/per_seed/shi.tsv	106163	aa57b19e719e81e024d6aa7aa15170c3
+labels/tables/frangieh/tiers.csv	43821	c25f45417a8d5ef5abb0d6a783dc202c
+labels/tables/replogle_essential/tiers.csv	91901	0bd48d7ef88d845a9a6f4cfa2646947a
+labels/tables/replogle_genome_wide/tiers.csv	552075	f5c5c105e1198eda77a9cee338c6e167
+labels/tables/shi/tiers.csv	442212	73699a1e28628c134c8ba2c36c34918f

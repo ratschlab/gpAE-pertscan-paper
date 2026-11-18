@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpAE-pertscan-paper"
+version = "0.1.0"
+description = "The code behind the gpAE and pertscan paper"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "Florian Hugi"}]
+# The dependencies are in environments/.
+dependencies = []
+
+[tool.setuptools]
+py-modules = []

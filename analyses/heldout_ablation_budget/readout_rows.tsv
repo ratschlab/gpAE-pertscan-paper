@@ -1,0 +1,81 @@
+dataset	dataset_name	row	path	method
+H	Shi	gpAE-NB	analyses/heldout_ablation_budget/scores/shi/benchmark_seed42/{stat}.csv	gpae_nb_seed42
+H	Shi	gpAE-CRPS	analyses/heldout_ablation_budget/scores/shi/benchmark_seed42/{stat}.csv	gpae_crps_seed42
+H	Shi	NB-VAE	analyses/heldout_ablation_budget/scores/shi/benchmark_seed42/{stat}.csv	nbvae_unw_seed42
+H	Shi	CRPS	analyses/heldout_ablation_budget/scores/shi/benchmark_seed42/{stat}.csv	crps_unw_seed42
+H	Shi	scVI-NB auto	analyses/heldout_ablation_budget/scores/shi/benchmark_seed42/{stat}.csv	scvi_nb_seed42
+H	Shi	gpAE-NB half A	analyses/heldout_ablation_budget/scores/shi/heldout_gpae_nb/{stat}.csv	nb_halfA
+H	Shi	gpAE-NB half B	analyses/heldout_ablation_budget/scores/shi/heldout_gpae_nb/{stat}.csv	nb_halfB
+H	Shi	gpAE-NB B1	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_nb/{stat}.csv	nb_B1
+H	Shi	gpAE-NB wtr	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_nb/{stat}.csv	nb_wtr
+H	Shi	gpAE-NB ref twin	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_nb/{stat}.csv	nb_ref
+H	Shi	gpAE-CRPS half A	analyses/heldout_ablation_budget/scores/shi/heldout_gpae_crps/{stat}.csv	crps_halfA
+H	Shi	gpAE-CRPS half B	analyses/heldout_ablation_budget/scores/shi/heldout_gpae_crps/{stat}.csv	crps_halfB
+H	Shi	gpAE-CRPS B1	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_crps/{stat}.csv	crps_B1
+H	Shi	gpAE-CRPS wtr	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_crps/{stat}.csv	crps_wtr
+H	Shi	gpAE-CRPS ref twin	analyses/heldout_ablation_budget/scores/shi/ablation_gpae_crps/{stat}.csv	crps_ref
+H	Shi	scVI-NB matched	analyses/heldout_ablation_budget/scores/shi/scvi_budget/{stat}.csv	scvi_matched_nb
+H	Shi	scVI-NB ES	analyses/heldout_ablation_budget/scores/shi/scvi_budget/{stat}.csv	scvi_es_nb
+H	Shi	scVI-NB auto twin	analyses/heldout_ablation_budget/scores/shi/scvi_budget/{stat}.csv	scvi_auto_nb
+S	Santinha	gpAE-NB	analyses/heldout_ablation_budget/scores/santinha/benchmark_seed42/{stat}.csv	gpae_nb_seed42
+S	Santinha	gpAE-CRPS	analyses/heldout_ablation_budget/scores/santinha/benchmark_seed42/{stat}.csv	gpae_crps_seed42
+S	Santinha	NB-VAE	analyses/heldout_ablation_budget/scores/santinha/benchmark_seed42/{stat}.csv	nbvae_unw_seed42
+S	Santinha	CRPS	analyses/heldout_ablation_budget/scores/santinha/benchmark_seed42/{stat}.csv	crps_unw_seed42
+S	Santinha	gpAE-NB half A	analyses/heldout_ablation_budget/scores/santinha/heldout_gpae_nb/{stat}.csv	nb_halfA
+S	Santinha	gpAE-NB half B	analyses/heldout_ablation_budget/scores/santinha/heldout_gpae_nb/{stat}.csv	nb_halfB
+S	Santinha	gpAE-CRPS half A	analyses/heldout_ablation_budget/scores/santinha/heldout_gpae_crps/{stat}.csv	crps_halfA
+S	Santinha	gpAE-CRPS half B	analyses/heldout_ablation_budget/scores/santinha/heldout_gpae_crps/{stat}.csv	crps_halfB
+F	Frangieh	gpAE-NB	analyses/heldout_ablation_budget/scores/frangieh/benchmark_seed42_gpae/{stat}.csv	nbvae_L3c100
+F	Frangieh	gpAE-CRPS	analyses/heldout_ablation_budget/scores/frangieh/benchmark_seed42_gpae/{stat}.csv	crps_L3c100
+F	Frangieh	NB-VAE	analyses/heldout_ablation_budget/scores/frangieh/benchmark_seed42_unweighted/{stat}.csv	s42c_nbvae_unw54
+F	Frangieh	CRPS	analyses/heldout_ablation_budget/scores/frangieh/benchmark_seed42_unweighted/{stat}.csv	s42c_crps_unw54
+F	Frangieh	scVI-NB auto	analyses/heldout_ablation_budget/scores/frangieh/benchmark_seed42_unweighted/{stat}.csv	s42c_scvi_nb
+F	Frangieh	gpAE-NB B1	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_nb/{stat}.csv	nbvae_L3_B1
+F	Frangieh	gpAE-NB wtr	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_nb/{stat}.csv	nbvae_L3_wtr
+F	Frangieh	gpAE-NB wt1	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_nb/{stat}.csv	nbvae_L3_wt1
+F	Frangieh	scVI-NB matched	analyses/heldout_ablation_budget/scores/frangieh/scvi_budget/{stat}.csv	scvi_matched_nb
+F	Frangieh	scVI-NB ES	analyses/heldout_ablation_budget/scores/frangieh/scvi_budget/{stat}.csv	scvi_es_nb
+F	Frangieh	gpAE-NB half A	analyses/heldout_ablation_budget/scores/frangieh/heldout_gpae_nb/{stat}.csv	nb_halfA
+F	Frangieh	gpAE-NB half B	analyses/heldout_ablation_budget/scores/frangieh/heldout_gpae_nb/{stat}.csv	nb_halfB
+F	Frangieh	gpAE-CRPS half A	analyses/heldout_ablation_budget/scores/frangieh/heldout_gpae_crps/{stat}.csv	crps_halfA
+F	Frangieh	gpAE-CRPS half B	analyses/heldout_ablation_budget/scores/frangieh/heldout_gpae_crps/{stat}.csv	crps_halfB
+F	Frangieh	gpAE-CRPS B1	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_crps/{stat}.csv	crps_B1
+F	Frangieh	gpAE-CRPS wtr	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_crps/{stat}.csv	crps_wtr
+F	Frangieh	gpAE-CRPS ref twin	analyses/heldout_ablation_budget/scores/frangieh/ablation_gpae_crps/{stat}.csv	crps_ref
+F	Frangieh	NB-VAE half A	analyses/heldout_ablation_budget/scores/frangieh/heldout_nb_vae/{stat}.csv	nbvae_unw_halfA
+F	Frangieh	NB-VAE half B	analyses/heldout_ablation_budget/scores/frangieh/heldout_nb_vae/{stat}.csv	nbvae_unw_halfB
+F	Frangieh	CRPS half A	analyses/heldout_ablation_budget/scores/frangieh/heldout_crps/{stat}.csv	crps_unw_halfA
+F	Frangieh	CRPS half B	analyses/heldout_ablation_budget/scores/frangieh/heldout_crps/{stat}.csv	crps_unw_halfB
+K	Replogle essential	gpAE-NB	analyses/heldout_ablation_budget/scores/replogle_essential/benchmark_seed42/{stat}.csv	nbvae_L3_final
+K	Replogle essential	gpAE-CRPS	analyses/heldout_ablation_budget/scores/replogle_essential/benchmark_seed42/{stat}.csv	crps_L3_final
+K	Replogle essential	NB-VAE	analyses/heldout_ablation_budget/scores/replogle_essential/benchmark_seed42/{stat}.csv	nbvae_unw40000
+K	Replogle essential	CRPS	analyses/heldout_ablation_budget/scores/replogle_essential/benchmark_seed42/{stat}.csv	crps_unw40000
+K	Replogle essential	scVI-NB auto	analyses/heldout_ablation_budget/scores/replogle_essential/benchmark_seed42/{stat}.csv	scvi_auto_nb
+K	Replogle essential	gpAE-NB B1	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_nb/{stat}.csv	nbvae_L3_B1
+K	Replogle essential	gpAE-NB wtr	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_nb/{stat}.csv	nbvae_L3_wtr
+K	Replogle essential	gpAE-NB wt1	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_nb/{stat}.csv	nbvae_L3_wt1
+K	Replogle essential	scVI-NB matched	analyses/heldout_ablation_budget/scores/replogle_essential/scvi_budget/{stat}.csv	scvi_matched_nb
+K	Replogle essential	scVI-NB ES	analyses/heldout_ablation_budget/scores/replogle_essential/scvi_budget/{stat}.csv	scvi_es_nb
+K	Replogle essential	gpAE-NB half A	analyses/heldout_ablation_budget/scores/replogle_essential/heldout_gpae_nb/{stat}.csv	nb_halfA
+K	Replogle essential	gpAE-NB half B	analyses/heldout_ablation_budget/scores/replogle_essential/heldout_gpae_nb/{stat}.csv	nb_halfB
+K	Replogle essential	gpAE-CRPS half A	analyses/heldout_ablation_budget/scores/replogle_essential/heldout_gpae_crps/{stat}.csv	crps_halfA
+K	Replogle essential	gpAE-CRPS half B	analyses/heldout_ablation_budget/scores/replogle_essential/heldout_gpae_crps/{stat}.csv	crps_halfB
+K	Replogle essential	gpAE-CRPS B1	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_crps/{stat}.csv	crps_B1
+K	Replogle essential	gpAE-CRPS wtr	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_crps/{stat}.csv	crps_wtr
+K	Replogle essential	gpAE-CRPS ref twin	analyses/heldout_ablation_budget/scores/replogle_essential/ablation_gpae_crps/{stat}.csv	crps_ref
+K	Replogle essential	gpAE-CRPS wt1	analyses/heldout_ablation_budget/scores/replogle_essential/weights_1_gpae_crps/{stat}.csv	crps_wt1
+W	Replogle genome-wide	gpAE-NB	analyses/heldout_ablation_budget/scores/replogle_genome_wide/benchmark_seed42/{stat}.csv	nbvae_L3_final
+W	Replogle genome-wide	gpAE-CRPS	analyses/heldout_ablation_budget/scores/replogle_genome_wide/benchmark_seed42/{stat}.csv	crps_L3_final
+W	Replogle genome-wide	NB-VAE	analyses/heldout_ablation_budget/scores/replogle_genome_wide/benchmark_seed42/{stat}.csv	nbvae_unw27000
+W	Replogle genome-wide	CRPS	analyses/heldout_ablation_budget/scores/replogle_genome_wide/benchmark_seed42/{stat}.csv	crps_unw27000
+W	Replogle genome-wide	scVI-NB auto	analyses/heldout_ablation_budget/scores/replogle_genome_wide/benchmark_seed42/{stat}.csv	scvi_auto_nb
+W	Replogle genome-wide	gpAE-NB half A	analyses/heldout_ablation_budget/scores/replogle_genome_wide/heldout_gpae_nb/{stat}.csv	nbvae_halfA
+W	Replogle genome-wide	gpAE-NB half B	analyses/heldout_ablation_budget/scores/replogle_genome_wide/heldout_gpae_nb/{stat}.csv	nbvae_halfB
+W	Replogle genome-wide	gpAE-CRPS half A	analyses/heldout_ablation_budget/scores/replogle_genome_wide/heldout_gpae_crps/{stat}.csv	crps_halfA
+W	Replogle genome-wide	gpAE-CRPS half B	analyses/heldout_ablation_budget/scores/replogle_genome_wide/heldout_gpae_crps/{stat}.csv	crps_halfB
+W	Replogle genome-wide	gpAE-NB B1	analyses/heldout_ablation_budget/scores/replogle_genome_wide/ablation/{stat}.csv	nbvae_B1
+W	Replogle genome-wide	gpAE-NB wtr	analyses/heldout_ablation_budget/scores/replogle_genome_wide/ablation/{stat}.csv	nbvae_wtr
+W	Replogle genome-wide	gpAE-CRPS B1	analyses/heldout_ablation_budget/scores/replogle_genome_wide/ablation/{stat}.csv	crps_B1
+W	Replogle genome-wide	gpAE-CRPS wtr	analyses/heldout_ablation_budget/scores/replogle_genome_wide/ablation/{stat}.csv	crps_wtr
+W	Replogle genome-wide	scVI-NB matched	analyses/heldout_ablation_budget/scores/replogle_genome_wide/scvi_budget_matched/{stat}.csv	scvi_nb_matched
+W	Replogle genome-wide	scVI-NB ES	analyses/heldout_ablation_budget/scores/replogle_genome_wide/scvi_budget_early_stopping/{stat}.csv	scvi_nb_es

@@ -1,0 +1,86 @@
+# @package _global_
+# Frangieh, gpAE-CRPS with the optional refinement, seed 1; as
+# frangieh_gpae_nb_cap50_refinement_seed1.yaml for CRPS.
+# Set data.raw_path and data.processed_dir to the model input on the command line (README.md).
+experiment_name: "frangieh_gpae_crps_cap50_refinement_seed1"
+
+data:
+  raw_path: ???
+  processed_dir: ???
+  processed_file_name: "frangieh_model_input.h5ad"
+  u_column: 'umi_rank_z'
+  guide_column: 'perturbation'
+  perturbation_column: 'perturbation'
+
+task_name: "frangieh_gpae_crps_cap50_refinement_seed1"
+
+use_all_as_train: true
+
+seed: 1
+
+logger:
+  wandb_config:
+    name: "frangieh_gpae_crps_cap50_refinement_seed1"
+    job_type: "frangieh_gpae_crps_cap50_refinement_seed1"
+
+cell_types_of_interest:
+  - 'untreated'
+  - 'IFNg'
+  - 'coculture'
+
+cell_type_column: "cell_type"
+control_condition: "control"
+
+model:
+  backbone: hurdle_crps
+  latent_dim: 50
+  hidden_units: [512, 512]
+  beta: 0.01
+  dropout: 0.0
+  lib_size_conditioning: true
+  lib_size_column: "ncounts"
+
+probe:
+  init_pi: 0.9
+  clf_iters: 7000
+  weight_decay: 5e-4
+  lr: 1e-4
+  hidden: [16]
+  dropout: 0.5
+  ctrl_mean_r_threshold: 0.15
+  ctrl_weight_mode: "r_matched"
+  max_outer_iters: 3
+  welch_gamma: 1.0
+  variance_moderation: "s0"
+  se_moderation_quantile: 0.05
+  mask_weight: 1000
+  clf_tau: 0.0
+  cap_per_category: 50
+  bonferroni_alpha_r: 0.004761904761904762
+  bonferroni_alpha_u: 0.004761904761904762
+  oof_k_folds: 3
+  hill_n: 7.0
+  hill_B_max: null
+  min_cells_per_ctpert: 76
+
+batch_size: 512
+
+train_params:
+  quantile_depth: 5
+  reconstruction: 'sample'
+  init_ae_iters: 6000
+  cont_ae_iters: 16000
+  eval_freq: 1000
+  logs_freq: 500
+  cache_freq: 2000
+  logs_freq_heavy: 1000
+
+unweighted:
+  n_iters: 38000
+  reconstruct: false
+
+perturbations_of_interest: null
+
+features: 'all'
+
+weighted_features: null

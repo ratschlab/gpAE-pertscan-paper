@@ -1,0 +1,11 @@
+# STATE (arc-state, which provides `state emb transform`): the environment of
+# baselines/foundation_models/state_prepare.py, state_transform.py, state_check_human.py and
+# state_check_orthologs.py. On Shi the ortholog step (state_orthologs.py) ran in it too.
+#
+# On record: arc-state 0.10.2, and torch 2.12.0+cu130 (CUDA 13.0), which every STATE run wrote into
+# its provenance file, on NVIDIA H200 NVL GPUs. Not on record: the Python version and the full
+# package list of that environment; arc-state's own dependencies were installed with it.
+#
+#     pip install -r environments/state.txt
+arc-state==0.10.2
+torch==2.12.0

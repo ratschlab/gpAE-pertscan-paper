@@ -1,0 +1,29 @@
+section	dataset	partition	perturbation	tier	n_deg	n_deg_excl_target	n_cells	n_ctrl_cells	pertscan_ed	pertscan_qval_l2_sam	positive_label	pairs	positives	STRONG	MID	WEAK	ND	source
+santinha_validated_pair	Santinha	Interneurons	Ufd1l	STRONG	2496	2496	195	764	True	0.0								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Interneurons	Gnb1l	STRONG	201	201	195	764	True	0.0								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Interneurons	Dgcr14	STRONG	188	188	274	764	True	0.0								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Deep layer	Dgcr14	STRONG	89	89	315	758	True	0.0225225225225225								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Deep layer	Gnb1l	MID	41	41	159	758	True	0.0225225225225225								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Sup. layer	Dgcr14	MID	31	31	256	633	True	0.002002002002002								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Interneurons	Dgcr8	MID	25	25	640	764	True	0.0								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Deep layer	Dgcr8	MID	17	17	562	758	True	0.0253586920253586								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Sup. layer	Dgcr8	MID	7	7	423	633	False	0.0884217550884217								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Sup. layer	Gnb1l	WEAK	1	1	115	633	False	0.1579079079079079								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Deep layer	Ufd1l	WEAK	0	0	136	758	False	0.1097097097097097								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+santinha_validated_pair	Santinha	Sup. layer	Ufd1l	WEAK	0	0	89	633	False	0.0884217550884217								labels/tables/santinha/tiers_detail.csv; cell counts = labels/tables/santinha/stats/cell_counts.tsv
+tier_counts	Shi	all									PertScan ED	5293	372	101	119	152	4921	labels/tables/shi/tiers.csv
+tier_counts	Shi	L4-5 IT CTX									PertScan ED	1713	39	12	14	13	1674	labels/tables/shi/tiers.csv
+tier_counts	Shi	Pvalb									PertScan ED	1604	55	13	18	24	1549	labels/tables/shi/tiers.csv
+tier_counts	Shi	TH Prkcd									PertScan ED	1976	278	76	87	115	1698	labels/tables/shi/tiers.csv
+tier_counts	Santinha	all									arrayed-validated	84	12	4	5	3	72	labels/tables/santinha/tiers_detail.csv
+tier_counts	Santinha	Deep layer									arrayed-validated	28	4	1	2	1	24	labels/tables/santinha/tiers_detail.csv
+tier_counts	Santinha	Interneurons									arrayed-validated	28	4	3	1	0	24	labels/tables/santinha/tiers_detail.csv
+tier_counts	Santinha	Sup. layer									arrayed-validated	28	4	0	2	2	24	labels/tables/santinha/tiers_detail.csv
+tier_counts	Frangieh	all									PertScan ED	630	102	14	19	69	528	labels/tables/frangieh/tiers.csv
+tier_counts	Frangieh	IFN-γ									PertScan ED	224	33	9	9	15	191	labels/tables/frangieh/tiers.csv
+tier_counts	Frangieh	co-culture									PertScan ED	213	50	5	7	38	163	labels/tables/frangieh/tiers.csv
+tier_counts	Frangieh	untreated									PertScan ED	193	19	0	3	16	174	labels/tables/frangieh/tiers.csv
+tier_counts	Replogle essential	all									PertScan ED	1605	1197	736	298	163	408	labels/tables/replogle_essential/tiers.csv
+tier_counts	Replogle essential	K562									PertScan ED	1605	1197	736	298	163	408	labels/tables/replogle_essential/tiers.csv
+tier_counts	Replogle genome-wide	all									PertScan ED	8916	4095	1125	1139	1831	4821	labels/tables/replogle_genome_wide/tiers_detail.csv
+tier_counts	Replogle genome-wide	K562									PertScan ED	8916	4095	1125	1139	1831	4821	labels/tables/replogle_genome_wide/tiers_detail.csv

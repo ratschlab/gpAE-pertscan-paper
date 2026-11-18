@@ -1,0 +1,6 @@
+dataset	data_file	cell_type_column	perturbation_column	guide_column	control_label	cell_types	lib_size_column	guide_score_column	counts_layer	backbones
+shi	shi_model_input.h5ad	predicted_group	gene_target	gene_target	Non_target	005 L4-5 IT CTX Glut;052 Pvalb Gaba;151 TH Prkcd Grin2c Glut	num_rna_umi	umi_rank_z	counts	nb_vae;hurdle_crps;mse
+santinha	santinha_model_input.h5ad	cell_types_broad	perturbation	guide_id	control	Interneurons;Deep_layer_neurons;Supp_layer_neurons	ncounts	umi_rank_z	counts	nb_vae;hurdle_crps;mse
+frangieh	frangieh_model_input.h5ad	cell_type	perturbation	perturbation	control	untreated;IFNg;coculture	ncounts	umi_rank_z	counts	nb_vae;hurdle_crps;mse
+replogle_essential	replogle_essential_model_input.h5ad	cell_type	perturbation	perturbation	control	K562	ncounts	umi_rank_z	counts	nb_vae;hurdle_crps;mse
+replogle_genome_wide	replogle_genome_wide_model_input.h5ad	cell_type	perturbation	perturbation	control	K562	ncounts	umi_rank_z	counts	nb_vae;hurdle_crps;mse

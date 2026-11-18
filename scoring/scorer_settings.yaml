@@ -1,0 +1,41 @@
+# Settings of the latent scorer (scoring/benchmark_permutation_null.py), as every paper score was
+# computed. A scoring config (scoring/make_configs.py) is laid over these, then the statistic
+# (--statistic) and any --set KEY=VALUE overrides.
+
+null_pool: guide          # guide | all | control
+                          # guide: random groups of non-control cells of the cell type (the paper).
+                          # control: groups of control cells only, a sensitivity setting.
+                          # all: control and non-control cells of the cell type.
+statistic: l2             # l2 (closed-form null) | energy | silhouette (Monte-Carlo nulls);
+                          # always set with --statistic
+latent_whiten: none       # none | control
+                          # control: per cell type, map the latent to Mahalanobis coordinates of its
+                          # control cells before any statistic (null included); adds whiten_dims
+latent_whiten_min_var_frac: 1.0e-3  # drop control directions carrying less than this fraction of
+                          # the total control variance
+s0_percentile: 5          # SAM s0 = this percentile of the null standard deviations
+min_pert_cells: 5         # arms with fewer cells are not scored
+
+validate_mc: false        # Monte-Carlo check of the closed-form l2 null (mc_validation.csv)
+mc_B: 1000
+mc_max_perts: 20
+
+hotelling_analytic: false # analytic Hotelling -log10 p per pair (column hotelling_neglog10p)
+
+energy_max_cells: 300     # cells per group in each energy distance
+energy_B: 200             # null draws per arm size
+
+silhouette_B: 200         # null draws per evaluated arm size
+silhouette_grid: 25       # null evaluated at <= this many log-spaced arm sizes and interpolated
+                          # in log(n); exact when there are fewer unique sizes. Santinha: 30 (set
+                          # in its scoring configs)
+silhouette_max_cells: 5000  # subsample cap of each silhouette, the same for observed arms and null
+
+responder_selection_dir: null  # responder mode: folder of per-cell-type selections (one .npz per
+                          # cell type); set in the scoring configs of the responding-half scores
+responder_l2_B: 200       # responder mode: null draws per arm size for l2
+
+random_state: 42
+
+fig_format: "pdf"
+dpi: 150

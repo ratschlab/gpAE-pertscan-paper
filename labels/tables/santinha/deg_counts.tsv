@@ -1,0 +1,85 @@
+path	n_deg_stored	cell_type	perturbation	n_genes_tested	n_nonfinite_p	n_deg_incl	target_in_family	target_rows	target_wilcox_p	target_wilcox_q	target_is_deg	n_deg_excl	n_deg_excl_rebh	bh_full_vs_stored_maxabs
+baseline_Deep_layer_neurons__Aifm3.csv	0	Deep_layer_neurons	Aifm3	6968	0	0	True	1	0.2733752515843067	0.9994422554871496	False	0	0	6.661338147750939e-14
+baseline_Deep_layer_neurons__Arvcf.csv	0	Deep_layer_neurons	Arvcf	6968	0	0	False	0			False	0	0	2.220446049250313e-16
+baseline_Deep_layer_neurons__Ccdc74a.csv	0	Deep_layer_neurons	Ccdc74a	6968	0	0	False	0			False	0	0	2.220446049250313e-16
+baseline_Deep_layer_neurons__Comt.csv	0	Deep_layer_neurons	Comt	6968	0	0	True	1	0.4319291577878379	0.999135975873794	False	0	0	2.5662805214210493e-13
+baseline_Deep_layer_neurons__Crkl.csv	0	Deep_layer_neurons	Crkl	6968	0	0	True	1	0.6096195574298826	0.9993822941721708	False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Dgcr14.csv	89	Deep_layer_neurons	Dgcr14	6968	0	89	False	0			False	89	89	1.0404871408908889e-14
+baseline_Deep_layer_neurons__Dgcr2.csv	0	Deep_layer_neurons	Dgcr2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Dgcr6.csv	0	Deep_layer_neurons	Dgcr6	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Dgcr8.csv	17	Deep_layer_neurons	Dgcr8	6968	0	17	True	1	0.4240829409862279	0.9983097538720485	False	17	17	2.942091015256665e-14
+baseline_Deep_layer_neurons__Gnb1l.csv	41	Deep_layer_neurons	Gnb1l	6968	0	41	False	0			False	41	41	1.6563139748626554e-14
+baseline_Deep_layer_neurons__Hic2.csv	0	Deep_layer_neurons	Hic2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Lztr1.csv	0	Deep_layer_neurons	Lztr1	6968	0	0	True	1	0.188803213306086	0.998163765440283	False	0	0	2.3425705819590803e-14
+baseline_Deep_layer_neurons__Med15.csv	0	Deep_layer_neurons	Med15	6968	0	0	True	1	0.4599560162327215	0.9999400668607732	False	0	0	2.0450308113595383e-13
+baseline_Deep_layer_neurons__Mrpl40.csv	0	Deep_layer_neurons	Mrpl40	6968	0	0	False	0			False	0	0	2.220446049250313e-16
+baseline_Deep_layer_neurons__Pi4ka.csv	0	Deep_layer_neurons	Pi4ka	6968	0	0	True	1	0.0017940931622572	0.9507831858984548	False	0	0	2.55351295663786e-14
+baseline_Deep_layer_neurons__Ranbp1.csv	0	Deep_layer_neurons	Ranbp1	6968	0	0	True	1	0.2404220132622159	0.9971949918385992	False	0	0	2.220446049250313e-16
+baseline_Deep_layer_neurons__Rimbp3.csv	0	Deep_layer_neurons	Rimbp3	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Rtn4r.csv	0	Deep_layer_neurons	Rtn4r	6968	0	0	True	1	0.0588099484190191	0.9997394329593796	False	0	0	2.220446049250313e-16
+baseline_Deep_layer_neurons__Scarf2.csv	0	Deep_layer_neurons	Scarf2	6968	0	0	False	0			False	0	0	5.2513549064769904e-14
+baseline_Deep_layer_neurons__Sept5.csv	0	Deep_layer_neurons	Sept5	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Deep_layer_neurons__Slc25a1.csv	0	Deep_layer_neurons	Slc25a1	6968	0	0	False	0			False	0	0	1.6209256159527285e-14
+baseline_Deep_layer_neurons__Snap29.csv	0	Deep_layer_neurons	Snap29	6968	0	0	False	0			False	0	0	3.3306690738754696e-14
+baseline_Deep_layer_neurons__Tango2.csv	0	Deep_layer_neurons	Tango2	6968	0	0	True	1	0.4415739442733212	0.9999706017449648	False	0	0	0.0
+baseline_Deep_layer_neurons__Tmem191c.csv	0	Deep_layer_neurons	Tmem191c	6968	0	0	True	1	0.0995017218687865	0.999384494090646	False	0	0	3.114175584073564e-13
+baseline_Deep_layer_neurons__Trmt2a.csv	0	Deep_layer_neurons	Trmt2a	6968	0	0	False	0			False	0	0	2.206013149930186e-13
+baseline_Deep_layer_neurons__Txnrd2.csv	0	Deep_layer_neurons	Txnrd2	6968	0	0	False	0			False	0	0	1.078026556911027e-13
+baseline_Deep_layer_neurons__Ufd1l.csv	0	Deep_layer_neurons	Ufd1l	6968	0	0	False	0			False	0	0	3.114175584073564e-14
+baseline_Deep_layer_neurons__Zdhhc8.csv	0	Deep_layer_neurons	Zdhhc8	6968	0	0	True	1	0.3953791450363081	0.9976754610189196	False	0	0	4.884981308350689e-15
+baseline_Interneurons__Aifm3.csv	0	Interneurons	Aifm3	6968	0	0	True	1	0.7977820760783138	0.9997553538276254	False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Arvcf.csv	0	Interneurons	Arvcf	6968	0	0	False	0			False	0	0	2.220446049250313e-16
+baseline_Interneurons__Ccdc74a.csv	0	Interneurons	Ccdc74a	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Comt.csv	1	Interneurons	Comt	6968	0	1	True	1	0.7001478337259729	0.9988836138300438	False	1	1	1.1102230246251565e-16
+baseline_Interneurons__Crkl.csv	0	Interneurons	Crkl	6968	0	0	True	1	0.0837985599277169	0.9995613710434832	False	0	0	0.0
+baseline_Interneurons__Dgcr14.csv	188	Interneurons	Dgcr14	6968	0	188	False	0			False	188	188	6.6856242764146145e-15
+baseline_Interneurons__Dgcr2.csv	0	Interneurons	Dgcr2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Dgcr6.csv	0	Interneurons	Dgcr6	6968	0	0	False	0			False	0	0	0.0
+baseline_Interneurons__Dgcr8.csv	25	Interneurons	Dgcr8	6968	0	25	True	1	0.0623514853423778	0.941432547819296	False	25	25	2.157996004115148e-14
+baseline_Interneurons__Gnb1l.csv	201	Interneurons	Gnb1l	6968	0	201	False	0			False	201	201	6.2103100439969694e-15
+baseline_Interneurons__Hic2.csv	0	Interneurons	Hic2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Lztr1.csv	0	Interneurons	Lztr1	6968	0	0	True	1	0.003890170815114	0.9996593993655268	False	0	0	1.0502709812953981e-13
+baseline_Interneurons__Med15.csv	0	Interneurons	Med15	6968	0	0	True	1	0.2319358945900151	0.9996548741099348	False	0	0	3.7969627442180354e-14
+baseline_Interneurons__Mrpl40.csv	0	Interneurons	Mrpl40	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Pi4ka.csv	0	Interneurons	Pi4ka	6968	0	0	True	1	0.0016891017129928	0.9981341476758232	False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Ranbp1.csv	0	Interneurons	Ranbp1	6968	0	0	True	1	0.6324102682656308	0.9999366016916822	False	0	0	2.2282176104226892e-13
+baseline_Interneurons__Rimbp3.csv	0	Interneurons	Rimbp3	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Rtn4r.csv	0	Interneurons	Rtn4r	6968	0	0	True	1	0.7505206017550663	0.9997941506206772	False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Scarf2.csv	0	Interneurons	Scarf2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Sept5.csv	0	Interneurons	Sept5	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Slc25a1.csv	0	Interneurons	Slc25a1	6968	0	0	False	0			False	0	0	0.0
+baseline_Interneurons__Snap29.csv	0	Interneurons	Snap29	6968	0	0	False	0			False	0	0	1.2279066652354231e-13
+baseline_Interneurons__Tango2.csv	1	Interneurons	Tango2	6968	0	1	True	1	0.0632432204217429	0.9995614709707203	False	1	1	6.938893903907228e-18
+baseline_Interneurons__Tmem191c.csv	0	Interneurons	Tmem191c	6968	0	0	True	1	0.0108560768076841	0.9998974572022024	False	0	0	0.0
+baseline_Interneurons__Trmt2a.csv	0	Interneurons	Trmt2a	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Interneurons__Txnrd2.csv	0	Interneurons	Txnrd2	6968	0	0	False	0			False	0	0	1.0547118733938987e-13
+baseline_Interneurons__Ufd1l.csv	2496	Interneurons	Ufd1l	6968	0	2496	False	0			False	2496	2496	7.528699885739343e-16
+baseline_Interneurons__Zdhhc8.csv	0	Interneurons	Zdhhc8	6968	0	0	True	1	0.1914729290575475	0.999897003252255	False	0	0	9.181544413650045e-14
+baseline_Supp_layer_neurons__Aifm3.csv	0	Supp_layer_neurons	Aifm3	6968	0	0	True	1	0.8102627592108123	0.9997652429385584	False	0	0	0.0
+baseline_Supp_layer_neurons__Arvcf.csv	0	Supp_layer_neurons	Arvcf	6968	0	0	False	0			False	0	0	5.839773109528323e-14
+baseline_Supp_layer_neurons__Ccdc74a.csv	0	Supp_layer_neurons	Ccdc74a	6968	0	0	False	0			False	0	0	2.4991120284312274e-13
+baseline_Supp_layer_neurons__Comt.csv	0	Supp_layer_neurons	Comt	6968	0	0	True	1	0.9650880186952364	0.9995158512381452	False	0	0	2.220446049250313e-16
+baseline_Supp_layer_neurons__Crkl.csv	0	Supp_layer_neurons	Crkl	6968	0	0	True	1	0.4617033675288974	0.9997236888153224	False	0	0	0.0
+baseline_Supp_layer_neurons__Dgcr14.csv	31	Supp_layer_neurons	Dgcr14	6968	0	31	False	0			False	31	31	2.4272250875867485e-14
+baseline_Supp_layer_neurons__Dgcr2.csv	0	Supp_layer_neurons	Dgcr2	6968	0	0	False	0			False	0	0	0.0
+baseline_Supp_layer_neurons__Dgcr6.csv	0	Supp_layer_neurons	Dgcr6	6968	0	0	False	0			False	0	0	2.220446049250313e-16
+baseline_Supp_layer_neurons__Dgcr8.csv	7	Supp_layer_neurons	Dgcr8	6968	0	7	True	1	0.3724981531688578	0.9993779103269907	False	7	7	5.367928324062632e-14
+baseline_Supp_layer_neurons__Gnb1l.csv	1	Supp_layer_neurons	Gnb1l	6968	0	1	False	0			False	1	1	8.806844142839054e-14
+baseline_Supp_layer_neurons__Hic2.csv	0	Supp_layer_neurons	Hic2	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Lztr1.csv	0	Supp_layer_neurons	Lztr1	6968	0	0	True	1	0.154249745726687	0.9997466093750464	False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Med15.csv	0	Supp_layer_neurons	Med15	6968	0	0	True	1	0.491198451330209	0.9995536843057836	False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Mrpl40.csv	0	Supp_layer_neurons	Mrpl40	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Pi4ka.csv	0	Supp_layer_neurons	Pi4ka	6968	0	0	True	1	0.0398518755784495	0.9995843788625078	False	0	0	6.661338147750939e-14
+baseline_Supp_layer_neurons__Ranbp1.csv	0	Supp_layer_neurons	Ranbp1	6968	0	0	True	1	0.8081732120732441	0.9972160889166852	False	0	0	2.220446049250313e-16
+baseline_Supp_layer_neurons__Rimbp3.csv	0	Supp_layer_neurons	Rimbp3	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Rtn4r.csv	0	Supp_layer_neurons	Rtn4r	6968	0	0	True	1	0.1058823946134044	0.9996563730858856	False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Scarf2.csv	0	Supp_layer_neurons	Scarf2	6968	0	0	False	0			False	0	0	0.0
+baseline_Supp_layer_neurons__Sept5.csv	0	Supp_layer_neurons	Sept5	6968	0	0	False	0			False	0	0	3.3095748364075916e-13
+baseline_Supp_layer_neurons__Slc25a1.csv	0	Supp_layer_neurons	Slc25a1	6968	0	0	False	0			False	0	0	0.0
+baseline_Supp_layer_neurons__Snap29.csv	0	Supp_layer_neurons	Snap29	6968	0	0	False	0			False	0	0	0.0
+baseline_Supp_layer_neurons__Tango2.csv	0	Supp_layer_neurons	Tango2	6968	0	0	True	1	0.7288389667254972	0.9997882731193743	False	0	0	1.8973711490843925e-13
+baseline_Supp_layer_neurons__Tmem191c.csv	0	Supp_layer_neurons	Tmem191c	6968	0	0	True	1	0.2270348489547604	1.0	False	0	0	0.0
+baseline_Supp_layer_neurons__Trmt2a.csv	0	Supp_layer_neurons	Trmt2a	6968	0	0	False	0			False	0	0	1.1102230246251565e-16
+baseline_Supp_layer_neurons__Txnrd2.csv	0	Supp_layer_neurons	Txnrd2	6968	0	0	False	0			False	0	0	3.0031532816110484e-13
+baseline_Supp_layer_neurons__Ufd1l.csv	0	Supp_layer_neurons	Ufd1l	6968	0	0	False	0			False	0	0	7.327471962526033e-14
+baseline_Supp_layer_neurons__Zdhhc8.csv	0	Supp_layer_neurons	Zdhhc8	6968	0	0	True	1	0.8495378925871464	0.9997712365608578	False	0	0	0.0

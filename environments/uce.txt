@@ -1,0 +1,22 @@
+# UCE (Universal Cell Embeddings): the environment of baselines/foundation_models/uce_run_human.py
+# and uce_run_mouse.py. On the human screens (Frangieh, Replogle essential and genome-wide) the
+# prepare and check steps ran in it too.
+#
+# On record: the versions every UCE run wrote into its run_provenance.json (the same in all runs),
+# below. The environment was installed from UCE's own requirements.txt at the commit below.
+# Not on record: the Python version and the full package list.
+#
+# UCE is not an installable package at that commit; clone it and keep it as a folder (the runner
+# starts its official script from there):
+#     git clone https://github.com/snap-stanford/UCE.git
+#     git -C UCE checkout 9c416007be15ad6753dc84af4468c1dc10421ab9
+#     pip install -r UCE/requirements.txt
+#     pip install -r environments/uce.txt --extra-index-url https://download.pytorch.org/whl/cu121
+#
+# torch ran as 2.1.1+cu121 (CUDA 12.1 wheels), on NVIDIA H200 NVL GPUs.
+numpy==1.26.4
+torch==2.1.1
+scanpy==1.10.2
+anndata==0.11.4
+accelerate==0.24.0
+pandas==2.2.2

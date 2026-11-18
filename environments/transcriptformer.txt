@@ -1,0 +1,11 @@
+# TranscriptFormer: the environment of the `transcriptformer inference` runs in
+# baselines/foundation_models/. On Frangieh and the Replogle screens the prepare and check steps
+# ran in it too (with `python -I`), and on Replogle genome-wide also the chunk split and merge.
+#
+# On record: Python 3.11, transcriptformer 0.6.1 and torch 2.5.1+cu124 (CUDA 12.4), on NVIDIA
+# H200 NVL GPUs. Not on record: the full package list of that environment; transcriptformer's own
+# dependencies were installed with it.
+#
+#     pip install -r environments/transcriptformer.txt
+transcriptformer==0.6.1
+torch==2.5.1

@@ -1,0 +1,57 @@
+{
+ "stem": "replogle2022_K562_essential_nullelem",
+ "created": "2026-10-03 14:31:30 CEST",
+ "purpose": "pre-registration of the split of the core non-targeting elements into the control pool and the elements tested as perturbations: written before any score of this dataset existed",
+ "method": "elements = sorted(unique sgID_AB of the core non-targeting cells); perm = numpy.random.default_rng(1).permutation(n); perm_rank[i] = position of element i in perm; role = null_arm if perm_rank < n_null (48 = n // 2) else control_pool",
+ "independence": "the split function reads only the sorted element ids and the seed (no cell count, expression or score); n_cells_source is descriptive, computed after the split",
+ "seed_split": 1,
+ "n_elements": 97,
+ "n_null_arm": 48,
+ "n_control_pool": 49,
+ "null_label": "NTCelem_<A>_<B> for sgID_AB 'non-targeting_<A>|non-targeting_<B>'; guide_type 'null_arm'",
+ "elements_md5": "e26167fff5bde1958257cd5ce3e71338",
+ "source": {
+  "path": "K562_essential.obs.pkl",
+  "kind": "deposit obs pickle (gene, sgID_AB)",
+  "md5": "9c968275ab0291b34775a9ed2fbc135b",
+  "n_cells": 310385
+ },
+ "versions": {
+  "python": "3.10.14",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "note": "numpy Generator permutation/choice streams verified identical in numpy 1.26.4 and 2.2.6"
+ },
+ "tsv": {
+  "name": "replogle2022_K562_essential_nullelem_element_split.tsv",
+  "md5": "dd9e7913101711b5fb8d44145a41414f"
+ },
+ "expected_build": {
+  "cap": 1000,
+  "seed_ctrl": 0,
+  "min_cells": 76,
+  "cells_source": 310385,
+  "controls_source": 10691,
+  "null_arm_cells": 5164,
+  "control_pool_cells": 5527,
+  "controls_kept": 1000,
+  "surplus_pool_cells": 4527,
+  "targeting_cells": 299694,
+  "targets": 2057,
+  "null_arms": 48,
+  "ctrl1000_cells": 305858,
+  "ctrl1000_pairs": 2105,
+  "targets_ge76": 1570,
+  "null_arms_ge76": 35,
+  "targets_ge40": 1911,
+  "null_arms_ge40": 46,
+  "frozen_cells": 281303,
+  "frozen_pairs": 1605,
+  "null_arm_cells_frozen": 4422,
+  "null_arm_size_min_median_max": [
+   28,
+   107.0,
+   217
+  ]
+ }
+}

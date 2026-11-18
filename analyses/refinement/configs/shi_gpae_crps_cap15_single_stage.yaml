@@ -1,0 +1,81 @@
+# @package _global_
+# Shi, gpAE-CRPS in one training stage; as shi_gpae_nb_cap15_single_stage.yaml for CRPS.
+# Set data.raw_path and data.processed_dir to the model input on the command line (README.md).
+experiment_name: "shi_gpae_crps_cap15_single_stage"
+data:
+  raw_path: ???
+  processed_dir: ???
+  processed_file_name: "shi_model_input.h5ad"
+  u_column: 'umi_rank_z'
+  guide_column: 'gene_target'
+  perturbation_column: 'gene_target'
+
+task_name: "shi_gpae_crps_cap15_single_stage"
+use_all_as_train: true
+
+logger:
+  wandb_config:
+    name: "shi_gpae_crps_cap15_single_stage"
+    job_type: "shi_gpae_crps_cap15_single_stage"
+
+cell_types_of_interest:
+  - '005 L4-5 IT CTX Glut'
+  - '052 Pvalb Gaba'
+  - '151 TH Prkcd Grin2c Glut'
+
+cell_type_column: "predicted_group"
+control_condition: "Non_target"
+
+model:
+  backbone: hurdle_crps
+  latent_dim: 50
+  hidden_units: [512, 512]
+  beta: 0.01
+  dropout: 0.0
+  lib_size_conditioning: true
+  lib_size_column: "num_rna_umi"
+
+probe:
+  init_pi: 0.9
+  clf_iters: 7000
+  weight_decay: 5e-4
+  lr: 1e-4
+  hidden: [16]
+  dropout: 0.5
+  ctrl_mean_r_threshold: 0.15
+  ctrl_weight_mode: "r_matched"
+  max_outer_iters: 1
+  welch_gamma: 1.0
+  variance_moderation: "s0"
+  se_moderation_quantile: 0.05
+  mask_weight: 1000
+  clf_tau: 0.0
+  cap_per_category: 15
+  bonferroni_alpha_r: 0.0005668934240362812
+  bonferroni_alpha_u: 0.0005668934240362812
+  oof_k_folds: 3
+  hill_n: 8.0
+  hill_B_max: null
+  min_cells_per_ctpert: 76
+
+batch_size: 512
+
+train_params:
+  quantile_depth: 5
+  reconstruction: 'sample'
+  init_ae_iters: 27000
+  cont_ae_iters: 0
+  eval_freq: 1000
+  logs_freq: 500
+  cache_freq: 2000
+  logs_freq_heavy: 1000
+
+unweighted:
+  n_iters: 8000
+  reconstruct: false
+
+perturbations_of_interest: null
+
+features: 'all'
+
+weighted_features: null

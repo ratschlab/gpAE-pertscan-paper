@@ -1,0 +1,35 @@
+# Labels of the Shi screen: 410 detected of 6,043 tested pairs, in three cell types.
+# Input: shi_label_input.h5ad from data_prep/shi/ (log-normalised, up to 1,000 control cells per
+# cell type). Each cell type is tested on its own, so one run over all three equals one run per
+# cell type.
+#
+#   pertscan run --config labels/configs/shi.yaml
+data:
+  h5ad: shi_label_input.h5ad
+  already_normalized: true
+columns:
+  cell_type: predicted_group
+  perturbation: gene_target
+  control: Non_target
+cell_types:
+  - "005 L4-5 IT CTX Glut"
+  - "052 Pvalb Gaba"
+  - "151 TH Prkcd Grin2c Glut"
+params:
+  top_n_features: 100
+  gene_s0_percentile: 5
+  s0_percentile: 5
+  control_in_shuffle: true
+  strata_column: null
+  exclude_target_gene: true
+  signed_selection: false
+  min_cells_per_perturbation: 40
+  min_cells_per_pert_per_ct: 40
+  n_reps: 1000
+  n_jobs: -1
+  low_memory: false
+  block_size: 8192
+output:
+  stats_dir: ./results/labels/shi/stats
+  significance_dir: ./results/labels/shi/significance
+  file_prefix: ""

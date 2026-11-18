@@ -1,0 +1,6 @@
+path	source	bytes	md5
+shi_model_input.h5ad	data_prep/shi (rebuilt from public data)	99806302020	34f75f1b1c0d73a21388c13923ec2ed5
+santinha_model_input.h5ad	data_prep/santinha (rebuilt from public data)	2979778537	0a15ca52cd7534d951c84f0a52e85ad0
+frangieh_model_input.h5ad	data_prep/frangieh (rebuilt from public data)	1512358566	b36e1254b3db87c31ced671d8d94f20f
+replogle_essential_model_input.h5ad	data_prep/replogle_essential (rebuilt from public data)	4332266360	5697998522fba896615c47853fa203a0
+replogle_genome_wide_model_input.h5ad	data_prep/replogle_genome_wide (rebuilt from public data)	26388693274	a825b199160e1eac94f33c8599ff3333

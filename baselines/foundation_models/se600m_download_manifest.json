@@ -1,0 +1,41 @@
+{
+ "repo": "arcinstitute/SE-600M",
+ "revision": "5a9a80f44f7ce32ce57059933ef0d735d7c10ce5",
+ "files": {
+  "README.md": {
+   "bytes": 823,
+   "sha256": "739f9dc508639ab84802f718ec495d2bcd30811b3510cfe49a2bb534c0eacde1",
+   "seconds": 1
+  },
+  "LICENSE.md": {
+   "bytes": 20850,
+   "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
+   "seconds": 0
+  },
+  "MODEL_LICENSE.md": {
+   "bytes": 9859,
+   "sha256": "513add0eb2b35e59ce7cd7ff1249b9104794f5fb879ec287a4a9a52e4a96b7a5",
+   "seconds": 0
+  },
+  "MODEL_ACCEPTABLE_USE_POLICY.md": {
+   "bytes": 5130,
+   "sha256": "6eb675a79981d59923be82e3931ef45187b373d7dff04ec7497c897d17d35c51",
+   "seconds": 0
+  },
+  "config.yaml": {
+   "bytes": 4597,
+   "sha256": "807d9f741a7b3c1243f361fa5672c92b3d7f775fccf890136cd8bff41618881a",
+   "seconds": 0
+  },
+  "protein_embeddings.pt": {
+   "bytes": 410886729,
+   "sha256": "a210e1cc7901513999b2bca3836ba9e2f203cd008be4e9a9d6412a2267de9748",
+   "seconds": 8
+  },
+  "se600m_epoch16.ckpt": {
+   "bytes": 11548282659,
+   "sha256": "b49bab144471f3b9318e1a661fb7b78bfa5110b500aee5c89d660f5f5927b7a5",
+   "seconds": 132
+  }
+ }
+}
