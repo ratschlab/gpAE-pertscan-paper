@@ -4,8 +4,8 @@ The code behind the paper *Perturbation-specific gene prioritization improves ef
 and representation learning for heterogeneous CRISPR screens* (Hugi et al., 2026).
 
 The paper's two methods are separate packages.
-- **[gpAE](https://github.com/ratschlab/gpAE-release)** is the gene-prioritized autoencoder.
-- **[pertscan](https://github.com/ratschlab/pertscan-release)** labels each perturbation as having a
+- **[gpAE](https://github.com/ratschlab/gpAE)** is the gene-prioritized autoencoder.
+- **[pertscan](https://github.com/ratschlab/pertscan)** labels each perturbation as having a
   detectable effect or not.
 
 ## Layout

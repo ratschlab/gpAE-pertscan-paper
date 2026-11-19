@@ -1,7 +1,7 @@
 # Training
 
 `make_configs.py` writes the experiment config of each dataset, backbone and seed with the config
-writer of [gpAE](https://github.com/ratschlab/gpAE-release), from `datasets.tsv` and `dataset_stats.tsv`.
+writer of [gpAE](https://github.com/ratschlab/gpAE), from `datasets.tsv` and `dataset_stats.tsv`.
 `gpAE train` then trains gpAE-NB, gpAE-CRPS, their ablations NB-VAE and CRPS and the baseline
 MSE-AE. Their latents feed the latent benchmark (Fig. 4a–c, Extended Data Fig. 4a, 4b,
 Supplementary Figs. 4 and 6, Supplementary Tables 4 and 5), and their reconstructions feed Fig. 6c
