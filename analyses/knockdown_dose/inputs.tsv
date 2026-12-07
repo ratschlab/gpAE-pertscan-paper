@@ -1,8 +1,0 @@
-path	bytes	md5
-analyses/knockdown_dose/bins_by_seed.csv	4674	44f43e617bc29c45f603e1942c4b45ef
-analyses/penetrance/per_pair_penetrance_weighting.csv	9439308	1b2e8ccb6a68197296cd463695a8d8d1
-analyses/rank_ratio/per_seed/seed1/per_pair_k562_EDND.csv	390099	5656f9c020df5c1634939498d4df545f
-analyses/rank_ratio/per_seed/seed2/per_pair_k562_EDND.csv	390029	6b21197b74a70aa5970f796056710e25
-analyses/rank_ratio/per_seed/seed3/per_pair_k562_EDND.csv	390072	fa664f9a4e875ac5042d4ab33e5d6f83
-analyses/rank_ratio/per_seed/seed4/per_pair_k562_EDND.csv	390167	279b5df90d7ab4a190d29d0014b95b97
-analyses/rank_ratio/per_seed/seed42/per_pair_k562_EDND.csv	390097	14fa682361eb0613f97cb4462848ac18

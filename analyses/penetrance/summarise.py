@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Penetrance of the strong perturbations, measured without gpAE: the source data of Extended Data
-Fig. 5b, of the x axis of Fig. 5a and of the main text's Mixscape shares.
+"""Penetrance of the strong perturbations, measured without gpAE: the source data of the x axis
+of Fig. 5a and of the main text's Mixscape shares.
 
 For each dataset's strong perturbations (at least 50 Wilcoxon DEGs; Santinha: its 4 strong pairs
 among the 12 arrayed-validated ones, by the tier rule of labels/tiers/), non-targeting ones left
 out, the medians over pairs of three estimators from the per-pair table of penetrance_table.py:
-  - frac_ko: the share of a pair's guide-labelled cells that Mixscape classifies as knocked out,
+  - frac_ko: the share of a pair's guide-labeled cells that Mixscape classifies as knocked out,
     over the pairs where Mixscape does not abstain (the x axis of Fig. 5a and the main text);
-  - pi_mom_rel: response homogeneity, 1 when every guide-labelled cell shifts by the same amount,
-    over the pairs whose cross-fitted shift is identifiable (t >= 5);
+  - pi_mom_rel: response homogeneity, 1 when every guide-labeled cell shifts by the same amount,
+    over the pairs whose cross-fitted shift is identifiable (t >= 5; not shown in the paper);
   - ot_pi_S50_wm: the share of cells whose own target lies below the controls' median, where the
-    controls' expected count is at least 1 (not measurable in Santinha).
+    controls' expected count is at least 1 (not measurable in Santinha; not shown in the paper).
 The medians are checked against penetrance_by_dataset_tier.csv of penetrance_table.py.
 Santinha's per-tier table also has 95% percentile bootstrap intervals over pairs (B = 2,000,
 default_rng(20261030), drawn in the order of the table); no printed number uses them.
 
 Inputs (inputs.tsv): per_pair_penetrance_weighting.csv and penetrance_by_dataset_tier.csv
 (penetrance_table.py), labels/tables/santinha/tiers.csv.
-Outputs (--out-dir): ed_fig5b.tsv, santinha_tiers.tsv, text_numbers.tsv.
+Outputs (--out-dir): strong_perturbations.tsv, santinha_tiers.tsv, text_numbers.tsv.
 
 Example (from the repository root):
     python -m analyses.penetrance.summarise --inputs <deposit root> --out-dir penetrance_out
@@ -36,7 +36,7 @@ LINE_TABLE = "analyses/penetrance/penetrance_by_dataset_tier.csv"
 SANTINHA_TIERS = "labels/tables/santinha/tiers.csv"
 
 # (key in the per-pair table, label in penetrance_by_dataset_tier.csv, dataset), in the row order
-# of Extended Data Fig. 5b's table
+# of the strong-perturbation table
 DATASETS = [("santinha", "Santinha", "Santinha"), ("shiD", "Shi-D", "Shi"),
             ("k562", "K562", "Replogle essential"), ("frangiehD", "Frangieh-D", "Frangieh")]
 B = 2000
@@ -109,8 +109,8 @@ def strong_pairs(per_pair, tiers, key):
 
 
 def strong_tier_table(per_pair, tiers):
-    """Extended Data Fig. 5b: per dataset, the medians of the three estimators over its strong
-    pairs, with the number of pairs behind each median."""
+    """Per dataset, the medians of the three estimators over its strong pairs, with the number of
+    pairs behind each median."""
     rows = []
     for key, _, name in DATASETS:
         d = strong_pairs(per_pair, tiers, key)
@@ -153,12 +153,12 @@ def text_numbers(fig):
                "Frangieh": "81%"}
     rows = []
     for _, r in fig.iterrows():
-        rows.append(dict(item="Main text; Fig. 5a; Extended Data Fig. 5b",
+        rows.append(dict(item="Main text; Fig. 5a",
                          quantity=f"Mixscape knockout fraction of strong perturbations, median, "
                                   f"{r.dataset} (printed: {printed[r.dataset]})",
                          value=r.mixscape_ko))
     for _, r in fig.iterrows():
-        rows.append(dict(item="Extended Data Fig. 5b",
+        rows.append(dict(item="Fig. 5a",
                          quantity=f"strong pairs behind the medians, {r.dataset}",
                          value=int(r.n_pairs)))
     return pd.DataFrame(rows, dtype=object)      # keeps counts as integers
@@ -181,7 +181,7 @@ def main():
     s = fig[fig.dataset == "Santinha"].iloc[0]
     assert (v.fracKO_detected_med, v.pimom_rel_med) == (s.mixscape_ko, s.homogeneity)
     os.makedirs(a.out_dir, exist_ok=True)
-    fig.to_csv(os.path.join(a.out_dir, "ed_fig5b.tsv"), sep="\t", index=False)
+    fig.to_csv(os.path.join(a.out_dir, "strong_perturbations.tsv"), sep="\t", index=False)
     santinha.to_csv(os.path.join(a.out_dir, "santinha_tiers.tsv"), sep="\t", index=False)
     text_numbers(fig).to_csv(os.path.join(a.out_dir, "text_numbers.tsv"), sep="\t", index=False)
     print(fig.to_string(index=False))

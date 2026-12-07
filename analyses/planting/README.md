@@ -1,6 +1,6 @@
 # Planting non-responders into real perturbations
 
-This folder tests causally whether gpAE–Welch gains where many labelled cells do not respond. For
+This folder tests causally whether gpAE–Welch gains where many labeled cells do not respond. For
 30 detected perturbations each of Replogle essential and Frangieh, it plants control cells that no
 model saw into the perturbed group at 0, 25, 50 and 75%, re-runs gpAE's classifiers and measures
 how well gpAE–Welch and Welch recover the genes of the perturbation's held-out cells. It feeds

@@ -1,5 +1,5 @@
 # @package _global_
-# gpAE-NB on the composition-shift object (Fig. 5d, Extended Data Fig. 5e), trained with seeds 42, 1
+# gpAE-NB on the composition-shift object (Fig. 5d, Extended Data Fig. 5c), trained with seeds 42, 1
 # and 2. Every key and value is that of the paper's runs except the data paths, which you fill in,
 # the object's file name and the run names (names enter no seed).
 #

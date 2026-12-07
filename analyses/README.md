@@ -32,10 +32,8 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Extended Data Fig. 4a, 4b | [`latent_benchmark`](latent_benchmark/); the dagger of 4b: [`heldout_ablation_budget`](heldout_ablation_budget/) |
 | Extended Data Fig. 4c | [`responding_half`](responding_half/) |
 | Extended Data Fig. 5a | [`rank_ratio`](rank_ratio/) |
-| Extended Data Fig. 5b | [`penetrance`](penetrance/) |
-| Extended Data Fig. 5c | [`knockdown_dose`](knockdown_dose/) |
-| Extended Data Fig. 5d | [`mixscape_tests`](mixscape_tests/) |
-| Extended Data Fig. 5e | [`mixscape_tests`](mixscape_tests/); the rows without Mixscape: [`composition_shift`](composition_shift/) |
+| Extended Data Fig. 5b | [`mixscape_tests`](mixscape_tests/) |
+| Extended Data Fig. 5c | [`mixscape_tests`](mixscape_tests/); the gpAE–Welch rows: [`composition_shift`](composition_shift/) |
 | Extended Data Fig. 6a–d | [`zero_fraction_mechanism`](zero_fraction_mechanism/) |
 | Supplementary Fig. 1a–f | [`semisynthetic_benchmark`](semisynthetic_benchmark/) |
 | Supplementary Fig. 2a, 2b | [`guide_umi_response`](guide_umi_response/) |
@@ -53,12 +51,13 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Supplementary Tables 11a, 11b | [`heldout_ablation_budget`](heldout_ablation_budget/) |
 | Supplementary Tables 12a–c, 13 | [`reconstruction_metrics`](reconstruction_metrics/); the zero-fraction row of 13: [`zero_fraction_mechanism`](zero_fraction_mechanism/) |
 | Supplementary Table 14a–c | [`confounding`](confounding/) |
+| Supplementary Note 1 | [`pertscan_vs_etest`](pertscan_vs_etest/) (real screens), [`semisynthetic_benchmark`](semisynthetic_benchmark/) (simulations) |
 
 ## The folders
 
 | folder | what it computes |
 |---|---|
-| `semisynthetic_benchmark` | pertscan and the E-test on simulated screens with known truth: power, realised FDR and false calls |
+| `semisynthetic_benchmark` | pertscan and the E-test on simulated screens with known truth: power, realized FDR and false calls |
 | `pertscan_vs_etest` | the calls of pertscan and the E-test on the real screens, their overlap, DEG counts and true-negative calls |
 | `call_evidence` | independent support for each detection group: replication on a held-out guide or cell half, complex partners, growth defects |
 | `etest_ablations` | the E-test and pertscan one component at a time, and the shared-space ablation |
@@ -72,14 +71,13 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | `heldout_control_null` | the benchmark calibrated against held-out control cells |
 | `wilcoxon_labels` | the benchmark against labels that do not use pertscan |
 | `heldout_ablation_budget` | training versus held-out cells, the weight ablation and the training budgets |
-| `label_coupling` | whether labelling and scoring on the same cells inflates AUPRC |
+| `label_coupling` | whether labeling and scoring on the same cells inflates AUPRC |
 | `refinement` | the optional refinement loop |
 | `rank_ratio` | the ED/ND rank ratio of gpAE–Welch, Welch and Wilcoxon |
 | `penetrance` | the penetrance of strong perturbations, measured without gpAE |
-| `knockdown_dose` | gpAE–Welch's gain by knockdown fraction in Replogle essential |
 | `mixscape_tests` | gpAE–Welch against Mixscape-based tests |
 | `arrayed_recovery` | recovery of the arrayed reference genes at a matched empirical FDR |
-| `planting` | gains of gpAE–Welch after planting responders into the arms |
+| `planting` | gains of gpAE–Welch after planting non-responders into the arms |
 | `composition_shift` | pseudo-perturbations of control cells with a shifted cell composition |
 | `reconstruction_metrics` | reconstruction fidelity of every method |
 | `zero_fraction_mechanism` | why CRPS reconstructs zero fractions better |

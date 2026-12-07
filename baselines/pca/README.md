@@ -1,6 +1,6 @@
 # PCA
 
-`run_pca.py` fits a 50-component PCA of log-normalised expression (all genes, every cell) to a
+`run_pca.py` fits a 50-component PCA of log-normalized expression (all genes, every cell) to a
 model input, once per dataset with seed 42, and writes the projection of every cell. The latent
 enters the latent benchmark (Fig. 4a, Extended Data Fig. 4a, Supplementary Tables 4 and 5) and the
 benchmark on each pair's responding half (Extended Data Fig. 4c). The fitted components give the

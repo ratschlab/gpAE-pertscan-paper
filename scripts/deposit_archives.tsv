@@ -1,6 +1,6 @@
 archive	files	bytes	md5
 analyses-arrayed_recovery.tar.gz	4	86582	4ad6f0a0c180f715bc5937f64511cea6
-analyses-call_evidence.tar.gz	8	188250	d392a6f16793d1b2469e47c38106ec02
+analyses-call_evidence.tar.gz	9	198018	9dc702ef740bc9a0c182666f060726ea
 analyses-composition_shift.tar.gz	4	103927	53b5ce5bcb0d84131bdc7515a1b3ac4c
 analyses-confounding.tar.gz	3	5765506	5507be531f531f17404d591593349e5d
 analyses-etest_ablations.tar.gz	8	6830	e5d465be50191a416bb6881ace0a98bd
@@ -8,7 +8,6 @@ analyses-external_screens.tar.gz	23	184370	bbc13fa57cebaf16b5ba961aa45da6ed
 analyses-guide_umi_response.tar.gz	2	14771099	7b92c9a649c0761c6b113a22af278339
 analyses-heldout_ablation_budget.tar.gz	97	41798547	eed29c98ad4381473280ad106365f48f
 analyses-heldout_control_null.tar.gz	6	54449	bfeec5770ea41a1ba2f5fc8216cce289
-analyses-knockdown_dose.tar.gz	1	2135	43c0a5e89c396292abc82b597c54b86a
 analyses-label_coupling.tar.gz	118	79993322	2a9a8eac7188e1a5a75caf2f03120646
 analyses-latent_benchmark.tar.gz	53	9384643	001f03206dac4de5c634d690e8461201
 analyses-mixscape_tests.tar.gz	6	762544	084385cb9d1e34cc16785d6e4e049ae9

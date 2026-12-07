@@ -1,4 +1,4 @@
-# Replogle essential element-level calibration gate: pre-registration
+# Replogle essential element-level calibration gate: design
 
 Replogle et al. 2022 (Cell), the essential-scale CRISPRi Perturb-seq screen in K562 cells. One
 partition, `cell_type = "K562"`. `perturbation` is the target gene. One library element
@@ -27,7 +27,7 @@ reported diagnostics that do not change the verdict.
 - **Earlier calibration of per-guide or per-site negative controls:**
   - Shi TH Prkcd Grin2c Glut safe-targeting arms: 1 of 94 called at q < 0.05.
   - Frangieh intergenic arms: 4 of 91.
-  - Shi complete-null realised FDR: 0.056.
+  - Shi complete-null realized FDR: 0.056.
 - **Replogle essential by gem_group:** `pertscan diagnose` on the authors' obs gives 5.6% of the
   perturbations concentrated at p < 0.05 (5% expected), median z +0.03.
 - **The authors' pseudobulk** (`K562_essential_raw_bulk_01.h5ad`, obs only, read while writing
@@ -68,7 +68,7 @@ agree more than elements of different genes?
   - G2 fails at **k+ ≥ 32**;
   - R7's worst case is (k+6)/52.
 - **Production run:** unstratified, 1,000 replicates, controls in the shuffle, top-100, gene s0
-  = s0 = 5th percentile, `--exclude-target-gene` plus the CRISPRi neighbour list of the data
+  = s0 = 5th percentile, `--exclude-target-gene` plus the CRISPRi neighbor list of the data
   preparation. A call is `qval_l2_sam < 0.05`.
 
 ## 4. Criteria (binding)
@@ -110,7 +110,7 @@ catches a common mode of the shared 1,000-cell control.
 **Concordance:** split-half concordance (`element_replication.py`). The 1,000 controls are split
 into random halves H1/H2, three times (seed 20261003). For an element and a half, the top-100
 genes are chosen by pertscan's own statistic (`_moderated_score`, gene s0 = 5th percentile, |d|),
-with the gene's own target and listed neighbours blocked. The score is the Pearson r between
+with the gene's own target and listed neighbors blocked. The score is the Pearson r between
 logFC(e vs H1) and logFC(f vs H2) on e's top-100 genes, averaged over both directions and the
 three splits. This gives `R[A_i, B_j]`, where A is the larger and B the second element.
 
@@ -124,7 +124,7 @@ passes nor fails, and the verdict says so.
 
 **Why every qualifying gene, not just the ED genes:** a gene-level ED call pools both elements,
 so it preferentially selects element pairs whose offsets happen to align. Restricting to ED genes
-would bias G3 towards PASS under pure element artefacts (a collider bias).
+would bias G3 toward PASS under pure element artifacts (a collider bias).
 
 ### Verdict
 
@@ -135,7 +135,7 @@ names the failing criteria. The script computes the verdict; it is not decided b
 
 - G1 alone, at n ≈ 46, tolerates up to 8 calls (17%).
 - G2 adds sensitivity to a shift.
-- G3 tests what non-targeting elements cannot: artefacts that only targeting elements carry, e.g.
+- G3 tests what non-targeting elements cannot: artifacts that only targeting elements carry, e.g.
   guide-specific off-target binding. It does this by requiring two independent elements of one
   gene to agree beyond unrelated genes.
 
@@ -216,8 +216,8 @@ None. The gate rule of section 4 is unchanged.
 - **D5–D6.** The DEG setup and the pinned exact counts are accepted.
 
 **The exclusion list covers every tested target.**
-- pertscan's exclusion list holds the neighbours of every target with ≥ 40 cells, because
-  pertscan scores every such target, so the neighbours of the targets with 40–75 cells are listed
+- pertscan's exclusion list holds the neighbors of every target with ≥ 40 cells, because
+  pertscan scores every such target, so the neighbors of the targets with 40–75 cells are listed
   too.
 - `check_inputs.py` requires that this list, restricted to the benchmark labels (≥ 76 cells),
   equals the list of genes whose expression the training data redraws, as sets of (perturbation,
@@ -275,7 +275,7 @@ not from any result of this gate.
 - **Consequence for G3.** One element is usually ineffective. Section 6's expectation that G3
   "should pass by a wide margin unless one element of a pair is often ineffective" is therefore
   weakened: G3 pools all 96 genes and may lose power, or FAIL for a biological reason (inert
-  alternative-promoter elements) rather than an artefact. Per D1, the G3 rule stays unchanged.
+  alternative-promoter elements) rather than an artifact. Per D1, the G3 rule stays unchanged.
   R5b shows whether the effective pairs replicate. An amendment of G3 (for example to the 27 genes
   with both elements effective) was possible only before the production run completed; none was
   made.

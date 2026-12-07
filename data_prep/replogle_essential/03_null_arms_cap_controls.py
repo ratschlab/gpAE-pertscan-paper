@@ -4,10 +4,10 @@ The core non-targeting library elements (one sgID_AB, a dual-sgRNA vector, each)
 two halves. The cells of one half form the control pool; each element of the other half is kept
 as its own perturbation (NTCelem_<A>_<B>, guide_type 'null_arm'), which should show no effect.
 One element per arm, so a guide-level (clonal) effect shows up.
-  split            pre-registers the split from the sorted element ids and --seed-split alone: the
-                   first n // 2 elements of the permutation are tested (48 of 97); the shipped
-                   split is prereg/replogle_essential_element_split.tsv.
-  expect-controls  pre-registers the 1,000 kept controls, which build --expect-kept-controls
+  split            fixes the split in advance, from the sorted element ids and --seed-split
+                   alone: the first n // 2 elements of the permutation are tested (48 of 97); the
+                   shipped split is fixed_inputs/replogle_essential_element_split.tsv.
+  expect-controls  fixes the 1,000 kept controls in advance, which build --expect-kept-controls
                    compares with its own draw before any output is renamed.
   build            from the base file of 02_build_h5ad.py and the split TSV (refused unless the
                    split is reproduced exactly): 1,000 controls drawn from the pool cells
@@ -166,8 +166,8 @@ def cmd_split(a):
     null_el = [e for e, r in zip(elements, roles) if r == NULL_ROLE]
     exp = expected_counts(pert, guide, null_el, a.cap, a.min_cells)
     rec = {"stem": a.stem, "created": time.strftime("%Y-%m-%d %H:%M:%S %Z"),
-           "purpose": "pre-registration of the per-element split of the core non-targeting "
-                      "elements: written before any score of this dataset exists",
+           "purpose": "the per-element split of the core non-targeting elements, fixed in "
+                      "advance: written before any score of this dataset exists",
            "method": "elements = sorted(unique sgID_AB of the core non-targeting cells); perm = "
                      f"numpy.random.default_rng({a.seed_split}).permutation(n); perm_rank[i] = "
                      f"position of element i in perm; role = null_arm if perm_rank < n_null "
@@ -223,7 +223,7 @@ def cmd_expect_controls(a):
     ctrl = gene == NON_TARGETING
     elements = sorted(set(guide[ctrl].tolist()))
     if split["guide_id"].tolist() != elements:
-        fail("the deposit's control elements != the elements of the pre-registered split")
+        fail("the deposit's control elements != the elements of the fixed split")
     pool_el = split.loc[split["role"] == POOL_ROLE, "guide_id"].tolist()
     pool = ctrl & np.isin(guide, pool_el)
     o = pd.DataFrame({"cell_type": np.full(len(obs), CELL_TYPE)})
@@ -237,7 +237,7 @@ def cmd_expect_controls(a):
     tsv.write_text(df[KEPT_ID_COLS].to_csv(sep="\t", index=False))
     per_el = pd.Series(guide[rows]).value_counts()
     rec = {"stem": a.stem, "created": time.strftime("%Y-%m-%d %H:%M:%S %Z"),
-           "purpose": "the expected 1,000 kept controls, pre-registered so that the build "
+           "purpose": "the expected 1,000 kept controls, fixed in advance so that the build "
                       "(build --expect-kept-controls) byte-compares its draw against it",
            "method": f"cap_controls(): control-pool cells of the pinned split in file order, numpy "
                      f"default_rng({a.seed_ctrl}).choice(rows, {a.cap}, replace=False), cell type "
@@ -282,7 +282,7 @@ def partial(p):
 def read_split(path, expect_md5):
     h = md5(path)
     if expect_md5 and h != expect_md5:
-        fail(f"{path}: md5 {h} != --expect-split-md5 {expect_md5} (not the pre-registered split)")
+        fail(f"{path}: md5 {h} != --expect-split-md5 {expect_md5} (not the shipped split)")
     t = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
     if list(t.columns) != SPLIT_COLS:
         fail(f"{path}: columns {list(t.columns)} != {SPLIT_COLS}")
@@ -454,7 +454,7 @@ def cmd_build(a):
             fail(f"{a.split_json}: records tsv md5 {split_js.get('tsv', {}).get('md5')} != "
                  f"{split_md5}")
         if int(split_js.get("seed_split", -1)) != a.seed_split:
-            fail(f"--seed-split {a.seed_split} != the pre-registered seed "
+            fail(f"--seed-split {a.seed_split} != the seed of the fixed split "
                  f"{split_js.get('seed_split')}: refusing")
 
     b_obs, b_var, b_uns = (Z.read_part(base, k) for k in META)
@@ -468,11 +468,11 @@ def cmd_build(a):
         fail("a non-targeting element id also labels targeting cells")
     if split["guide_id"].tolist() != elements:
         fail(f"the base's {len(elements)} control elements != the {len(split)} elements of the "
-             f"pre-registered split")
+             f"fixed split")
     n_null = int((split["role"] == NULL_ROLE).sum())
     if split_js is not None and (int(split_js.get("n_null_arm", -1)) != n_null
                                  or int(split_js.get("n_elements", -1)) != len(elements)):
-        fail(f"null-arm / element counts {n_null} / {len(elements)} != the pre-registered "
+        fail(f"null-arm / element counts {n_null} / {len(elements)} != the fixed "
              f"{split_js.get('n_null_arm')} / {split_js.get('n_elements')}: refusing")
     rank, roles, labels = derive_split(elements, a.seed_split, n_null)
     if not (np.array_equal(rank, split["perm_rank"].to_numpy())
@@ -480,7 +480,7 @@ def cmd_build(a):
             and list(labels) == split["perturbation"].tolist()):
         fail(f"the split re-derived with default_rng({a.seed_split}) and n_null {n_null} differs "
              f"from the "
-             f"pre-registered {Path(a.split_tsv).name} (wrong seed, or an edited split): refusing")
+             f"fixed {Path(a.split_tsv).name} (wrong seed, or an edited split): refusing")
     log(f"split reproduced: {len(elements)} elements, {n_null} null-arm / {len(elements) - n_null} "
         f"control-pool (default_rng({a.seed_split}); {Path(a.split_tsv).name} md5 {split_md5})")
     null_el = [e for e, r in zip(elements, roles) if r == NULL_ROLE]
@@ -508,10 +508,10 @@ def cmd_build(a):
         got_txt = kept_identity_text(cell_table(np.flatnonzero(keep)).to_csv(sep="\t", index=False))
         if got_txt != e_path.read_text():
             fail(f"the {int(keep.sum()):,} kept controls (cell_type, base_row, guide_id, "
-                 f"gem_group) differ from the pre-registered {e_path.name}: the control draw is "
+                 f"gem_group) differ from the fixed {e_path.name}: the control draw is "
                  f"not the expected one (python env?); refusing "
                  "before anything is written")
-        log(f"kept controls byte-identical to the pre-registered {e_path.name} (md5 {md5(e_path)}; "
+        log(f"kept controls byte-identical to the fixed {e_path.name} (md5 {md5(e_path)}; "
             f"numpy {np.__version__})")
     log(f"controls: {int(ctrl.sum()):,} in {len(elements)} elements -> {int(is_null.sum()):,} "
         f"null-arm cells in {n_null} arms, control pool {before} -> kept {after} "
@@ -747,7 +747,7 @@ def cmd_build(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("split", help="pre-register the element split (obs only)")
+    s = sub.add_parser("split", help="fix the element split in advance (obs only)")
     s.add_argument("--obs-pkl", default=None, help="deposit obs pickle (columns gene, sgID_AB)")
     s.add_argument("--base", default=None,
                    help="or: the base h5ad of 02_build_h5ad.py (reads obs only)")
@@ -759,7 +759,7 @@ def main(argv=None):
     s.add_argument("--cap", type=int, default=1000, help="for the expected counts only")
     s.add_argument("--min-cells", type=int, default=76, help="for the expected counts only")
     e = sub.add_parser("expect-controls",
-                       help="pre-register the expected 1,000 kept controls (obs only)")
+                       help="fix the expected 1,000 kept controls in advance (obs only)")
     e.add_argument("--obs-pkl", required=True)
     e.add_argument("--split-tsv", required=True)
     e.add_argument("--expect-split-md5", default=None)
@@ -771,7 +771,7 @@ def main(argv=None):
                        help="build the file with at most 1,000 controls and the file of the "
                             "pairs with at least 76 cells")
     b.add_argument("--base", required=True)
-    b.add_argument("--split-tsv", required=True, help="the pre-registered <stem>_element_split.tsv")
+    b.add_argument("--split-tsv", required=True, help="the fixed <stem>_element_split.tsv")
     b.add_argument("--split-json", default=None,
                    help="its JSON: seed and expected counts cross-checked")
     b.add_argument("--expect-split-md5", default=None)
@@ -787,7 +787,7 @@ def main(argv=None):
     b.add_argument("--expect-model-input-cells", type=int, default=None)
     b.add_argument("--expect-model-input-pairs", type=int, default=None)
     b.add_argument("--expect-kept-controls", default=None,
-                   help="<stem>_expected_kept_controls.tsv (pre-registered)")
+                   help="<stem>_expected_kept_controls.tsv (fixed in advance)")
     b.add_argument("--expect-kept-controls-md5", default=None)
     a = ap.parse_args(argv)
     return {"split": cmd_split, "expect-controls": cmd_expect_controls,

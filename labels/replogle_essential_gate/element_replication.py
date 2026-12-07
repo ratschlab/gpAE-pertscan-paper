@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Element-level replication inputs of the Replogle essential calibration gate (G3, R1b and R4).
 
-See PREREGISTRATION.md. The unit is the gene: the 117 genes with >= 76 cells and two library
+See DESIGN.md. The unit is the gene: the 117 genes with >= 76 cells and two library
 elements (gene_transcript, one dual-sgRNA vector each; ZNF718 has three) are the replication
 check, compared with pairs of non-targeting elements tested as perturbations (NTCelem_*, "null
 arms"). The whole label input is read into memory.

@@ -18,7 +18,9 @@ screen. It feeds Fig. 2c and the numbers of the text next to it.
 The master and growth tables come from [`pertscan_vs_etest`](../pertscan_vs_etest/). The halves of
 `split_cells.py` are also those of [`heldout_ablation_budget`](../heldout_ablation_budget/) and
 [`label_coupling`](../label_coupling/). The complexes are the public Complex Portal 2026-10-17 and
-CORUM 5.3 releases, whose URLs are in `complex_map.py`.
+CORUM 5.3 releases, whose URLs are in `complex_map.py`. The held-out-half tables of Shi, Frangieh
+and Replogle essential also feed Supplementary Note 1, through
+[`pertscan_vs_etest`](../pertscan_vs_etest/).
 
 ```
 python scripts/fetch_data.py --out <dir> --only call_evidence

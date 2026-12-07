@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""gpAE-Welch against the Mixscape-based gene tests: the source data of Extended Data Fig. 5d, of
-the Mixscape rows of Extended Data Fig. 5e and of the main-text statement that the Mixscape
-workflows discriminated ED from ND pairs better than gpAE-Welch on every dataset.
+"""gpAE-Welch against the Mixscape-based gene tests: the source data of Extended Data Fig. 5b, of
+the Mixscape rows of Extended Data Fig. 5c and of the main-text statement that the Mixscape
+workflows discriminated ED from ND pairs better than gpAE-Welch across datasets.
 
 mixscape_rank_ratios.py computes everything; this script selects and renames:
-  - ed_fig5d.tsv (Extended Data Fig. 5d): per dataset, scope (pooled, per cell type or condition,
+  - ed_fig5b.tsv (Extended Data Fig. 5b): per dataset, scope (pooled, per cell type or condition,
     per tier against ND) and K = 10, 50, 100, the rank ratios of Welch, Wilcoxon, the two Mixscape
     tests and gpAE-Welch (five seeds: mean, min, max), and gpAE-Welch minus and divided by each
     Mixscape test with seed x pair bootstrap 95% CIs. The figure draws the pooled ratios
-    "gpAE-NB/MS_filtWilcox" and "gpAE-NB/MS_wtWelch" with their CIs.
-  - ed_fig5e_mixscape.tsv (Extended Data Fig. 5e, Mixscape rows): per Interneuron level of the
-    composition shift, genes called on the no-effect arms and the planted programme's average
+    "gpAE-NB/MS_filtWilcox" and "gpAE-NB/MS_wtWelch" at K = 50 with their CIs.
+  - ed_fig5c_mixscape.tsv (Extended Data Fig. 5c, Mixscape rows): per Interneuron level of the
+    composition shift, genes called on the no-effect arms and the planted program's average
     precision on the positive arms (mean, min, max over arms), for ms_filtwilcox (drawn) and
-    ms_wtwelch. The rows of the other tests are in analyses/composition_shift/.
-  - ed_fig5e_ko_cells.tsv (Extended Data Fig. 5e): cells that Mixscape classifies as knocked out
+    ms_wtwelch (not drawn). The gpAE-Welch rows are in analyses/composition_shift/.
+  - ed_fig5c_ko_cells.tsv (Extended Data Fig. 5c): cells that Mixscape classifies as knocked out
     per 150-cell pseudo-perturbation, by level and kind of arm, with the precision and recall of
     these calls against the 90 planted cells of positive arms.
   - text_numbers.tsv: the datasets where the pooled gpAE-Welch / Mixscape ratio and its CI are
@@ -52,7 +52,7 @@ def below_one_everywhere(r):
               if ((p[p.dataset == ds][f"gpAE-NB/{col}"] < 1).all()
                   and (p[p.dataset == ds][f"gpAE-NB/{col}_ci_hi"] < 1).all()
                   and len(p[p.dataset == ds]) == 3)]
-        rows.append(dict(item="Main text; Extended Data Fig. 5d",
+        rows.append(dict(item="Main text; Extended Data Fig. 5b",
                          quantity=f"datasets where gpAE-Welch's pooled rank ratio divided by that "
                                   f"of {name} is below 1 with its 95% CI below 1 at K = 10, 50 "
                                   f"and 100 (of {len(DATASETS)})",
@@ -74,10 +74,10 @@ def main():
     levels = pd.read_csv(inp.path(CS_LEVELS))
     ko = pd.read_csv(inp.path(CS_KO))
     os.makedirs(a.out_dir, exist_ok=True)
-    r.to_csv(os.path.join(a.out_dir, "ed_fig5d.tsv"), sep="\t", index=False)
+    r.to_csv(os.path.join(a.out_dir, "ed_fig5b.tsv"), sep="\t", index=False)
     levels[levels.test.isin(MIXSCAPE_ROWS)].to_csv(
-        os.path.join(a.out_dir, "ed_fig5e_mixscape.tsv"), sep="\t", index=False)
-    ko.to_csv(os.path.join(a.out_dir, "ed_fig5e_ko_cells.tsv"), sep="\t", index=False)
+        os.path.join(a.out_dir, "ed_fig5c_mixscape.tsv"), sep="\t", index=False)
+    ko.to_csv(os.path.join(a.out_dir, "ed_fig5c_ko_cells.tsv"), sep="\t", index=False)
     tn = below_one_everywhere(r)
     tn.to_csv(os.path.join(a.out_dir, "text_numbers.tsv"), sep="\t", index=False)
     show = r[r.scope == "pooled"][["dataset", "K", "gpAE-NB/MS_filtWilcox",

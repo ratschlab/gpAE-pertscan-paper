@@ -440,7 +440,7 @@ def main():
                     help="new folder for the series-A seed-0 re-generation (G10)")
     ap.add_argument("--anchor-seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--anchor-tol", type=float, default=0.0,
-                    help="0 (default, the pre-registered check G10) = byte equality; > 0 = files "
+                    help="0 (default, check G10) = byte equality; > 0 = files "
                     "that differ in bytes "
                          "may still pass if every float agrees to this relative tolerance (LOCAL "
                          "cross-environment check "
@@ -448,8 +448,7 @@ def main():
     ap.add_argument("--dry", action="store_true",
                     help="no prepared.h5ad; small files + digests only")
     ap.add_argument("--pi0", action="store_true",
-                    help="ALSO build the matched pi1=0 twin of each screen (not pre-registered "
-                                                       "to run)")
+                    help="ALSO build the matched pi1=0 twin of each screen (optional)")
     ap.add_argument("--simulate-module", default="pertscan.simulate")
     ap.add_argument("--summary", default=None,
                     help="GATES json path (default <out-root>/GATES_lowpen_<stamp>.json)")

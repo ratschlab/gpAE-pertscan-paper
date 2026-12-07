@@ -15,7 +15,7 @@ genes (adj_p_target, flagged_per_target). 05_redraw_own_target.py --flag-column 
   de            runs the Welch tests on the label input for the labels with >= --min-cells (40)
                 cells; writes <stem>_neighbours.tsv (one row per target),
                 <stem>_neighbours_secondary.tsv and <stem>_neighbours_manifest.json.
-The shipped outputs of self-aliases and candidates are in prereg/.
+The shipped outputs of self-aliases and candidates are in fixed_inputs/.
 
 Usage (from the repository root; the stem defaults to replogle_essential):
   python -m data_prep.replogle_essential.04_neighbour_genes self-aliases \\

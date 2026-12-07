@@ -1,7 +1,7 @@
 {
  "stem": "replogle2022_K562_essential_nullelem",
  "created": "2026-10-03 14:31:42 CEST",
- "purpose": "the expected 1,000 kept controls, pre-registered so that the build (03_null_arms_cap_controls.py build --expect-kept-controls) byte-compares its draw against it",
+ "purpose": "the expected 1,000 kept controls, fixed in advance so that the build (03_null_arms_cap_controls.py build --expect-kept-controls) byte-compares its draw against it",
  "method": "cap_controls(): control-pool cells of the pinned split in file order, numpy default_rng(0).choice(rows, 1000, replace=False), cell type 'K562'; columns ['cell_type', 'base_row', 'guide_id', 'gem_group'] (= build's _ctrl1000_kept_controls.tsv minus obs_name; base_row = deposit row, 02 keeps every row in order)",
  "produced_by": {
   "python": "3.10.14",

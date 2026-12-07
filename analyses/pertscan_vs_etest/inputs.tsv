@@ -1,4 +1,7 @@
 path	bytes	md5
+analyses/call_evidence/pairs/half_agreement_frangieh.tsv	36609	6bc8e98aff249d624958fefe9dbc9ce7
+analyses/call_evidence/pairs/half_agreement_k562.tsv	81689	c7e1b8e14c1831e1ccfe3b41a32b575a
+analyses/call_evidence/pairs/half_agreement_shi.tsv	96987	dbcb8b86bd24272797e43c83c10749f7
 analyses/pertscan_vs_etest/build_inputs/frangieh/etest_reference/IFNg/chunk0/cell_counts.tsv	1166	3030102754548c85870a41fc5f7fda49
 analyses/pertscan_vs_etest/build_inputs/frangieh/etest_reference/IFNg/chunk1/cell_counts.tsv	1162	af8f66202eddd1b27864af65ab3891f9
 analyses/pertscan_vs_etest/build_inputs/frangieh/etest_reference/IFNg/chunk2/cell_counts.tsv	1166	5a6b55e3706b884862789fdaf11288cd

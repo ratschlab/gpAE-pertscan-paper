@@ -1,7 +1,7 @@
 # The Santinha example
 
 This folder computes the Santinha example of gpAE from one seed-42 training run each of
-gpAE-CRPS, CRPS, gpAE-NB and NB-VAE. It gives the UMAPs coloured by pseudo-posterior (Fig. 3d and
+gpAE-CRPS, CRPS, gpAE-NB and NB-VAE. It gives the UMAPs colored by pseudo-posterior (Fig. 3d and
 the Santinha half of Extended Data Fig. 3a), each pair's latent energy distance as a permutation
 z-score (Fig. 3e) and the correlation of pseudo-posterior and perturbation score (Fig. 3f). The
 Replogle essential half of Extended Data Fig. 3a is in

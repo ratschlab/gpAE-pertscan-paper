@@ -5,9 +5,9 @@ For each pair whose target gene is measured, on the raw UMI counts (layers['coun
 model y ~ NB(L mu, theta) is fitted over the controls of the pair's cell type (L = the cell's UMI
 total), and each perturbed cell gets a randomised PIT u under it (near 0 if knocked down). The
 estimates are the Storey share pi_S(lambda) = 1 - #{u > lambda} / (n (1 - lambda)) for lambda =
-0.25, 0.5, 0.75 (a lower bound; pi_S50 is the "own target below controls" of Extended Data Fig. 5b)
-and the mixture (1 - pi) NB(L mu, theta) + pi NB(L kappa mu, theta), grid over kappa and EM for pi
-(pi_mix is the knocked-down fraction of Extended Data Fig. 5c). Pairs whose expected control count
+0.25, 0.5, 0.75 (a lower bound; pi_S50 is the "own target below controls" measure) and the
+mixture (1 - pi) NB(L mu, theta) + pi NB(L kappa mu, theta), grid over kappa and EM for pi (pi_mix
+is the knocked-down fraction). Neither is shown in the paper. Pairs whose expected control count
 E0 = mu median(L) is below 1 carry little information (penetrance_table.py keeps E0 >= 1).
 Calibration: the same estimators on the controls, on the redrawn object (--null-h5ad) and, for
 null perturbations (--null-prefix), on one expressed gene drawn per perturbation; --dataset (shi,

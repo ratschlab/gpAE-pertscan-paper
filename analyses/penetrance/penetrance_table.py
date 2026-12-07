@@ -3,11 +3,11 @@
 
 Per (cell type, perturbation) pair, the script joins penetrance estimators that do not use gpAE
 with the weighting effect of gpAE-Welch, LR<K>_<nb|crps> = ln(gpAE_topK / Welch_topK) for K = 10,
-50, 100, and summarises them by dataset and tier for analyses/penetrance/summarise.py (Extended
-Data Fig. 5b, x axis of Fig. 5a) and analyses/knockdown_dose/ (Extended Data Fig. 5c). The
-penetrance columns the paper reads are frac_ko (Mixscape knockout fraction, where Mixscape does
-not abstain), pi_mom_rel (response homogeneity relative to a homogeneous shift, where t_shift >= 5)
-and ot_pi_S50_wm and ot_pi_mix_wm (own target below the controls, where E0 >= 1). The weight
+50, 100, and summarizes them by dataset and tier for analyses/penetrance/summarise.py (x axis of
+Fig. 5a). The paper reads the penetrance column frac_ko (Mixscape knockout fraction, where Mixscape
+does not abstain). The table also holds pi_mom_rel (response homogeneity relative to a homogeneous
+shift, where t_shift >= 5) and ot_pi_S50_wm and ot_pi_mix_wm (own target below the controls, where
+E0 >= 1), which the paper does not show. The weight
 columns are the Kish efficiency, the mean posterior r and the r-weighted enrichments G_z, E_KO and
 E_kd, with pred = 2 ln G_z + ln Kish.
 

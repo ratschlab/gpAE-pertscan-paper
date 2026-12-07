@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gpAE-Welch against the two Mixscape-based gene tests: rank ratios, detection summary and the
-composition shift (Extended Data Fig. 5d, 5e).
+composition shift (Extended Data Fig. 5b, 5c).
 
 Inputs: the per-pair tables of baselines/mixscape/mixscape_gene_tests.py (Shi: its three
 per-cell-type outputs, joined here) or, with --joined, the joined per_pair_mixscape.csv.gz from the

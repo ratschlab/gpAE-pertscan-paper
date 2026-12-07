@@ -21,5 +21,5 @@ python -m analyses.rank_ratio.summarise --inputs <dir> --out-dir <out>
 `five_seeds.py --per-seed-dir` reruns the aggregation from the deposited per-pair tables, and each
 script's docstring gives an example command. The Welch and Wilcoxon tables come from
 [`labels/deg_counts/`](../../labels/deg_counts/). The per-pair tables also feed
-[`mixscape_tests`](../mixscape_tests/), [`knockdown_dose`](../knockdown_dose/) and
-[`penetrance`](../penetrance/), the source of the x axis of Fig. 5a.
+[`mixscape_tests`](../mixscape_tests/) and [`penetrance`](../penetrance/), the source of the x
+axis of Fig. 5a.

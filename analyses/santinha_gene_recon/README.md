@@ -19,6 +19,6 @@ python -m analyses.santinha_gene_recon.summarise --inputs <dir> --out-dir <out>
 
 The extraction scripts take each fit as `NAME=<decode dir>@<score dir>`, the folders of
 [`scoring/reconstruction/`](../../scoring/reconstruction/) named `santinha__<method>__s42` (with
-`__renorm` for draws renormalised to 10,000 counts per cell). The PCA decode
+`__renorm` for draws renormalized to 10,000 counts per cell). The PCA decode
 `santinha__pca__fixed42` comes from [`reconstruction_metrics`](../reconstruction_metrics/), and
 `candidate_genes.txt` lists the genes whose per-cell values are kept.

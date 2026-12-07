@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Composition shift in Santinha: the source data of Fig. 5d, of the rows of Extended Data Fig. 5e
-without Mixscape and of the design numbers printed in the Methods and the captions.
+"""Composition shift in Santinha: the source data of Fig. 5d, of the gpAE-Welch rows of Extended
+Data Fig. 5c and of the design numbers printed in the Methods and the captions.
 
 score.py tests each 150-cell pseudo-perturbation against the 1,077 comparison controls (Benjamini-
 Hochberg over all genes of an arm, a call is q < 0.05). Per test and Interneuron level (5% to 95%),
@@ -9,17 +9,18 @@ and, for gpAE-Welch, over the three training seeds: the genes called on the arms
 (Fig. 5d, left; all false positives) and the average precision of the planted programme's 100
 genes on the positive arms (Fig. 5d, right). Drawn tests: gpAE-Welch (matched), Welch
 (unweighted_s0), Welch (eBayes) (welch_ebayes) and Wilcoxon (wilcoxon); labelled_only is scored
-but not drawn. Extended Data Fig. 5e shows the same numbers next to the Mixscape tests
-(analyses/mixscape_tests/); the table here adds the positive arms' TPR and other genes called.
+but not drawn. Extended Data Fig. 5c draws the gpAE-Welch numbers next to Mixscape + Wilcoxon
+(analyses/mixscape_tests/). Its table here holds every test without Mixscape and adds the positive
+arms' TPR and other genes called.
 
 Design numbers come from the build tables of build_dataset.py: the comparison controls and their
-Interneuron share (the dashed line of Fig. 5d and Extended Data Fig. 5e), the pseudo-perturbations,
-the planted programme and the planted cells per positive arm (the dotted line of Extended Data
-Fig. 5e).
+Interneuron share (the dashed line of Fig. 5d and Extended Data Fig. 5c), the pseudo-perturbations,
+the planted program and the planted cells per positive arm (the dotted line of Extended Data
+Fig. 5c).
 
 Inputs (inputs.tsv): per_arm_tests.tsv (score.py), arms.tsv, cells.tsv.gz and programme.tsv
 (build_dataset.py).
-Outputs (--out-dir): fig5d.tsv, ed_fig5e_without_mixscape.tsv, text_numbers.tsv.
+Outputs (--out-dir): fig5d.tsv, ed_fig5c_without_mixscape.tsv, text_numbers.tsv.
 
 Example (from the repository root):
     python -m analyses.composition_shift.summarise --inputs <deposit root> \\
@@ -74,8 +75,9 @@ def fig5d_table(per):
 
 
 def by_level(per):
-    """Extended Data Fig. 5e, the tests without Mixscape: per test, kind of arm and level, the
-    genes called (no-effect arms) or the AP (positive arms), with TPR and other calls"""
+    """Extended Data Fig. 5c, the tests without Mixscape (drawn: gpAE-Welch): per test, kind of
+    arm and level, the genes called (no-effect arms) or the AP (positive arms), with TPR and other
+    calls"""
     allt = per[per.test.isin(DRAWN)].copy()
     rows = []
     for (test, kind, f), g in allt.groupby(["test", "kind", "f_inter"]):
@@ -101,7 +103,7 @@ def design_numbers(arms, cells, programme, per):
         raise ValueError("the design is not balanced")
     seeds = sorted(per.seed.dropna().astype(int).unique())
     rows = [
-        ("Fig. 5d; Extended Data Fig. 5e; Methods",
+        ("Fig. 5d; Extended Data Fig. 5c; Methods",
          "Interneuron share of the comparison controls, % (printed: 35%)",
          100 * n_inter / len(ctrl)),
         ("Methods", "comparison control cells", len(ctrl)),
@@ -120,7 +122,7 @@ def design_numbers(arms, cells, programme, per):
         ("Methods", "|log2FC| of the planted programme", float(programme.log2fc.abs().max())),
         ("Methods", "share of a positive pseudo-perturbation's cells carrying the programme",
          int(pos.n_penetrant.iloc[0]) / int(size.iloc[0])),
-        ("Extended Data Fig. 5e", "planted cells per positive pseudo-perturbation (dotted line)",
+        ("Extended Data Fig. 5c", "planted cells per positive pseudo-perturbation (dotted line)",
          int(pos.n_penetrant.iloc[0])),
         ("Fig. 5d; Methods", "training seeds of gpAE-Welch", len(seeds)),
     ]
@@ -142,7 +144,7 @@ def main():
     programme = pd.read_csv(inp.path(PROGRAMME), sep="\t")
     os.makedirs(a.out_dir, exist_ok=True)
     fig5d_table(per).to_csv(os.path.join(a.out_dir, "fig5d.tsv"), sep="\t", index=False)
-    by_level(per).to_csv(os.path.join(a.out_dir, "ed_fig5e_without_mixscape.tsv"), sep="\t",
+    by_level(per).to_csv(os.path.join(a.out_dir, "ed_fig5c_without_mixscape.tsv"), sep="\t",
                          index=False)
     tn = design_numbers(arms, cells, programme, per)
     tn.to_csv(os.path.join(a.out_dir, "text_numbers.tsv"), sep="\t", index=False)

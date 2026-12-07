@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The pre-registered element-level calibration gate of the Replogle essential labels.
+"""The element-level calibration gate of the Replogle essential labels.
 
-Implements PREREGISTRATION.md (this folder): the verdict (G1 call rate, G2 sign test, G3 element
+Implements DESIGN.md (this folder): the verdict (G1 call rate, G2 sign test, G3 element
 replication) is computed here and nowhere else. R1-R7 are pre-declared readouts that do not gate,
 and R1b (drift against element structure) and R5b (G3 on the genes whose two elements both knock
 their target down by >= 30% in the authors' table) are reported-only diagnostics. Non-targeting
@@ -40,7 +40,7 @@ from scipy import stats
 
 CT, CTRL, NULLP = "K562", "control", "NTCelem_"
 ALPHA, Q_ED = 0.05, 0.05
-G1_P, G2_P, G3_P = 0.05, 0.01, 0.01            # PREREGISTRATION.md, section 4
+G1_P, G2_P, G3_P = 0.05, 0.01, 0.01            # DESIGN.md, section 4
 MIN_G3_GENES, N_PERM, SEED = 20, 10000, 20261003
 # R5b: the authors' fold_expr <= 0.7 = >= 30% on-target knockdown (Replogle et al.'s criterion
 # of a 'strong perturbation')
@@ -457,7 +457,7 @@ def main():
             "R3": r3, "R4": r4, "R5": r5, "R5b": r5b, "R6": r6, "R7": r7, "provenance": prov}
     json.dump(summ, open(f"{a.out}/gate_summary.json", "w"), indent=1, default=str)
     L = [f"GATE VERDICT: {verdict}",
-         f"Replogle essential element-level calibration gate (PREREGISTRATION.md); production run "
+         f"Replogle essential element-level calibration gate (DESIGN.md); production run "
          f"{a.stats}",
          "",
          f"G1 call rate   : {g['k_called']}/{g['n']} per-element NTC arms called at q<{Q_ED} "
@@ -473,7 +473,7 @@ def main():
          f"called null arms: {', '.join(g['called']) or 'none'}",
          "",
          "FAIL DIAGNOSTICS (reported, NOT gating; read these before any decision -- "
-         "PREREGISTRATION R1/R1b/R6/R5b/R7/R2):"]
+         "DESIGN.md R1/R1b/R6/R5b/R7/R2):"]
     L += diagnostics_block(r1, r1b, r2, r5b, r6, r7, g)
     L += ["",
          "REPORTED (not gating):",

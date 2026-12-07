@@ -1,5 +1,6 @@
-"""Source-data tables of Fig. 1b, 1c, Extended Data Fig. 1a-d and Supplementary Fig. 1a-f: pertscan
-and the scPerturb E-test on the semi-synthetic screens.
+"""Source-data tables of Fig. 1b, 1c, Extended Data Fig. 1a-d, Supplementary Fig. 1a-f and the
+semi-synthetic screens of Supplementary Note 1: pertscan and the scPerturb E-test on the
+semi-synthetic screens.
 
 Reads only the files listed in ``inputs.tsv`` (the per-screen tables of the 80 set-A and 120 set-B
 screens, the tables of ``aggregate.py``, ``tables_set_a.py``, ``tables_set_b.py``,
@@ -471,6 +472,61 @@ def supp_fig1ef(inp):
     return pd.DataFrame(rows), fp, calls, n_screens
 
 
+# ----------------------------------------------------------------------------- Supplementary Note 1
+def supp_note1(inp):
+    """Power before the first null call on the 15 set-A screens of the E-test comparison.
+
+    Each test gets one threshold over the 15 screens, the largest score among their null
+    perturbations, and calls the perturbations whose score exceeds it. The scores are pertscan's z
+    at m = 100 (from the screens' sam_with_truth.tsv) and, for the E-test, the permutation p-value
+    (smaller is stronger). Returns power per test, overall and per number of affected genes and
+    cells per perturbation, the number of null perturbations and the number of screens."""
+    a = read(inp, SIM100)
+    cols = ["perturbation", "is_planted", "n_cells", "z_l2_m100", "qval_l2_m100_sam"]
+    z = pd.concat([read(inp, f"{SCREENS[1]}/{tag}/sam_with_truth.tsv", usecols=cols)
+                   .assign(screen=tag) for tag in sorted(a.screen.unique())])
+    a = a.merge(z, on=["screen", "perturbation"], how="left", suffixes=("", "_screen"),
+                validate="one_to_one")
+    assert a.z_l2_m100.notna().all()
+    assert np.allclose(a.qval_l2_m100_sam, a.qval_l2_m100_sam_screen, rtol=0, atol=1e-12)
+    assert (a.is_planted.astype(bool) == a.is_planted_screen.astype(bool)).all()
+    assert (a.n_cells == a.n_cells_screen).all()
+    planted = a.is_planted.astype(bool).to_numpy()
+    score = {"pertscan": a.z_l2_m100, "E-test, 50 PCs": -a.pvalue_50,
+             "E-test, 100 PCs": -a.pvalue_100}
+    rows = []
+    for test, sc in score.items():
+        sc = sc.to_numpy()
+        p = a[planted].assign(called=sc[planted] > sc[~planted].max())
+        rows.append(dict(test=test, de_genes="all", n_cells="all", planted=len(p),
+                         called=int(p.called.sum())))
+        for S in sorted(p.sparsity.unique()):
+            for n in SIZES:
+                g = p[(p.sparsity == S) & (p.n_cells == n)]
+                rows.append(dict(test=test, de_genes=int(S), n_cells=n, planted=len(g),
+                                 called=int(g.called.sum())))
+    t = pd.DataFrame(rows)
+    t["power"] = t.called / t.planted
+    return t, int((~planted).sum()), a.screen.nunique()
+
+
+def supp_note1_text(t, n_null, n_screens):
+    rows = []
+
+    def add(quantity, value):
+        rows.append(dict(item="Supplementary Note 1", quantity=quantity, value=value))
+
+    add(f"null perturbations of the {n_screens} set-A screens of the E-test comparison", n_null)
+    for r in t[t.de_genes == "all"].itertuples(index=False):
+        add(f"{r.test}: power before its first null call (of {r.planted} planted perturbations)",
+            r.power)
+    for (test, S), x in t[t.de_genes != "all"].groupby(["test", "de_genes"], sort=False):
+        ok = x[x.power >= 0.5]
+        add(f"{test}: fewest cells per perturbation with 50% power before its first null call, "
+            f"{S} DE genes", int(ok.n_cells.min()) if len(ok) else "not reached (up to 500)")
+    return pd.DataFrame(rows)
+
+
 # ----------------------------------------------------------------------------- text numbers
 def text_numbers(f, schem, s, ef, fp, calls, n_sim, ed1c, ed1d, s1a, s1d):
     tag, k, t = schem
@@ -588,8 +644,12 @@ def main():
     ef, fp, calls, n_sim = supp_fig1ef(inp)
     write(ef, out, "supp_fig1ef_power_vs_etest.tsv")
 
-    write(text_numbers(f, schem, s, ef, fp, calls, n_sim, ed1c, ed1d, s1a, s1d), out,
-          "text_numbers.tsv")
+    sn1, n_null, n_sn1 = supp_note1(inp)
+    write(sn1, out, "supp_note1_power_before_first_null_call.tsv")
+
+    text = pd.concat([text_numbers(f, schem, s, ef, fp, calls, n_sim, ed1c, ed1d, s1a, s1d),
+                      supp_note1_text(sn1, n_null, n_sn1)], ignore_index=True)
+    write(text, out, "text_numbers.tsv")
 
 
 if __name__ == "__main__":

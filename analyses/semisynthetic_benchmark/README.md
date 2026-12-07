@@ -3,8 +3,9 @@
 This folder tests pertscan on screens with effects planted into real control cells, so that every
 call can be checked against the truth. Set A varies the effect size and set B the number of
 affected genes, both crossed with 25 to 500 cells per perturbation. It computes pertscan's power,
-realised FDR and false calls, and the power of the scPerturb E-test at 50 and 100 principal
-components, for Fig. 1b, 1c, Extended Data Fig. 1a–d and Supplementary Fig. 1a–f.
+realized FDR and false calls, and the power of the scPerturb E-test at 50 and 100 principal
+components, for Fig. 1b, 1c, Extended Data Fig. 1a–d, Supplementary Fig. 1a–f and the simulations
+of Supplementary Note 1.
 
 | script | what it does |
 |---|---|
@@ -12,7 +13,7 @@ components, for Fig. 1b, 1c, Extended Data Fig. 1a–d and Supplementary Fig. 1a
 | `extract_cell_pool.py` | extracts the cell pool, one Shi cell type's controls (cluster) |
 | `run_screen.py` | builds one screen and runs pertscan at every number of top genes (cluster) |
 | `rotate.py` | partial rotation of the null perturbations, for false calls by size (cluster) |
-| `aggregate.py` | realised FDR and power per design cell over a set of screens (cluster) |
+| `aggregate.py` | realized FDR and power per design cell over a set of screens (cluster) |
 | `tables_set_a.py` | tables T02–T04 and T09 of set A |
 | `tables_set_b.py` | tables T26–T35 of set B |
 | `check_screen_identity.py` | checks that a regenerated screen equals the stored one (cluster) |

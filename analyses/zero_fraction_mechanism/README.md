@@ -6,6 +6,8 @@ compares the two per gene on the reconstructions of
 [`reconstruction_metrics`](../reconstruction_metrics/), in two contrasts that change only the
 likelihood (CRPS against NB-VAE, gpAE-CRPS against gpAE-NB). It feeds Extended Data Fig. 6a–d, the
 zero-fraction row of Supplementary Table 13 and the numbers the main text quotes from them.
+Extended Data Fig. 6a draws the first contrast and 6b both. 6d shows two genes that NB-VAE
+reconstructs better.
 
 | script | what it does |
 |---|---|

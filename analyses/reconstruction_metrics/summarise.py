@@ -283,23 +283,22 @@ def closer_by_comparator(v):
 
 
 def mean_closer_by_comparator(v):
-    """gpAE-CRPS energy distance, % closer than each of scVI-NB, gpAE-NB and scVI-ZINB, averaged
-    over the datasets, and the range of these three averages (main text "on average 37-48%")."""
+    """gpAE-CRPS energy distance, % closer than each of scVI-NB, gpAE-NB and scVI-ZINB, from the
+    bars of Fig. 6c (geometric means of the five dataset medians), and the range of these three
+    numbers (main text "on average 38-53%")."""
     e = v[v.metric == "energy"].pivot_table(index="dataset", columns="method", values="median")
-    words = {4: "four", 5: "five"}
-    rows, means = [], []
+    e = e.loc[FIVE]
+    rows, pct = [], []
     for ref in ("scVI-NB", "gpAE-NB", "scVI-ZINB"):
-        pct = [float(100 * (1 - e.loc[ds, "gpAE-CRPS"] / e.loc[ds, ref])) for ds in FIVE
-               if np.isfinite(e.loc[ds].get(ref, np.nan))]
-        n = words.get(len(pct), str(len(pct)))
-        means.append(float(np.mean(pct)))
+        assert e[ref].notna().all() and e["gpAE-CRPS"].notna().all(), ref
+        pct.append(float(100 * (1 - geomean(e["gpAE-CRPS"]) / geomean(e[ref]))))
         rows.append(("main text, Fig. 6c",
-                     f"gpAE-CRPS energy distance, % closer than {ref}, mean over the {n} datasets",
-                     means[-1]))
-    q = ("gpAE-CRPS energy distance, % closer than scVI-NB, gpAE-NB or scVI-ZINB, mean over the "
-         "datasets")
-    rows.append(("main text, Fig. 6c", f"{q}, smallest of the three", min(means)))
-    rows.append(("main text, Fig. 6c", f"{q}, largest of the three", max(means)))
+                     f"gpAE-CRPS energy distance, % closer than {ref}, geometric means over the "
+                     "five datasets", pct[-1]))
+    q = ("gpAE-CRPS energy distance, % closer than scVI-NB, gpAE-NB or scVI-ZINB, geometric means "
+         "over the five datasets")
+    rows.append(("main text, Fig. 6c", f"{q}, smallest of the three", min(pct)))
+    rows.append(("main text, Fig. 6c", f"{q}, largest of the three", max(pct)))
     return rows
 
 

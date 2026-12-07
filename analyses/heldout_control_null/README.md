@@ -1,7 +1,7 @@
 # The benchmark with a held-out control null
 
 This folder calibrates the benchmark's statistics against null groups of held-out control cells,
-encoded by each trained model, instead of guide-labelled cells. It feeds Supplementary Table 9 for
+encoded by each trained model, instead of guide-labeled cells. It feeds Supplementary Table 9 for
 Shi, Frangieh and both Replogle screens. Santinha has no held-out controls.
 
 | script | what it does |

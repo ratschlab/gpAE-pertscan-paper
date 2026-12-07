@@ -1,7 +1,7 @@
 {
  "stem": "replogle2022_K562_essential_nullelem",
  "created": "2026-10-03 14:31:30 CEST",
- "purpose": "pre-registration of the split of the core non-targeting elements into the control pool and the elements tested as perturbations: written before any score of this dataset existed",
+ "purpose": "the split of the core non-targeting elements into the control pool and the elements tested as perturbations: written before any score of this dataset existed",
  "method": "elements = sorted(unique sgID_AB of the core non-targeting cells); perm = numpy.random.default_rng(1).permutation(n); perm_rank[i] = position of element i in perm; role = null_arm if perm_rank < n_null (48 = n // 2) else control_pool",
  "independence": "the split function reads only the sorted element ids and the seed (no cell count, expression or score); n_cells_source is descriptive, computed after the split",
  "seed_split": 1,

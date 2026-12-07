@@ -10,10 +10,12 @@ CP10K), > 0 when the CRPS-class fit is closer; zf_miss is |zf(fit) - zf(original
 median over its 5 fits. rho is the Spearman correlation of one fit pair's per-gene W1 advantage
 with the miss of its NB-class fit; the figure shows the median and range over the 25 pairs.
 
-  Extended Data Fig. 6a  dW1 against zf_miss per gene; equal-count binned medians; rho
-  Extended Data Fig. 6b  rho of dW1 with zf_miss and with sd_miss
+  Extended Data Fig. 6a  dW1 against zf_miss per gene, CRPS against NB-VAE; equal-count binned
+                         medians
+  Extended Data Fig. 6b  rho of dW1 with zf_miss and with sd_miss, both contrasts
   Extended Data Fig. 6c  zero-fraction error of each fit, mean over genes of |zf(fit) - zf(orig)|
-  Extended Data Fig. 6d  example genes chosen by a preset rule, with their seed-42 histograms
+  Extended Data Fig. 6d  example genes that NB-VAE reconstructs better, chosen by a preset rule,
+                         with their seed-42 histograms
   Supp. Table 13         cross-seed fit pairs (of 25) in which the CRPS-class fit has the lower
                          zero-fraction error
   text_numbers.tsv       the numbers the main text and the caption quote
@@ -171,12 +173,12 @@ def binned_median(x, y, nbin=10, tail_qs=(0.95, 0.98, 0.995, 0.999, 1.0), min_n=
     return np.array(mids), np.array(med)
 
 
-def panel_a(genes, summ):
+def panel_a(genes):
     """Extended Data Fig. 6a per dataset: binned medians of dW1 against the zero-fraction miss
-    (percentage points) for both contrasts, rho, the genes and the genes beyond the drawn axes.
-    The x axis ends at 1.04 x the 99.5th percentile of both contrasts' misses, the y axis at the
-    0.25th and 99.75th percentiles of the CRPS vs NB-VAE advantages (padded by 8% of their span,
-    at least +-0.004).
+    (percentage points) for CRPS against NB-VAE, the genes and the genes beyond the drawn axes.
+    The x axis ends at 1.04 x the 99.5th percentile of both contrasts' misses (gpAE-NB's miss too,
+    although its contrast is drawn only in 6b), the y axis at the 0.25th and 99.75th percentiles of
+    the CRPS vs NB-VAE advantages (padded by 8% of their span, at least +-0.004).
 
     `genes` is the per-gene table as written (ed_fig6a_genes.tsv.gz, 6 significant digits), the
     figure's source data. Zero fractions are counts over 10,000 cells, so many genes share a miss;
@@ -187,20 +189,15 @@ def panel_a(genes, summ):
         L = genes[(genes.dataset_key == ds) & (genes.crps_class == "CRPS")]
         P = genes[(genes.dataset_key == ds) & (genes.crps_class == "gpAE-CRPS")]
         xl, yl = L.zf_miss.to_numpy() * 100, L.dW1.to_numpy()
-        xp, yp = P.zf_miss.to_numpy() * 100, P.dW1.to_numpy()
+        xp = P.zf_miss.to_numpy() * 100
         xmax = float(np.quantile(np.concatenate([xl, xp]), 0.995)) * 1.04
         lo, hi = np.quantile(yl, [0.0025, 0.9975])
         pad = 0.08 * (hi - lo)
         ylim = (min(lo - pad, -0.004), max(hi + pad, 0.004))
         inside = (xl <= xmax) & (yl >= ylim[0]) & (yl <= ylim[1])
-        for (crps, ref), xx, yy in ((CONTRASTS[0], xl, yl), (CONTRASTS[1], xp, yp)):
-            mids, med = binned_median(xx, yy, xmax=xmax)
-            rows += [dict(dataset=ds, contrast=f"{crps} vs {ref}", quantity="binned_median",
-                          zf_miss_pp=float(a), value=float(b)) for a, b in zip(mids, med)]
-        for crps, ref in CONTRASTS:
-            r = summ[(summ.dataset == ds) & (summ.crps == crps)].iloc[0]
-            rows.append(dict(dataset=ds, contrast=f"{crps} vs {ref}", quantity="rho_zf_median",
-                             value=float(r.rho_zf_median)))
+        mids, med = binned_median(xl, yl, xmax=xmax)
+        rows += [dict(dataset=ds, contrast="CRPS vs NB-VAE", quantity="binned_median",
+                      zf_miss_pp=float(a), value=float(b)) for a, b in zip(mids, med)]
         rows.append(dict(dataset=ds, contrast="CRPS vs NB-VAE", quantity="n_genes", value=len(xl)))
         rows.append(dict(dataset=ds, contrast="CRPS vs NB-VAE", quantity="n_genes_beyond_axes",
                          value=int((~inside).sum())))
@@ -323,21 +320,17 @@ def examples(S):
 
 
 def choose_shown(ex):
-    """The four examples Extended Data Fig. 6d shows, from the picks of the four datasets other
-    than Replogle genome-wide. CRPS better: the two picks whose seed-42 NB-VAE draw misses the
-    original zero fraction by the most more than the CRPS draw (zf_gain). NB-VAE better: the pick
-    whose CRPS draw misses the zero fraction most (crps_miss), and the pick with the largest NB-VAE
-    advantage among those whose zero fractions both agree with the original within 0.01."""
+    """The two examples Extended Data Fig. 6d shows, both NB-VAE better, from the picks of the four
+    datasets other than Replogle genome-wide: the pick whose CRPS draw misses the zero fraction
+    most (crps_miss), and the pick with the largest NB-VAE advantage among those whose zero
+    fractions both agree with the original within 0.01. The CRPS-better picks are not shown."""
     ex = ex[ex.dataset.isin(FOUR)]
-    c = ex[ex.direction == "CRPS better"].copy()
-    c["zf_gain"] = (c.zf_ref_42 - c.zf_orig).abs() - (c.zf_crps_42 - c.zf_orig).abs()
-    top = c.sort_values("zf_gain", ascending=False).head(2)
     n = ex[ex.direction == "NB-VAE better"].copy()
     n["crps_miss"] = (n.zf_crps_42 - n.zf_orig).abs()
     over = n.sort_values("crps_miss", ascending=False).head(1)
     agree = n[((n.zf_crps_42 - n.zf_orig).abs() < 0.01) & ((n.zf_ref_42 - n.zf_orig).abs() < 0.01)]
     agree = agree[~agree.gene.isin(over.gene)].sort_values("median_dW1").head(1)
-    return pd.concat([top, over, agree])
+    return pd.concat([over, agree])
 
 
 def histograms(S, shown):
@@ -420,8 +413,8 @@ def main():
     names(genes).rename(columns={"crps": "crps_class", "ref": "reference"}).to_csv(
         genes_path, sep="\t", index=False, float_format="%.6g",
         compression={"method": "gzip", "mtime": 0})
-    names(panel_a(pd.read_csv(genes_path, sep="\t"), summ)).to_csv(out / "ed_fig6a.tsv", sep="\t",
-                                                                   index=False)
+    names(panel_a(pd.read_csv(genes_path, sep="\t"))).to_csv(out / "ed_fig6a.tsv", sep="\t",
+                                                             index=False)
     names(summ).to_csv(out / "ed_fig6b.tsv", sep="\t", index=False)
     names(rho).to_csv(out / "ed_fig6b_rho_by_pair.tsv", sep="\t", index=False)
     ext = external_rho(S)
@@ -438,7 +431,7 @@ def main():
     shown = choose_shown(ex)
     hist, zfs = histograms(S, shown)
     ex["shown_in_ed_fig6d"] = ex.index.isin(shown.index)
-    ex = ex.join(shown[["zf_gain", "crps_miss"]]).join(zfs)
+    ex = ex.join(shown[["crps_miss"]]).join(zfs)
     names(ex).to_csv(out / "ed_fig6d.tsv", sep="\t", index=False)
     names(hist).to_csv(out / "ed_fig6d_histograms.tsv", sep="\t", index=False)
 

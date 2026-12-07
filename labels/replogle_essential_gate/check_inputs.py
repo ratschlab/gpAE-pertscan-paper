@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Checks of the Replogle essential label input against the pre-registered design of the gate.
+"""Checks of the Replogle essential label input against the design of the gate (DESIGN.md).
 
 Run before the label run and the gate. Reads obs, var and the first stored values of X with h5py
 (never the matrix) and checks:
   - one partition (K562), 1,000 non-targeting controls, the expected targets and cells;
   - the non-targeting elements tested as perturbations (NTCelem_*, "null arms"): their number, one
     guide and one element per arm, disjoint from each other and from the control elements;
-  - the exact counts of the pre-registered element split and of the two-element genes (117 with
+  - the exact counts of the fixed element split and of the two-element genes (117 with
     >= 76 cells, 118 in all);
   - targeting elements and guides 1:1, unique gene symbols as var_names, a log-normalised X;
   - the exclusion list (--excl-tsv, read with pertscan's reader): one partition, no arm or control,
@@ -15,7 +15,7 @@ Run before the label run and the gate. Reads obs, var and the first stored value
     redrawn genes, as sets of (perturbation, gene);
   - with --model-input: the model input has the same var, pairs with >= 76 cells, cell counts and
     1,000 controls, and train_split 'train' everywhere.
-The expected values are arguments; the defaults are the pre-registered values. Exits non-zero
+The expected values are arguments; the defaults are the values of DESIGN.md. Exits non-zero
 when a check fails; the last line is '[preflight] PREFLIGHT OK' when every check passed.
 
 Example:
@@ -136,7 +136,7 @@ def run(a):
          len(ctrl_gid) + len(flat) <= a.expect_ntc_elements),
         (f"N == targets + controls + arms ({N:,})",
          N == int(is_t.sum()) + n_ctrl + int(is_a.sum())),
-        (f"N == {xn if xn is not None else 'n/a'} (the pre-registered element split)",
+        (f"N == {xn if xn is not None else 'n/a'} (the fixed element split)",
          xn is None or N == xn),
         (f"null arms with >= 40 cells == {xa40 if xa40 is not None else 'n/a'} "
          f"({sum(v >= 40 for v in arms.values())}; the gate's n)",

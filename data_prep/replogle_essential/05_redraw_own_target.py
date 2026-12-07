@@ -175,7 +175,7 @@ def resolve_neighbours(obs, var, path, nb_path, flag_col):
 
 
 def resolve_aliases(obs, var, path, al_path, flag_col):
-    """The pre-registered self-alias list -> 'own_target_alias' rows for this file. Returns (rows,
+    """The shipped self-alias list -> 'own_target_alias' rows for this file. Returns (rows,
     dropped)."""
     al = pd.read_csv(al_path, sep="\t", dtype=str, keep_default_na=False)
     if list(al.columns) != ALIAS_COLS:
@@ -198,7 +198,7 @@ def resolve_aliases(obs, var, path, al_path, flag_col):
         if gene != r.expected_var_name:
             raise SystemExit(f"{al_path}: {r.perturbation}: {r.alias_gene_id} resolves to var name "
                              f"{gene!r} in "
-                             f"{Path(path).name}, pre-registered {r.expected_var_name!r}: refusing")
+                             f"{Path(path).name}, expected {r.expected_var_name!r}: refusing")
         if gene == r.perturbation:
             raise SystemExit(f"{al_path}: {r.perturbation}: the alias is the label's own column "
                              f"(not an alias)")
@@ -240,7 +240,7 @@ def main(argv=None):
                          "measured genes); default flagged")
     ap.add_argument("--self-aliases", default=None,
                     help="<stem>_self_aliases.tsv from 04_neighbour_genes.py self-aliases "
-                         "(pre-registered): impute the "
+                         "(fixed in advance): impute the "
                          "other Ensembl models of each target's symbol too")
     ap.add_argument("--expect-self-aliases-md5", default=None,
                     help="refuse unless --self-aliases has this md5")
@@ -267,7 +267,7 @@ def main(argv=None):
         if got != a.expect_self_aliases_md5:
             raise SystemExit(f"{a.self_aliases}: md5 {got} != --expect-self-aliases-md5 "
                              f"{a.expect_self_aliases_md5} "
-                             "(not the pre-registered self-alias list): refusing")
+                             "(not the shipped self-alias list): refusing")
     print(f"flag column: {a.flag_column} (adjusted p column {FLAG_COLUMNS[a.flag_column]})",
           flush=True)
     obs, var = read_file_meta(a.frozen)

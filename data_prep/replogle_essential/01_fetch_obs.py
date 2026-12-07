@@ -6,9 +6,9 @@
   Jurkat essential, day 7 GEO GSE264667                          (Nadig et al. 2025, Nat Genet)
 
 The paper uses the first (Replogle essential). Its obs and var pickles are the inputs of the
-pre-registration steps (03_null_arms_cap_controls.py split / expect-controls and
+steps that fix inputs in advance (03_null_arms_cap_controls.py split / expect-controls and
 04_neighbour_genes.py self-aliases / candidates); the other three screens were read for design
-checks only. The pre-registered outputs ship in prereg/, so a rebuild does not need this step.
+checks only. Their outputs ship in fixed_inputs/, so a rebuild does not need this step.
 
 figshare download links redirect to signed S3 URLs that expire after 10 s, so figshare files are
 read through RangeFile, which re-requests the figshare link (and follows its fresh redirect) for

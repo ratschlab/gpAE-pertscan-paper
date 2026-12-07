@@ -4,7 +4,7 @@ Every contrast is refined minus single stage at the same number of training step
 refinement helps), l2 AUPRC of the permutation-calibrated z.
 - a, simulations with 70% responding cells: the ten screens of Fig. 3b,c, cap 100, 54,000 steps,
   against the planted labels; mean over the ten screens and a t interval.
-- a, simulations with 40% responding cells: three pre-registered screens; mean over screens and a
+- a, simulations with 40% responding cells: three screens; mean over screens and a
   paired perturbation bootstrap (10,000 resamples).
 - a, Shi: one seed, 27,000 steps, cap 15; paired pair bootstrap (2,000 resamples) on the stored
   per-pair z of the two runs.
@@ -83,7 +83,7 @@ def sim70(inp):
 
 
 def sim40(inp):
-    """Three pre-registered screens (40% responding cells): mean over screens of refined - single
+    """Three screens (40% responding cells): mean over screens of refined - single
     stage, 95% CI of the paired perturbation bootstrap."""
     ap, cache = screen_ap(inp, LOW_PENETRANCE, (REFINED, SINGLE))
     rows = []
@@ -96,7 +96,7 @@ def sim40(inp):
         lo, hi = np.percentile(bd, [2.5, 97.5])
         rows.append(dict(setting="simulation, 40% responders", backbone=BB[bb], stat="l2",
                          diff=float(np.mean(ds)), ci_lo=float(lo), ci_hi=float(hi),
-                         ci_method="paired arm bootstrap (pre-registered)", n="3 screens",
+                         ci_method="paired arm bootstrap", n="3 screens",
                          per_unit=";".join(f"{x:+.4f}" for x in ds)))
     return rows
 

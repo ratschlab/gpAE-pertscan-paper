@@ -5,7 +5,7 @@ every figure and table on these datasets starts here. pertscan labels the label 
 `<key>_label_input.h5ad` ([`labels/`](../labels/)). Every model is trained and scored on the model
 input `<key>_model_input.h5ad` ([`training/`](../training/)), which keeps the pairs with at least
 76 cells. In Shi, Frangieh and both Replogle screens, the model input has each perturbed cell's
-own-target expression, and for CRISPRi its flagged neighbour genes, redrawn from state-matched
+own-target expression, and for CRISPRi its flagged neighbor genes, redrawn from state-matched
 controls (`common/impute_target_genes.py`). The labels are made before the redraw.
 
 Run each step from the repository root, with `<raw>` and `<out>` folders you choose.
@@ -17,7 +17,7 @@ count of the published builds, because another count can swap a near-tied donor.
 ## Shi
 
 Source: Shi et al., PerturbAI Brain-Wide Functional Genomics Atlas v1.0, 14 shards of about 76 GB
-on [Hugging Face](https://huggingface.co/datasets/perturbai/wholebrain_crispr_atlas). Licence
+on [Hugging Face](https://huggingface.co/datasets/perturbai/wholebrain_crispr_atlas). License
 CC-BY-4.0. The objects keep the QC-passing neurons with one detected guide in three cell types.
 The code of this selection is not available, so step 01 reads lists of the cells and genes. They
 are not shipped, and `extract_lists.py` writes them from existing objects.
@@ -32,8 +32,8 @@ OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 \
 ## Santinha
 
 Source: Santinha et al., Nature 622, 367-375 (2023), GEO GSE236519, as scPerturb's copy
-([Zenodo 13350497](https://zenodo.org/records/13350497)). Licence CC-BY-4.0. Step 01 filters cells
-and genes and normalises with scanpy (it needs scikit-misc). Step 02 keeps three cell types, the
+([Zenodo 13350497](https://zenodo.org/records/13350497)). License CC-BY-4.0. Step 01 filters cells
+and genes and normalizes with scanpy (it needs scikit-misc). Step 02 keeps three cell types, the
 controls and the pairs with at least 76 cells. There is no redraw.
 
 ```bash
@@ -46,7 +46,7 @@ python data_prep/santinha/02_select_pairs.py --input <out>/santinha_label_input.
 ## Frangieh
 
 Source: Frangieh et al., Nat Genet 53, 332-341 (2021), Broad Single Cell Portal SCP1064, as
-scPerturb's copy ([Zenodo 13350497](https://zenodo.org/records/13350497)). Licence CC-BY-4.0. The
+scPerturb's copy ([Zenodo 13350497](https://zenodo.org/records/13350497)). License CC-BY-4.0. The
 three culture conditions of its melanoma line take the place of cell types. Step 01 keeps the cells
 with one guide, pools the non-targeting guides as `control` and keeps each intergenic guide as its
 own perturbation. Step 02 also writes one label input per condition for the E-test
@@ -65,16 +65,16 @@ python data_prep/frangieh/04_check_redraw.py --dir <out>
 
 Source: Replogle et al., Cell 185, 2559-2575 (2022), the K562 essential-scale (day 6) and
 genome-scale (day 8) CRISPRi screens, figshare plus
-[20029387](https://doi.org/10.25452/figshare.plus.20029387). Licence CC BY 4.0. In both screens
+[20029387](https://doi.org/10.25452/figshare.plus.20029387). License CC BY 4.0. In both screens
 half of the core non-targeting elements form the control pool, and each of the others is tested
-as its own perturbation, which should show no effect. For Replogle essential, `prereg/` holds this
-split and the other inputs fixed before any score existed (`01_fetch_obs.py` and the other
-subcommands of steps 03 and 04 remake them). Step 04 flags each target's CRISPRi neighbour gene.
-Step 05 writes the labels' excluded-gene list with `--resolve-only` and redraws without it, and
-step 06 checks the redraw.
+as its own perturbation, which should show no effect. For Replogle essential, `fixed_inputs/`
+holds this split and the other inputs fixed before any score existed (`01_fetch_obs.py` and the
+other subcommands of steps 03 and 04 remake them). Step 04 flags each target's CRISPRi neighbor
+gene. Step 05 writes the labels' excluded-gene list with `--resolve-only` and redraws without it,
+and step 06 checks the redraw.
 
 ```bash
-S=replogle_essential P=data_prep/replogle_essential/prereg M=data_prep.replogle_essential
+S=replogle_essential P=data_prep/replogle_essential/fixed_inputs M=data_prep.replogle_essential
 python data_prep/replogle_essential/02_build_h5ad.py \
     --src <raw>/K562_essential_raw_singlecell_01.h5ad --out <out>/${S}_all_cells.h5ad
 python -m $M.03_null_arms_cap_controls build --base <out>/${S}_all_cells.h5ad \
@@ -91,7 +91,7 @@ OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 \
 The code that selected the Replogle genome-wide label input is not available, so step 01 reads
 lists of its cells and genes and reports whether the rules give the same. Step 02 recovers the
 counts from X, and `02b_finish_partial_build.py` finishes a step 02 that stopped after writing its
-`.partial.h5ad`. Step 03 resolves the shipped neighbour list, and step 05 checks the redraw.
+`.partial.h5ad`. Step 03 resolves the shipped neighbor list, and step 05 checks the redraw.
 
 ```bash
 S=replogle_genome_wide G=data_prep/replogle_genome_wide M=data_prep.replogle_genome_wide

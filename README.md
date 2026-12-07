@@ -1,5 +1,13 @@
 # gpAE-pertscan-paper
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+![bioRxiv](https://img.shields.io/badge/bioRxiv-coming%20soon-b31b1b.svg)
+![Zenodo](https://img.shields.io/badge/Zenodo-data%20coming%20soon-1682d4.svg)
+
+**Authors**: Florian Hugi, Julius von Kügelgen, Yannik Collenberg, Antoine Argante,
+Randall J. Platt, Gunnar Rätsch and Tanmay Tanna
+
 The code behind the paper *Perturbation-specific gene prioritization improves effect detection
 and representation learning for heterogeneous CRISPR screens* (Hugi et al., 2026).
 
@@ -12,7 +20,7 @@ The paper's two methods are separate packages.
 
 | folder | what it holds |
 |---|---|
-| [`data_prep/`](data_prep/) | building the analysed datasets from public data |
+| [`data_prep/`](data_prep/) | building the analyzed datasets from public data |
 | [`labels/`](labels/) | the pertscan labels, the effect-size tiers and the DEG counts |
 | [`training/`](training/) | the configurations of the gpAE, NB-VAE, CRPS and MSE-AE models |
 | [`baselines/`](baselines/) | scVI, contrastiveVI, contrastiveVI+, PCA, the foundation models, Mixscape and the E-test |

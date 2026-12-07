@@ -1,1 +1,1 @@
-"""The pre-registered calibration gate of the Replogle essential labels."""
+"""The calibration gate of the Replogle essential labels."""

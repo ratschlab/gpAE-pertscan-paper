@@ -1,14 +1,14 @@
 """Source-data tables of Fig. 1d, Fig. 2a, 2b and 2d, Extended Data Fig. 1e, the pertscan and E-test
 calls of Extended Data Fig. 2b, Extended Data Fig. 2d, the call groups of Fig. 2c and Extended Data
-Fig. 2c, and the Wilcoxon labels of Supplementary Table 10: pertscan against the scPerturb E-test on
-the five datasets.
+Fig. 2c, the Wilcoxon labels of Supplementary Table 10 and the real screens of Supplementary
+Note 1: pertscan against the scPerturb E-test on the five datasets.
 
 Reads only the files listed in inputs.tsv: the master tables and two panel tables of
 `build_tables.py`, the E-test tables on 50 and 100 PCs of all genes (`baselines/etest/`), the
 annotated table of Replogle genome-wide (`annotate_genome_wide.py`) with its DEG counts, tiers and
-true-negative calibration (`genome_wide_calls.py`), and the Santinha pair table of
-`build_santinha_pairs.py`. Writes one table per paper item into --out-dir, plus `text_numbers.tsv`
-with the numbers printed in the text.
+true-negative calibration (`genome_wide_calls.py`), the Santinha pair table of
+`build_santinha_pairs.py` and the held-out-half tables of `call_evidence`. Writes one table per
+paper item into --out-dir, plus `text_numbers.tsv` with the numbers printed in the text.
 
     python -m analyses.pertscan_vs_etest.summarise --inputs <deposit root> --out-dir out
 """
@@ -22,6 +22,7 @@ from scipy.stats import gaussian_kde
 
 from analyses.common.deposit import Inputs
 from analyses.pertscan_vs_etest import build_tables as B
+from analyses.pertscan_vs_etest import same_false_calls as SN1
 from analyses.pertscan_vs_etest.calls import (ALLGENE_KEY, CATS, DATASETS, DISPLAY, GENOME_WIDE,
                                               MASTER_FILE, apply_allgene, deg_row,
                                               genome_wide_table)
@@ -442,6 +443,10 @@ def main():
     s_rows = santinha_recall(main_)
     e2d = ed_fig2d(inp, s_rows)
     s10 = supp_table10_labels(inp, raw)
+    scr = SN1.screens(inp, main_, gw_ann)
+    sn1_same, sn1_gene = SN1.same_false_calls(scr), SN1.calls_without_gene(scr)
+    text = pd.concat([text_numbers(f1d, counts, f2b_summary, f2d, e2b, e2d, s10, raw, inp),
+                      SN1.text_rows(sn1_same, sn1_gene)], ignore_index=True)
     tables = {
         "fig1d_santinha_pairs.tsv": f1d,
         "fig2a_overlap.tsv": fig2a(counts),
@@ -455,7 +460,9 @@ def main():
         "ed_fig2d_recall.tsv": e2d,
         "ed_fig2d_santinha_recall_rows.tsv": s_rows,
         "supp_table10_deg_labels.tsv": s10,
-        "text_numbers.tsv": text_numbers(f1d, counts, f2b_summary, f2d, e2b, e2d, s10, raw, inp),
+        "supp_note1_same_false_calls.tsv": sn1_same,
+        "supp_note1_calls_without_gene.tsv": sn1_gene,
+        "text_numbers.tsv": text,
     }
     for name, df in tables.items():
         write(df, a.out_dir, name)
