@@ -1,5 +1,5 @@
-"""How much of each perturbation's mean expression shift lies in the E-test's PCA space (Extended
-Data Fig. 2c)?
+"""How much of each perturbation's mean expression change is retained in the E-test's PCA space
+(Extended Data Fig. 2c)?
 
 The E-test (`baselines/etest/reference_etest.py`) scores every perturbation in the first 50 PCs of
 its cell type or condition (scanpy's PCA of all genes, log-normalised X, fitted on the controls and

@@ -1,5 +1,5 @@
-"""Source data of Extended Data Fig. 2c: the share of each gene-targeting perturbation's mean
-expression shift that lies in the E-test's 50-PC space, by call group, for Shi, Frangieh and
+"""Source data of Extended Data Fig. 2c: the fraction of each gene-targeting perturbation's mean
+expression change retained in the E-test's 50-PC space, by call group, for Shi, Frangieh and
 Replogle essential.
 
 The shares are those of `pc_capture.py`, joined into the master tables by
@@ -7,8 +7,8 @@ The shares are those of `pc_capture.py`, joined into the master tables by
 and E-test BH q < 0.05). True-negative perturbations are left out. A group of at least 10
 perturbations is drawn as a box: median, quartiles (linear interpolation) and whiskers at the most
 extreme values within 1.5 interquartile ranges of the box; smaller groups are drawn as points. The
-dotted line of each dataset is its noise level: the median over its perturbations of the share
-captured by a size-matched split of control cells.
+dotted line of each dataset is its noise level: the median over its perturbations of the fraction
+retained by a size-matched split of control cells.
 
 Reads only the files listed in inputs.tsv; writes into --out-dir:
   ed_fig2c_shares.tsv       one row per gene-targeting perturbation
@@ -84,7 +84,7 @@ def text_numbers(b, nz):
     rows = []
     for r in b[b.category.isin(["both", "PertScan-only"])].itertuples(index=False):
         rows.append(dict(item="Extended Data Fig. 2c",
-                         quantity=f"{r.dataset}: median share of {r.category} calls",
+                         quantity=f"{r.dataset}: median fraction of {r.category} calls",
                          value=r.median))
     for r in nz.itertuples(index=False):
         rows.append(dict(item="Extended Data Fig. 2c", quantity=f"{r.dataset}: noise level",

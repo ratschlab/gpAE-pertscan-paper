@@ -5,9 +5,9 @@ workflows discriminated ED from ND pairs better than gpAE-Welch across datasets.
 
 mixscape_rank_ratios.py computes everything; this script selects and renames:
   - ed_fig5b.tsv (Extended Data Fig. 5b): per dataset, scope (pooled, per cell type or condition,
-    per tier against ND) and K = 10, 50, 100, the rank ratios of Welch, Wilcoxon, the two Mixscape
-    tests and gpAE-Welch (five seeds: mean, min, max), and gpAE-Welch minus and divided by each
-    Mixscape test with seed x pair bootstrap 95% CIs. The figure draws the pooled ratios
+    per tier against ND) and K = 10, 50, 100, the DE evidence ratios of Welch, Wilcoxon, the two
+    Mixscape tests and gpAE-Welch (five seeds: mean, min, max), and gpAE-Welch minus and divided by
+    each Mixscape test with seed x pair bootstrap 95% CIs. The figure draws the pooled ratios
     "gpAE-NB/MS_filtWilcox" and "gpAE-NB/MS_wtWelch" at K = 50 with their CIs.
   - ed_fig5c_mixscape.tsv (Extended Data Fig. 5c, Mixscape rows): per Interneuron level of the
     composition shift, genes called on the no-effect arms and the planted program's average
@@ -53,9 +53,9 @@ def below_one_everywhere(r):
                   and (p[p.dataset == ds][f"gpAE-NB/{col}_ci_hi"] < 1).all()
                   and len(p[p.dataset == ds]) == 3)]
         rows.append(dict(item="Main text; Extended Data Fig. 5b",
-                         quantity=f"datasets where gpAE-Welch's pooled rank ratio divided by that "
-                                  f"of {name} is below 1 with its 95% CI below 1 at K = 10, 50 "
-                                  f"and 100 (of {len(DATASETS)})",
+                         quantity=f"datasets where gpAE-Welch's pooled DE evidence ratio "
+                                  f"divided by that of {name} is below 1 with its 95% CI below 1 "
+                                  f"at K = 10, 50 and 100 (of {len(DATASETS)})",
                          value=len(ok)))
     return pd.DataFrame(rows, dtype=object)
 

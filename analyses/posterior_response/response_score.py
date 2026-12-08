@@ -1,14 +1,14 @@
-"""Per-cell features of one dataset, including the cross-fitted response score.
+"""Per-cell features of one dataset, including the cross-fitted perturbation score.
 
-The response score of Extended Data Fig. 3b, 3c and Supplementary Fig. 2 (Methods): per (cell
-type, perturbation) pair, the guide-labelled cells and the cell type's controls are each split in
-two halves. On one half, an unweighted Welch t of every gene picks the top 50 (and 200) genes, and
-the signature is the unit vector of the mean difference on them; the other half is projected onto
-it, centred on the training controls' means and standardised by its held-out controls. The halves
-then swap roles, so no cell is scored with genes chosen on its own expression. The split seeds
-derive from the md5 of the cell type and perturbation (`stable_seed`). The score uses the
-expression the models trained on, which for Shi, Frangieh and Replogle essential has the own
-target redrawn, so the score cannot see the knockdown of the own target.
+The cross-fitted perturbation score of Extended Data Fig. 3b, 3c and Supplementary Fig. 2 (Methods):
+per (cell type, perturbation) pair, the guide-labelled cells and the cell type's controls are each
+split in two halves. On one half, an unweighted Welch t of every gene picks the top 50 (and 200)
+genes, and the signature is the unit vector of the mean difference on them; the other half is
+projected onto it, centred on the training controls' means and standardised by its held-out
+controls. The halves then swap roles, so no cell is scored with genes chosen on its own expression.
+The split seeds derive from the md5 of the cell type and perturbation (`stable_seed`). The score
+uses the expression the models trained on, which for Shi, Frangieh and Replogle essential has the
+own target redrawn, so the score cannot see the knockdown of the own target.
 
 Inputs: --run-nb and --run-crps (latents of the seed-42 gpAE-NB and gpAE-CRPS runs: cell order and
 stored pseudo-posteriors), --config (the gpAE-NB run's resolved config), --data (the expression
@@ -16,8 +16,9 @@ object the runs trained on; Santinha: santinha_label_input.h5ad) and, for Shi, F
 Replogle essential, --redraw-cells (the per-cell table of data_prep/common/impute_target_genes.py).
 Outputs, in the new folder --out, in the cell order of the gpAE run: cells.csv.gz (per-cell
 covariates, stored pseudo-posteriors and own-target count; cell-cycle and programme scores for the
-cell lines), pairs.csv (offsets into the arrays), arrays.npz (response scores z50 / z200 of each
-pair's cells and held-out controls, signature genes), programmes.json and provenance.json.
+cell lines), pairs.csv (offsets into the arrays), arrays.npz (cross-fitted perturbation scores z50 /
+z200 of each pair's cells and held-out controls, signature genes), programmes.json and
+provenance.json.
 
 Example:
   python -m analyses.posterior_response.response_score --dataset frangieh \\
@@ -77,7 +78,7 @@ IFNG_CANON = ["STAT1", "IRF1", "GBP1", "GBP2", "GBP4", "GBP5", "CXCL9", "CXCL10"
 
 
 def log(msg):
-    print(f"[response score {time.time() - T0:7.0f}s] {msg}", flush=True)
+    print(f"[perturbation score {time.time() - T0:7.0f}s] {msg}", flush=True)
 
 
 def md5(path, chunk=1 << 24):
@@ -139,7 +140,7 @@ def read_csr_rows(grp, rows, n_cols, block, dtype=np.float32, max_gap=64):
 
 
 def cross_fitted_scores(get_rows, ct_vals, pert_vals, ct_cats, pert_nc, ctrl, extra=None):
-    """The cross-fitted response score of every pair. get_rows(idx) returns the dense float32
+    """The cross-fitted perturbation score of every pair. get_rows(idx) returns the dense float32
     expression rows of the run cells idx. extra(c, p, cidx) may add per-pair entries (own-target
     counts). Returns pairs, z_pos, z_ctl, pos_idx_all, top50, ctrl_idx_by_ct."""
     pairs, z_pos = [], {k: [] for k in TOPS}
@@ -397,7 +398,7 @@ def run(a):
     cells["tg_count"] = tg_pos_count
     cells["tg_lib"] = tg_pos_lib
 
-    # ------------------------------------------------------------ cross-fitted response score
+    # ------------------------------------------------------------ cross-fitted perturbation score
     tg_ctl_count, tg_ctl_lib = [], []
 
     def own_target(c, p, cidx):

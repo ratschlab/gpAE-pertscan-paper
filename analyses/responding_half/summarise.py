@@ -1,17 +1,17 @@
 """Source data of Extended Data Fig. 4c: gpAE's lead in energy-distance AUPRC on all cells and on
-each pair's responding half.
+each pair's top half by perturbation score.
 
 For gpAE-NB and gpAE-CRPS against scVI-NB, NB-VAE and CRPS, on the five datasets:
 - all cells: the per-pair z of the five-seed benchmark (as Fig. 4);
-- responding half: the same latents scored on the top half of each pair's cells by a
+- top half: the same latents scored on the top half of each pair's cells by a
   cross-fitted perturbation score (responder_select.py), against null groups that went through the
   same selection.
 The lead is the difference of five-seed mean AUPRCs (all pairs pooled), with the two-level
 bootstrap of analyses/common/seed_pair_bootstrap.py (B 10,000). Both settings use the same pair and
 seed draws, so the all-cells rows equal the benchmark's contrasts and the change of the lead
-(responding half minus all cells) gets a paired CI. Checks: every responder file holds exactly the
-labelled pairs, with the labels and cell counts of the all-cells scores, finite z and selected cells
-on every pair.
+(top half by perturbation score minus all cells) gets a paired CI. Checks: every responder file
+holds exactly the labelled pairs, with the labels and cell counts of the all-cells scores, finite z
+and selected cells on every pair.
 
 Inputs (deposit root, listed in inputs.tsv):
 scores/<dataset>/five_seed_benchmark/<statistic>.csv.gz, the responder scores
@@ -46,7 +46,7 @@ CEILING = 0.999
 
 
 def responder_z(inp, ds, ref, scores, stat=STAT):
-    """{method: {seed: z}} on the responding half, in the order of ref, checked."""
+    """{method: {seed: z}} on the top half by perturbation score, in the order of ref, checked."""
     key = list(zip(ref.cell_type, ref.perturbation))
     label = (ref["ednd"] if "ednd" in ref.columns else ref["y"]).to_numpy()
     st = scores[(scores.stat == stat) & scores.in_eval]
@@ -78,8 +78,8 @@ def responder_z(inp, ds, ref, scores, stat=STAT):
 
 
 def leads(inp, ds, n_boot=SPB.B, stat=STAT):
-    """The rows of one dataset: per gpAE variant and reference, all cells, responding half and
-    the change."""
+    """The rows of one dataset: per gpAE variant and reference, all cells, top half by perturbation
+    score and the change."""
     ref, Zfull, scores, _ = FS.load(inp, ds)
     Zs = {"all": {stat: {m: Zfull[stat][m] for m in METHODS}},
           "top50": {stat: responder_z(inp, ds, ref, scores, stat)}}

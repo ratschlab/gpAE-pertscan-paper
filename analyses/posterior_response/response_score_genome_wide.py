@@ -1,12 +1,12 @@
-"""The cross-fitted response score of Replogle genome-wide.
+"""The cross-fitted perturbation score of Replogle genome-wide.
 
-The response score of `response_score.py` (same pair and cell order, split seeds, halves, Welch t,
-top-50 and top-200 signatures, projection and standardisation by the held-out controls), for an
-object too large for that script: its 5.7e9 non-zero expression values do not fit one sparse
-matrix with 32-bit indices. The expression is held as 20,000-row blocks and each pair's rows are
-gathered from them. Only the score is computed; the covariates, programme scores and own-target
-counts of `response_score.py` are not (the genome-wide object has no counts layer and Extended Data
-Fig. 3 does not use them).
+The cross-fitted perturbation score of `response_score.py` (same pair and cell order, split seeds,
+halves, Welch t, top-50 and top-200 signatures, projection and standardisation by the held-out
+controls), for an object too large for that script: its 5.7e9 non-zero expression values do not fit
+one sparse matrix with 32-bit indices. The expression is held as 20,000-row blocks and each pair's
+rows are gathered from them. Only the score is computed; the covariates, programme scores and
+own-target counts of `response_score.py` are not (the genome-wide object has no counts layer and
+Extended Data Fig. 3 does not use them).
 
 Inputs (read-only):
   --ref      the latent of the seed-42 gpAE-NB run (encoded_cells_<name>__all_iter1.h5ad): cell
@@ -41,7 +41,7 @@ T0 = time.time()
 
 
 def log(msg):
-    print(f"[response score {time.time() - T0:7.0f}s] {msg}", flush=True)
+    print(f"[perturbation score {time.time() - T0:7.0f}s] {msg}", flush=True)
 
 
 def run(a):

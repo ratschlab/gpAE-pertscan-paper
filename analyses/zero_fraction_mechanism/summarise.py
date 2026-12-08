@@ -174,7 +174,7 @@ def binned_median(x, y, nbin=10, tail_qs=(0.95, 0.98, 0.995, 0.999, 1.0), min_n=
 
 
 def panel_a(genes):
-    """Extended Data Fig. 6a per dataset: binned medians of dW1 against the zero-fraction miss
+    """Extended Data Fig. 6a per dataset: binned medians of dW1 against the zero-fraction error
     (percentage points) for CRPS against NB-VAE, the genes and the genes beyond the drawn axes.
     The x axis ends at 1.04 x the 99.5th percentile of both contrasts' misses (gpAE-NB's miss too,
     although its contrast is drawn only in 6b), the y axis at the 0.25th and 99.75th percentiles of
@@ -208,7 +208,7 @@ def panel_a(genes):
 
 def external_rho(S):
     """rho of the per-gene W1 advantage of a CRPS-class fit (CP10K) over an scVI fit with that
-    scVI fit's zero-fraction miss, per cross-seed pair; median and range over the 25 pairs (main
+    scVI fit's zero-fraction error, per cross-seed pair; median and range over the 25 pairs (main
     text)."""
     rows = []
     for ds in DATASETS:
@@ -361,14 +361,14 @@ def text_numbers(summ, ext, zf, wins_zf):
         return (("smallest", float(np.min(v))), ("largest", float(np.max(v))))
     for lab, dss in (("four datasets", FOUR), ("five datasets", DATASETS)):
         s = summ[summ.dataset.isin(dss)]
-        for col, what in (("rho_zf_median", "zero-fraction miss"),
+        for col, what in (("rho_zf_median", "zero-fraction error"),
                           ("rho_sd_median", "spread of non-zero values")):
             q = f"rho of dW1 with the NB decoder's {what} (medians over 25 pairs, both contrasts)"
             rows += [("main text, Extended Data Fig. 6b", f"{q}, {end} over the {lab}", v)
                      for end, v in ends(s[col])]
         e = ext[ext.dataset.isin(dss) & (ext.ref == "scVI-ZINB")]
-        q = ("rho of the CRPS-class W1 advantage with scVI-ZINB's zero-fraction miss (medians over "
-             "25 pairs)")
+        q = ("rho of the CRPS-class W1 advantage with scVI-ZINB's zero-fraction error "
+             "(medians over 25 pairs)")
         rows += [("main text", f"{q}, {end} over the {lab}", v) for end, v in ends(e.rho_zf_median)]
     med = zf.groupby(["dataset", "method"]).mae_zf.median().unstack() * 100
     above = [ds for ds in DATASETS if med.loc[ds, "scVI-ZINB"] > med.loc[ds, "scVI-NB"]]

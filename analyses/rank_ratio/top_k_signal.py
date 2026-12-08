@@ -1,15 +1,16 @@
 #!/usr/bin/env python
-"""Per-pair top-K gene-level signal of a folder of per-pair gene tables (input of the rank ratio).
+"""Per-pair top-K gene-level signal of a folder of per-pair gene tables (input of the DE evidence
+ratio).
 
 Reads every per-(partition, perturbation) gene table in one folder and writes one row per (table,
-p-value column) with the top-K signal of the ED/ND rank ratio (Methods), for k = 1, 10, 50, 100:
+p-value column) with the top-K signal of the DE evidence ratio (Methods), for k = 1, 10, 50, 100:
 
     nlp_mean_top{k} = mean of -log10(max(p, 1e-300)) over the k smallest p-values
     nlp_rank{k}     = -log10(max(p, 1e-300)) of the k-th smallest p-value
 
 The p-values are sorted with pandas (NaN last), k is clipped to the table length and NaN
-propagates; rank_ratios.py and five_seeds.py compute the rank ratios from these rows. The folder
-holds either the gpAE-Welch tables of one training run (column pval),
+propagates; rank_ratios.py and five_seeds.py compute the DE evidence ratios from these rows. The
+folder holds either the gpAE-Welch tables of one training run (column pval),
 <run>/probe_loop_1/stats/iter_1/meanstd_r_oof_train_<partition>__<perturbation>.csv, or the Welch
 and Wilcoxon tables of labels/deg_counts/gene_tests.py (columns welch_pval and wilcox_pval),
 <out-dir>/<moderation>/baseline_<partition>__<perturbation>.csv. Each row also records the md5 of

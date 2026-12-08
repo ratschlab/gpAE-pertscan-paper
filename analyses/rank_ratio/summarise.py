@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""ED/ND rank ratio of gpAE-Welch, Welch and Wilcoxon: the source data of Fig. 5a and Extended Data
+"""DE evidence ratio of gpAE-Welch, Welch and Wilcoxon: the source data of Fig. 5a and Extended Data
 Fig. 5a and the main text's "17 of 18" and "1 of 12".
 
-The rank ratio of a test is the mean S_K over ED pairs divided by that over ND pairs, with S_K the
-mean -log10 p of a pair's K smallest gene p-values (Methods; Santinha: its 12 arrayed-validated
-pairs against the other 72). gpAE-Welch is gpAE-NB's pseudo-posterior-weighted Welch test (five
-training seeds); Welch and Wilcoxon do not depend on the seed.
+The DE evidence ratio of a test is the mean S_K over ED pairs divided by that over ND pairs, with
+S_K the mean -log10 p of a pair's K smallest gene p-values (Methods; Santinha: its 12
+arrayed-validated pairs against the other 72). gpAE-Welch is gpAE-NB's pseudo-posterior-weighted
+Welch test (five training seeds); Welch and Wilcoxon do not depend on the seed.
 
-Fig. 5a, per dataset and K = 10, 50, 100: gpAE-Welch's gain over Welch in the pooled rank ratio
-(five-seed mean and seed x pair 95% CI of five_seeds.py; the CIs of K = 100 from its run with
+Fig. 5a, per dataset and K = 10, 50, 100: gpAE-Welch's gain over Welch in the pooled DE evidence
+ratio (five-seed mean and seed x pair 95% CI of five_seeds.py; the CIs of K = 100 from its run with
 --ks-ci 100), Wilcoxon's gain over Welch (from the seed-42 per-pair tables, with a pair bootstrap
 within cell type: B = 2,000, one numpy default_rng(20261031) for Shi, Santinha, Frangieh and
 Replogle essential in turn) and, as x, the Mixscape knockout fraction of the dataset's strong
 perturbations (analyses/penetrance/).
 Extended Data Fig. 5a, per dataset, cell type (Frangieh: condition; Replogle essential: one) and K:
-the rank ratios of Welch, Wilcoxon and gpAE-Welch (five-seed mean; gpAE-NB drawn, gpAE-CRPS not)
-and the highest of the three drawn tests. The main text counts where gpAE-Welch is highest: 17 of
-18 on Shi and Santinha, 1 of 12 on Frangieh and Replogle essential.
+the DE evidence ratios of Welch, Wilcoxon and gpAE-Welch (five-seed mean; gpAE-NB drawn, gpAE-CRPS
+not) and the highest of the three drawn tests. The main text counts where gpAE-Welch is highest: 17
+of 18 on Shi and Santinha, 1 of 12 on Frangieh and Replogle essential.
 
 Inputs (inputs.tsv): the two five-seed tables of five_seeds.py, the seed-42 per-pair tables, and
 for the x axis the per-pair penetrance table of analyses/penetrance/ and
@@ -90,7 +90,7 @@ def highest_counts(t):
         s = t[t.dataset.isin(names)]
         rows += [dict(item="Main text; Extended Data Fig. 5a",
                       quantity=f"cell-type x K combinations where gpAE-Welch (gpAE-NB) has the "
-                               f"highest rank ratio of the three tests, {label}",
+                               f"highest DE evidence ratio of the three tests, {label}",
                       value=int(s.gpae_welch_highest.sum())),
                  dict(item="Main text; Extended Data Fig. 5a",
                       quantity=f"cell-type x K combinations, {label}", value=len(s))]
@@ -103,7 +103,7 @@ def ratio(pp, col):
 
 
 def wilcoxon_minus_welch(per_pair, m, B=B_WILCOXON, seed=SEED_WILCOXON):
-    """Wilcoxon minus Welch in the pooled rank ratio per dataset and K, with a pair bootstrap
+    """Wilcoxon minus Welch in the pooled DE evidence ratio per dataset and K, with a pair bootstrap
     (ED and ND pairs resampled separately within each cell type). per_pair: {key: seed-42 table}.
     The point estimate must equal minus the five-seed table's test part (Welch - Wilcoxon)."""
     m = paper_labels(m[m.metric == "ratio"])
@@ -136,8 +136,8 @@ def wilcoxon_minus_welch(per_pair, m, B=B_WILCOXON, seed=SEED_WILCOXON):
 
 
 def gpae_minus_welch(m, m100, bb="gpAE-NB"):
-    """gpAE-Welch minus Welch in the pooled rank ratio per dataset and K: five-seed mean and seed x
-    pair CI (K = 10, 50 from the first run, K = 100 from the second)"""
+    """gpAE-Welch minus Welch in the pooled DE evidence ratio per dataset and K: five-seed mean and
+    seed x pair CI (K = 10, 50 from the first run, K = 100 from the second)"""
     rows = []
     for ds in FIG5A_ORDER:
         lab, scope = DATASETS[ds][1], POOLED[ds]

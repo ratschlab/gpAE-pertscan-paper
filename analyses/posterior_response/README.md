@@ -8,7 +8,7 @@ Fig. 3a, whose Santinha half is in [`santinha_example`](../santinha_example/).
 | script | what it does |
 |---|---|
 | `summarise.py` | writes the tables of Extended Data Fig. 3a (Replogle essential), 3b and 3c |
-| `response_score.py` | cross-fitted response score of each guide-labeled cell (cluster) |
+| `response_score.py` | cross-fitted perturbation score of each guide-labeled cell (cluster) |
 | `response_score_genome_wide.py` | the same for Replogle genome-wide, block by block (cluster) |
 | `probe_rerun.py` | re-runs gpAE's nnNU classifiers on one model's latent (cluster, GPU) |
 | `umap_and_score.py` | uMAPs and perturbation score of Replogle essential (cluster) |

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""ED/ND rank ratio of gpAE-Welch, Welch and Wilcoxon for one training seed, four datasets.
+"""DE evidence ratio of gpAE-Welch, Welch and Wilcoxon for one training seed, four datasets.
 
 For each dataset, cell type (Frangieh: condition) and K in {10, 50, 100} (Methods):
-    rank ratio = mean over positive pairs of S_K / mean over negative pairs of S_K
+    DE evidence ratio = mean over positive pairs of S_K / mean over negative pairs of S_K
     S_K        = mean of -log10(max(p, 1e-300)) over the K smallest gene p-values of the pair
 for gpAE-NB and gpAE-CRPS (gpAE-Welch, the pseudo-posterior-weighted Welch test of one run per
 backbone) and the unweighted Welch and Wilcoxon tests of labels/deg_counts/gene_tests.py, from the

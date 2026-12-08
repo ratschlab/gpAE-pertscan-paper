@@ -2,8 +2,8 @@
 
 This folder asks whether a guide-labeled cell's guide UMI count tracks its transcriptional
 response. Per (cell type, perturbation) pair, it takes the Spearman correlation between each cell's
-cross-fitted response score from [`posterior_response`](../posterior_response/) and its guide UMI
-count. It feeds Supplementary Fig. 2a (Santinha) and 2b (Shi), the two datasets with guide UMI
+cross-fitted perturbation score from [`posterior_response`](../posterior_response/) and its guide
+UMI count. It feeds Supplementary Fig. 2a (Santinha) and 2b (Shi), the two datasets with guide UMI
 counts.
 
 | script | what it does |

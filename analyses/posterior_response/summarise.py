@@ -7,7 +7,8 @@ Reads only the files listed in inputs.tsv, from a data-deposit root, and writes:
   - ed3a_replogle_essential_umap_cells.tsv.gz: the 40,000 shown cells of each column with UMAP
     coordinates, perturbation score (empty for grey cells) and pseudo-posterior;
   - ed3b_rho_by_tier.tsv (Extended Data Fig. 3b): per dataset and tier, the pairs' Spearman rho
-    between response score and gpAE's stored pseudo-posterior (n, median, quartiles);
+    between cross-fitted perturbation score and gpAE's stored pseudo-posterior (n, median,
+    quartiles);
   - ed3c_delta_by_tier.tsv (Extended Data Fig. 3c): per dataset, contrast and tier, the per-pair
     difference gpAE minus its unweighted counterpart (drawn: metric rho, variant mean2);
   - ed3c_delta_mean_ci.tsv: mean difference per tier with a pair-bootstrap 95% CI (not drawn);
@@ -87,10 +88,10 @@ def pair_metrics(inp, ds):
 
 # ------------------------------------------------------------------------ Extended Data Fig. 3b
 def stored_rho(inp, ds, backbone):
-    """Per pair: rho between the response score and gpAE's stored pseudo-posterior, with the tier.
-    Santinha, Shi, Frangieh, Replogle essential: the per-pair table of the pseudo-posterior analysis
-    (column rho_r_z_pos); Replogle genome-wide: the variant `stored` of its per-pair metric
-    table."""
+    """Per pair: rho between the cross-fitted perturbation score and gpAE's stored pseudo-posterior,
+    with the tier. Santinha, Shi, Frangieh, Replogle essential: the per-pair table of the
+    pseudo-posterior analysis (column rho_r_z_pos); Replogle genome-wide: the variant `stored` of
+    its per-pair metric table."""
     if ds == "replogle_genome_wide":
         m = pair_metrics(inp, ds)
         j = m[(m.model == {"nb": "gpAE-NB",

@@ -1,8 +1,8 @@
 """Source data of Supplementary Fig. 2: does a cell's guide UMI count track its response?
 
 Per (cell type, perturbation) pair: Spearman rho between each guide-labelled cell's cross-fitted
-response score (top-50 signature, analyses/posterior_response/response_score.py) and its guide UMI
-count, over the pair's guide-labelled cells that have a UMI value; pairs with fewer than 20 such
+perturbation score (top-50 signature, analyses/posterior_response/response_score.py) and its guide
+UMI count, over the pair's guide-labelled cells that have a UMI value; pairs with fewer than 20 such
 cells are left out. Also the partial rho given log10 library size (guide UMI counts grow with
 library size) and the rho of the UMI count with library size. Santinha (a): guide-RNA UMIs per cell
 (`gRNA_umi_count`); its 12 arrayed-validated pairs by DEG tier and the other 72 as ND. Shi (b):

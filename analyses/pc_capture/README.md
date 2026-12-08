@@ -1,16 +1,16 @@
-# How much of each perturbation's shift the E-test's PCs capture
+# How much of each perturbation's mean expression change the E-test's PCs retain
 
 The E-test scores every perturbation in the first 50 principal components of its cell type or
 condition, while pertscan scores each perturbation on its own top genes. This folder measures, for
-every gene-targeting perturbation of Shi, Frangieh and Replogle essential, the share of its mean
-expression shift that lies in the E-test's 50-PC space, and compares the call groups. It feeds
-Extended Data Fig. 2c and the sentence of the text that pertscan-only calls placed less of their
-shift in the E-test's PCs than pairs called by both tests.
+every gene-targeting perturbation of Shi, Frangieh and Replogle essential, the fraction of its mean
+expression change retained in the E-test's 50-PC space, and compares the call groups. It feeds
+Extended Data Fig. 2c and the sentence of the text that pertscan-only calls retained less of their
+change in the E-test's PCs than pairs called by both tests.
 
 | script | what it does |
 |---|---|
 | `summarise.py` | writes the source data of Extended Data Fig. 2c and the text's medians |
-| `pc_capture.py` | captured shares of each pair and of size-matched control splits (cluster) |
+| `pc_capture.py` | retained fractions of each pair and of size-matched control splits (cluster) |
 
 ```
 python scripts/fetch_data.py --out <dir> --only pc_capture

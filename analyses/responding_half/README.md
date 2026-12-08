@@ -1,14 +1,15 @@
-# The benchmark on each pair's responding half
+# The benchmark on each pair's top half by perturbation score
 
 This folder repeats the energy-distance benchmark of Fig. 4 on the half of each pair's cells that
 responds most, chosen by a cross-fitted perturbation score, against null groups that go through
 the same selection. It feeds Extended Data Fig. 4c, the lead of gpAE-NB and gpAE-CRPS over
-scVI-NB, NB-VAE and CRPS on all cells and on the responding half, in the five datasets.
+scVI-NB, NB-VAE and CRPS on all cells and on the top half by perturbation score, in the five
+datasets.
 
 | script | what it does |
 |---|---|
-| `summarise.py` | gpAE's lead in AUPRC on all cells and on the responding half, with CIs |
-| `responder_select.py` | selects the responding half of every pair and null draw (cluster) |
+| `summarise.py` | gpAE's lead in AUPRC on all cells and on the top half by perturbation score, with CIs |
+| `responder_select.py` | selects the top half by perturbation score of every pair and null draw (cluster) |
 
 ```
 python scripts/fetch_data.py --out <dir> --only responding_half

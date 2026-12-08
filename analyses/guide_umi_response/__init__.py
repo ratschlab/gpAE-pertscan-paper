@@ -1,1 +1,1 @@
-"""The cross-fitted response score against guide UMI counts (Supplementary Fig. 2)."""
+"""The cross-fitted perturbation score against guide UMI counts (Supplementary Fig. 2)."""

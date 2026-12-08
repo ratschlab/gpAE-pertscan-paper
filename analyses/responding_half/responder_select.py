@@ -1,4 +1,5 @@
-"""Cross-fitted selection of each pair's responding half, for the responder mode of the scorer.
+"""Cross-fitted selection of each pair's top half by perturbation score, for the responder mode of
+the scorer.
 
 Per cell type, every scored arm (a perturbation with at least --min-pert-cells cells) and every null
 draw (a random group of n cells from the guide pool, --B draws per size) is split into two random

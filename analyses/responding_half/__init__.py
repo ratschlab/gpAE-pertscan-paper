@@ -1,1 +1,1 @@
-"""The benchmark on each pair's responding half: Extended Data Fig. 4c."""
+"""The benchmark on each pair's top half by perturbation score: Extended Data Fig. 4c."""

@@ -1,19 +1,19 @@
-"""Per pair: how closely each model's pseudo-posteriors track the cross-fitted response score.
+"""Per pair: how closely each model's pseudo-posteriors track the cross-fitted perturbation score.
 
 `--mode reruns` (Extended Data Fig. 3c): per model and pseudo-posterior variant, Spearman rho over
-the pair's guide-labelled cells between the response score (top-50 signature) and the
-pseudo-posterior of the model's classifier re-run (`probe_rerun.py`), and the AUROC of that
-pseudo-posterior for the responders (response score above the 95th percentile of the pair's
-held-out control scores) against the pair's other cells, empty unless both groups have at least 5
-cells. Variants: `42` and `43` (the re-run's two RNG streams), `mean2` (their per-cell mean, drawn
-in Extended Data Fig. 3c) and, with `--with-stored`, `stored` (the posteriors of gpAE's training
-run; Replogle genome-wide, Extended Data Fig. 3b). For Santinha, the four arms of Fig. 3 (gpAE-NB,
-NB-VAE, gpAE-CRPS, CRPS) take their re-runs and `mean2` from `--santinha-cells`.
+the pair's guide-labelled cells between the cross-fitted perturbation score (top-50 signature) and
+the pseudo-posterior of the model's classifier re-run (`probe_rerun.py`), and the AUROC of that
+pseudo-posterior for the responders (cross-fitted perturbation score above the 95th percentile of
+the pair's held-out control scores) against the pair's other cells, empty unless both groups have at
+least 5 cells. Variants: `42` and `43` (the re-run's two RNG streams), `mean2` (their per-cell mean,
+drawn in Extended Data Fig. 3c) and, with `--with-stored`, `stored` (the posteriors of gpAE's
+training run; Replogle genome-wide, Extended Data Fig. 3b). For Santinha, the four arms of Fig. 3
+(gpAE-NB, NB-VAE, gpAE-CRPS, CRPS) take their re-runs and `mean2` from `--santinha-cells`.
 
 `--mode stored` (Extended Data Fig. 3b: Santinha, Shi, Frangieh, Replogle essential): per pair and
-gpAE backbone, Spearman rho between the response score and gpAE's own stored pseudo-posterior
-(`post_nb`, `post_crps` of the features), empty with fewer than 8 finite cells or a constant
-variable.
+gpAE backbone, Spearman rho between the cross-fitted perturbation score and gpAE's own stored
+pseudo-posterior (`post_nb`, `post_crps` of the features), empty with fewer than 8 finite cells or a
+constant variable.
 
 Inputs: --features (a folder of `response_score.py`: cells.csv.gz, arrays.npz, pairs.csv), and for
 mode reruns --reruns (<model key>_rng<stream>/posteriors_rerun.tsv.gz) and --tiers (ct, pert,
@@ -56,10 +56,10 @@ def rerun_table(reruns, model, stream, santinha_cells=None):
 
 
 def percell(features, reruns, models=MODELS, santinha_cells=None, with_stored=False):
-    """The guide-labelled cells of every pair: response score z50, each model's pseudo-posterior per
-    stream and their per-cell mean (`mean2`), and with `with_stored` the posteriors stored by
-    training. Returns (cells, pairs, z50 of the held-out controls, models with stored
-    posteriors)."""
+    """The guide-labelled cells of every pair: cross-fitted perturbation score z50, each model's
+    pseudo-posterior per stream and their per-cell mean (`mean2`), and with `with_stored` the
+    posteriors stored by training. Returns (cells, pairs, z50 of the held-out controls, models with
+    stored posteriors)."""
     c = pd.read_csv(os.path.join(features, "cells.csv.gz"),
                     usecols=["idx", "obs_name"]).set_index("idx")
     a = np.load(os.path.join(features, "arrays.npz"), allow_pickle=True)
@@ -128,8 +128,8 @@ def spear(x, y):
 
 
 def stored_rho(features):
-    """Per pair and gpAE backbone: Spearman rho between the response score z50 and gpAE's stored
-    pseudo-posterior over the pair's guide-labelled cells (`rho_r_z_pos`)."""
+    """Per pair and gpAE backbone: Spearman rho between the cross-fitted perturbation score z50 and
+    gpAE's stored pseudo-posterior over the pair's guide-labelled cells (`rho_r_z_pos`)."""
     cells = pd.read_csv(os.path.join(features, "cells.csv.gz"), index_col="idx", low_memory=False)
     fp = pd.read_csv(os.path.join(features, "pairs.csv"))
     a = np.load(os.path.join(features, "arrays.npz"), allow_pickle=False)

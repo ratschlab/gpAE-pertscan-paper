@@ -65,15 +65,15 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | `sim_ladders` | gpAE and its backbones on simulated screens with planted effects of graded size and cell number |
 | `santinha_example` | the Santinha example: UMAPs, energy z-scores and pseudo-posteriors |
 | `posterior_response` | how closely the pseudo-posteriors track each cell's response |
-| `guide_umi_response` | the response score against guide UMI counts |
+| `guide_umi_response` | the cross-fitted perturbation score against guide UMI counts |
 | `latent_benchmark` | AUPRC of every method's permutation-calibrated latent statistics against the labels and tiers |
-| `responding_half` | the benchmark on each pair's responding half |
+| `responding_half` | the benchmark on each pair's top half by perturbation score |
 | `heldout_control_null` | the benchmark calibrated against held-out control cells |
 | `wilcoxon_labels` | the benchmark against labels that do not use pertscan |
 | `heldout_ablation_budget` | training versus held-out cells, the weight ablation and the training budgets |
 | `label_coupling` | whether labeling and scoring on the same cells inflates AUPRC |
 | `refinement` | the optional refinement loop |
-| `rank_ratio` | the ED/ND rank ratio of gpAE–Welch, Welch and Wilcoxon |
+| `rank_ratio` | the DE evidence ratio of gpAE–Welch, Welch and Wilcoxon |
 | `penetrance` | the penetrance of strong perturbations, measured without gpAE |
 | `mixscape_tests` | gpAE–Welch against Mixscape-based tests |
 | `arrayed_recovery` | recovery of the arrayed reference genes at a matched empirical FDR |

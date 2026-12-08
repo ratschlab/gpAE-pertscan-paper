@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ED/ND rank ratio of gpAE-Welch at five training seeds, against Welch and Wilcoxon (Fig. 5a,
+"""DE evidence ratio of gpAE-Welch at five training seeds, against Welch and Wilcoxon (Fig. 5a,
 Extended Data Fig. 5a).
 
 Step 1 runs rank_ratios.py per training seed (42, 1, 2, 3, 4; B = 2,000; numpy

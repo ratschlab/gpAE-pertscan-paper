@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""gpAE-Welch against the two Mixscape-based gene tests: rank ratios, detection summary and the
-composition shift (Extended Data Fig. 5b, 5c).
+"""gpAE-Welch against the two Mixscape-based gene tests: DE evidence ratios, detection summary and
+the composition shift (Extended Data Fig. 5b, 5c).
 
 Inputs: the per-pair tables of baselines/mixscape/mixscape_gene_tests.py (Shi: its three
 per-cell-type outputs, joined here) or, with --joined, the joined per_pair_mixscape.csv.gz from the
@@ -9,12 +9,13 @@ data deposit; the five-seed tables of analyses/rank_ratio/five_seeds.py
 intergenic marks the non-targeting arms (Shi: Safe_target*; Santinha: none); optionally the per-arm
 tables of analyses/composition_shift and of baselines/mixscape/mixscape_composition_shift.py.
 
-Rank ratios use the labels of Fig. 5a and Extended Data Fig. 5a (pertscan ED against ND; Santinha:
-the 12 arrayed-validated pairs against the other 72) per dataset, partition and tier, at K = 10, 50
-and 100. The ratio and difference of gpAE-Welch to each Mixscape test get a seed x pair bootstrap
-95% CI (B = 2,000; no p-values). One default_rng(20261102) serves the run, so the dataset order
-(shiD, santinha, frangiehD, k562) fixes the CIs. Checks A2 and A3 assert that the unweighted Welch
-and Wilcoxon values of the Mixscape runs equal those of the rank-ratio and composition-shift tables.
+DE evidence ratios use the labels of Fig. 5a and Extended Data Fig. 5a (pertscan ED against ND;
+Santinha: the 12 arrayed-validated pairs against the other 72) per dataset, partition and tier, at K
+= 10, 50 and 100. The ratio and difference of gpAE-Welch to each Mixscape test get a seed x pair
+bootstrap 95% CI (B = 2,000; no p-values). One default_rng(20261102) serves the run, so the dataset
+order (shiD, santinha, frangiehD, k562) fixes the CIs. Checks A2 and A3 assert that the unweighted
+Welch and Wilcoxon values of the Mixscape runs equal those of the rank-ratio and composition-shift
+tables.
 
 Outputs (--out, refused if it exists): rank_ratios_mixscape.csv, mixscape_detection.csv,
 per_pair_mixscape.csv.gz, check_gene_tests_vs_rank_ratio.csv and meta.json; with the
@@ -47,7 +48,7 @@ KEYS = {"shi": "shiD", "santinha": "santinha", "frangieh": "frangiehD",
 
 
 def ratio_cols(v, pos):
-    """rank ratio per column of v (pairs x columns)"""
+    """DE evidence ratio per column of v (pairs x columns)"""
     return v[pos].mean(axis=0) / v[~pos].mean(axis=0)
 
 
@@ -109,7 +110,7 @@ def null_arms(ds, m, labels_dir):
     return m.pert.astype(str).str.startswith("Safe_target").to_numpy()
 
 
-# -------------------------------------------------------------------------------- rank ratios
+# ----------------------------------------------------------------------------- DE evidence ratios
 def boot_index(m, rng):
     groups = []
     for ct in pd.unique(m.ct):
