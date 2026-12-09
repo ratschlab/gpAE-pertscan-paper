@@ -18,8 +18,8 @@ five_seed_log_ratios_by_tier.csv and meta.json. With --per-seed-dir, step 2 runs
 per-pair tables of an earlier step 1 (per_seed/seed<s>/per_pair_<key>_<labels>.csv; deposited).
 
 CIs are computed only for the K values of --ks-ci, and a skipped K skips its draws, so runs with
-different --ks-ci give different CIs for a shared K. The paper takes K = 10 and 50 from a run with
---ks-ci 10 50 and K = 100 from a run with --ks-ci 100.
+different --ks-ci give different CIs for a shared K. The deposit holds a run with --ks-ci 10 50
+(five_seed_rank_ratios.csv) and one with --ks-ci 100 (five_seed_rank_ratios_k100_ci.csv).
 
 Examples (from the repository root; --out is refused if it exists), both steps and step 2 alone:
     python -m analyses.rank_ratio.five_seeds --out rank_ratio_five_seeds \\

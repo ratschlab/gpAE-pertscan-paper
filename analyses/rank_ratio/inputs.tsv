@@ -1,7 +1,6 @@
 path	bytes	md5
 analyses/penetrance/per_pair_penetrance_weighting.csv	9439308	1b2e8ccb6a68197296cd463695a8d8d1
 analyses/rank_ratio/five_seed_rank_ratios.csv	247022	668abceb4f37b48c33280e38e68dcbbe
-analyses/rank_ratio/five_seed_rank_ratios_k100_ci.csv	239019	25564692a61163c008c31c55bf646006
 analyses/rank_ratio/per_seed/seed1/per_pair_frangiehD_EDND.csv	155836	e16e9b61a72c54b971f92d94f11ae46b
 analyses/rank_ratio/per_seed/seed1/per_pair_k562_EDND.csv	390099	5656f9c020df5c1634939498d4df545f
 analyses/rank_ratio/per_seed/seed1/per_pair_santinha_EDND.csv	21491	10d23fd212c1272a5e15e579059a9117
