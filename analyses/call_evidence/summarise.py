@@ -2,7 +2,8 @@
 and the growth numbers of the text next to it.
 
 Technical evidence is replication in data the call did not use. Two genome-wide signatures of a pair
-(the Welch t of every gene, own target removed) are measured on disjoint data: two disjoint sets of
+(the Welch t of every gene, own target removed; in Replogle essential also the genes pertscan left
+out) are measured on disjoint data: two disjoint sets of
 the pair's guides, each against its own half of the controls (held-out guide: Shi, Frangieh;
 `guide_split.py`), or the two held-out halves of its cells, each against its own controls (held-out
 half of cells: Shi, Replogle essential; `half_agreement.py`). A pair replicates when the Pearson r

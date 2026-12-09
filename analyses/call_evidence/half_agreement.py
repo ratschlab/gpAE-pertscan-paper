@@ -11,10 +11,21 @@ averaged.
 Pairs with fewer than 10 cells in a half are not scored. Groups come from the calls on all cells, so
 the measure treats the two tests alike.
 
+--exclude (optional) names further genes to leave out of a perturbation's signatures (columns
+perturbation, gene; genes as var names). Replogle essential uses it with pertscan's exclusion table
+(the two target aliases and the nearest gene that CRISPR interference repressed with 317 targets),
+so that the signatures use the genes pertscan tested. The output then has the column `n_excluded`,
+the genes left out besides the target.
+
     python -m analyses.call_evidence.half_agreement --h5ad shi_label_input.h5ad \
         --split shi_model_input_halves.tsv --pairs guide_split_pairs.tsv --control Non_target \
         --cell-type-column predicted_group --perturbation-column gene_target \
         --out half_agreement_shi.tsv
+    python -m analyses.call_evidence.half_agreement --h5ad replogle_essential_label_input.h5ad \
+        --split replogle_essential_model_input_halves.tsv --pairs half_agreement_pairs_k562.tsv \
+        --control control --cell-type-column cell_type --perturbation-column perturbation \
+        --exclude labels/tables/replogle_essential/replogle_essential_excluded_genes.tsv \
+        --out half_agreement_k562.tsv
 """
 import argparse
 import sys, time
@@ -32,8 +43,9 @@ def main():
     ap.add_argument("--cell-type-column", required=True)
     ap.add_argument("--perturbation-column", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--exclude", help="further genes to leave out per perturbation: perturbation, gene")
     a = ap.parse_args()
-    src, split_f, pairs_f, out_f = a.h5ad, a.split, a.pairs, a.out
+    src, split_f, pairs_f, out_f, excl_f = a.h5ad, a.split, a.pairs, a.out, a.exclude
     CTRL, CTC, PC = a.control, a.cell_type_column, a.perturbation_column
     t0 = time.time()
     S = pd.read_csv(split_f, sep="\t", dtype=str)
@@ -48,6 +60,13 @@ def main():
     print(
             f"[load] {a.n_obs} cells x {a.n_vars} genes; split {len(S)} cells; {len(P)} pairs; "
             f"{time.time()-t0:.0f}s", flush=True)
+    EXCL = {}
+    if excl_f:
+        E = pd.read_csv(excl_f, sep="\t", dtype=str)
+        missing = sorted(set(E.gene) - set(genes))
+        assert not missing, f"{len(missing)} genes to exclude are not in {src}: {missing[:5]}"
+        EXCL = {p: np.isin(genes, sorted(set(q.gene))) for p, q in E.groupby("perturbation")}
+        print(f"[exclude] {len(E)} genes for {len(EXCL)} perturbations from {excl_f}", flush=True)
     rows = []
     for ct, Pc in P.groupby("cell_type"):
         s = S[(S.cell_type == ct) & (S.perturbation.isin(set(Pc.perturbation) | {CTRL}))]
@@ -86,6 +105,10 @@ def main():
             if min(len(cells["A"]), len(cells["B"])) < 10:
                 rows.append({**rec, "status": "half below 10 cells"}); continue
             keep = genes != r.perturbation
+            if excl_f:
+                drop = EXCL.get(r.perturbation, np.zeros(len(genes), bool)) & keep
+                keep = keep & ~drop
+                rec["n_excluded"] = int(drop.sum())
             tA, tB = welch(cells["A"], "A")[keep], welch(cells["B"], "B")[keep]
 
             def rep(ta, tb):
