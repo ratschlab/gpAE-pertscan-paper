@@ -50,6 +50,6 @@ dependencies:
       # baselines: Mixscape and the scPerturb E-test
       - pertpy==0.10.0
       - scperturb==0.1.0
-      # the two method packages; they will be pinned to their release tags at publication
-      - "gpAE @ git+https://github.com/ratschlab/gpAE.git"
-      - "pertscan @ git+https://github.com/ratschlab/pertscan.git"
+      # the two method packages, at their release tags
+      - "gpAE @ git+https://github.com/ratschlab/gpAE.git@v0.1.0"
+      - "pertscan @ git+https://github.com/ratschlab/pertscan.git@v0.1.0"

@@ -3,6 +3,8 @@ message: "If you use this code, please cite the paper given under preferred-cita
 title: "gpAE-pertscan-paper: the code behind the gpAE and pertscan paper"
 type: software
 version: 0.1.0
+doi: 10.5281/zenodo.25022427
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/ratschlab/gpAE-pertscan-paper"
 authors:

@@ -37,8 +37,8 @@ REPO = Path(__file__).resolve().parents[1]
 ARCHIVES = REPO / "scripts" / "deposit_archives.tsv"
 SCREEN_ARCHIVES = REPO / "scripts" / "screen_archives.tsv"
 SCREEN_FILES = REPO / "scripts" / "screen_files.tsv"
-# The Zenodo record of the deposit. Set at publication.
-ZENODO_RECORD = None
+# The Zenodo record of the deposit (https://doi.org/10.5281/zenodo.25022427).
+ZENODO_RECORD = 25022427
 URL = "https://zenodo.org/records/{record}/files/{name}?download=1"
 
 
