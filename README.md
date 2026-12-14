@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
-![bioRxiv](https://img.shields.io/badge/bioRxiv-coming%20soon-b31b1b.svg)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.09.772780-b31b1b.svg)](https://doi.org/10.64898/2026.12.09.772780)
 [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25022427-1682d4.svg)](https://doi.org/10.5281/zenodo.25022427)
 
 **Authors**: Florian Hugi, Julius von Kügelgen, Yannik Collenberg, Antoine Argante,
 Randall J. Platt, Gunnar Rätsch and Tanmay Tanna
 
 The code behind the paper *Perturbation-specific gene prioritization improves effect detection
-and representation learning for heterogeneous CRISPR screens* (Hugi et al., 2026).
+and representation learning for heterogeneous CRISPR screens* ([Hugi et al., bioRxiv 2026](https://doi.org/10.64898/2026.12.09.772780)).
 
 The paper's two methods are separate packages.
 - **[gpAE](https://github.com/ratschlab/gpAE)** is the gene-prioritized autoencoder.
@@ -81,8 +81,8 @@ Steps 1 to 4 need a GPU and, for the largest datasets, a computing cluster.
 If you use this code, please cite:
 
 > Hugi, F. et al. *Perturbation-specific gene prioritization improves effect detection and
-> representation learning for heterogeneous CRISPR screens.* (2026). Reference to be completed
-> when the preprint is available.
+> representation learning for heterogeneous CRISPR screens.* bioRxiv (2026).
+> https://doi.org/10.64898/2026.12.09.772780
 
 ## License
 
