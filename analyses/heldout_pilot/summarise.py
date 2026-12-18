@@ -1,0 +1,552 @@
+"""Source data of Fig. 2e, Extended Data Fig. 2e and Supplementary Table 15: the held-out pilot
+screens in Shi.
+
+Each of three splits holds out half of the mice (V) and runs a pilot on a quarter (P1, depth
+"shallow") or half (P1 + P2x, "deep") of them (make_splits.py). Four rankings order the pilot's
+evaluable perturbations (>= 10 pilot and >= 10 held-out cells): pertscan (q, then -z), the E-test on
+50 or 100 PCs (q, then p, then -edist_z) and the pilot's Wilcoxon DEG count (-count, then the
+smallest gene p). The held-out cells of every evaluable perturbation are tested once per readout,
+whichever ranking lists it (run_replication.py, run_etest.py): on the pilot's gene signature
+(sig) and along the pilot's mean shift in the E-test's 50- or 100-PC space (pc50, pc100), against
+the held-out controls (_nt) or the held-out cells of the true-negative perturbations (_tn). A
+perturbation replicates when that one-sided permutation test (labels shuffled within mouse) gives
+p < 0.05.
+
+The lists of each ranking are its top N targeting perturbations (N = 10 ... 500), its own calls
+(q < 0.05, or at least one DEG), the targeting perturbations it ranks above its k-th true negative
+(k = 1 ... 11) and those within a target-decoy FDR of 10% or 20% (true negatives as decoys).
+Replicated perturbations are counted per list and averaged over the three splits. Uncertainty
+comes from a two-level bootstrap (2,000 draws) that resamples the target genes (a gene's
+perturbations in the three cell types together, lists recomputed) and the held-out mice (Poisson
+weights on the per-mouse moments of the permutation test, through its normal approximation).
+pertscan is ahead of another ranking at a given N when the 95% interval of the difference excludes
+0 in its favor on the gene signature and on the PC readout. The reference is the held-out controls
+unless the true negatives replicate more often than 10% against them (rule 1), and it is the
+controls at both depths.
+
+Reads only the files listed in inputs.tsv (the per-pair tables of run_pertscan.py, run_etest.py and
+run_replication.py with the per-mouse moments, and the split files) and writes into --out-dir:
+  lists.tsv, calibration.tsv, rule1_reference.tsv, bootstrap_topN.tsv, verdicts.tsv
+      the analysis tables (4 significant digits);
+  fig2e.tsv, ed_fig2e.tsv, supp_table_15.tsv, text_numbers.tsv
+      the paper's items, computed from the analysis tables as written. fig2e.tsv carries each
+      ranking's own 95% interval (ci95_*) and the drawn difference-adjusted bands (cmp95_*): each
+      curve carries half of the interval of the paired difference pertscan - E-test (50 PCs),
+      centered on its own point, so the two bands separate where that interval excludes 0.
+
+    python -m analyses.heldout_pilot.summarise --inputs <deposit root> --out-dir out
+"""
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+from analyses.common.deposit import Inputs
+
+HERE = Path(__file__).resolve().parent
+DEP = "analyses/heldout_pilot"
+PAIRS = f"{DEP}/pairs"
+SPLIT_DIR = f"{DEP}/splits"
+
+ALPHA = 0.05
+N_MIN = 10
+N_BOOT = 2000
+BOOT_SEED = 20261215
+N_GRID = [10, 25, 50, 75, 100, 150, 200, 300, 400, 500]
+N_MAIN = [50, 100, 200]
+K_GRID = list(range(11))
+FDR_LEVELS = [0.10, 0.20]
+RANK = {  # test -> (columns, ascending)
+    "pertscan": (["ps_q", "ps_z"], [True, False]),
+    "E50": (["q_50", "p_50", "edist_z_50"], [True, True, False]),
+    "E100": (["q_100", "p_100", "edist_z_100"], [True, True, False]),
+    "DEG": (["pilot_deg_n", "pilot_deg_minp"], [False, True]),
+}
+OWN = {"pertscan": lambda g: g.ps_q < .05, "E50": lambda g: g.q_50 < .05, "E100": lambda g: g.q_100 < .05,
+       "DEG": lambda g: g.pilot_deg_n >= 1}
+READ = {"sig_nt": "rep_sig_p", "sig_tn": "rep_sig_tn_p", "pc50_nt": "rep_pc50_nt_p", "pc50_tn": "rep_pc50_tn_p",
+        "pc100_nt": "rep_pc100_nt_p", "pc100_tn": "rep_pc100_tn_p", "sigW_nt": "rep_sigW_p", "all_nt": "rep_all_p",
+        "pc50kt_nt": "rep_pc50_kt_nt_p", "pc100kt_nt": "rep_pc100_kt_nt_p"}
+BOOT_READ = ["sig_nt", "sig_tn", "pc50_nt", "pc50_tn", "pc100_nt", "pc100_tn"]
+KEY = ["partition", "arm"]
+Z95 = norm.ppf(1 - ALPHA)
+
+# the paper's items
+SPLITS = ["s1", "s2", "s3"]
+DEPTHS = [("shallow", "pilot with a quarter of the mice"), ("deep", "pilot with half of the mice")]
+FIG_READOUTS = [("sig_nt", "gene signature"), ("pc50_nt", "PC space")]
+FIG2_TESTS = [("E50", "E-test"), ("pertscan", "pertscan")]      # Fig. 2e calls the 50-PC E-test "E-test"
+ED2_TESTS = [("DEG", "DEG count"), ("E100", "E-test, 100 PCs"), ("E50", "E-test, 50 PCs"), ("pertscan", "pertscan")]
+ST_SETTINGS = [("shi", "shallow", "Shi, a quarter of the mice"), ("shi", "deep", "Shi, half of the mice")]
+ST_COMPS = [("E50", "E-test, 50 PCs"), ("E100", "E-test, 100 PCs"), ("DEG", "DEG count")]
+ST_RANKINGS = [("pertscan", "pertscan"), ("E50", "E-test, 50 PCs"), ("E100", "E-test, 100 PCs"), ("DEG", "DEG count")]
+ST_READOUTS = ["sig_nt", "pc50_nt", "pc100_nt"]
+
+
+# ------------------------------------------------------------------------------------------- inputs
+
+def cat(paths):
+    return pd.concat([pd.read_csv(f, sep="\t") for f in paths], ignore_index=True)
+
+
+def listed(inp, path):
+    """The listed input at a path inside the deposit root."""
+    return inp.path(Path(path).relative_to(inp.root).as_posix())
+
+
+def load(inp):
+    key = ["dataset", "split", "depth", "partition", "arm"]
+    ps = cat(inp.glob(f"{PAIRS}/pertscan/*/*/*/*/pertscan_pairs.tsv")).rename(
+        columns={"z_l2": "ps_z", "qval_l2_sam": "ps_q"})
+    et = cat(inp.glob(f"{PAIRS}/etest/*/*/*/*/etest_pairs.tsv"))
+    rp = cat(inp.glob(f"{PAIRS}/replication/*/*/both/*/replication_pairs.tsv"))
+    for name, t in (("pertscan", ps), ("etest", et), ("replication", rp)):
+        if t.duplicated(key).any():
+            raise SystemExit(f"duplicate pairs in {name}")
+    d = ps.merge(et.drop(columns=["tn", "n_pilot", "n_val"]), on=key, how="outer", indicator="m1")
+    d = d.merge(rp.drop(columns=["tn", "n_pilot", "n_val"]), on=key, how="outer", indicator="m2")
+    bad = d[(d.m1 != "both") | (d.m2 != "both")]
+    if len(bad):
+        raise SystemExit(f"{len(bad)} pairs not in all three tables:\n{bad[key + ['m1', 'm2']].head()}")
+    d = d.drop(columns=["m1", "m2"])
+    d["tn"] = d["tn"].astype(str).eq("True")
+    for r, col in READ.items():
+        d[r] = d[col] < ALPHA
+    d["nodeg"] = d.pilot_deg_n == 0
+    return d
+
+
+def load_strata(inp):
+    """(dataset, split, depth, readout) -> {(partition, arm): (D, V, mice)}: the per-mouse moments of the
+    held-out tests."""
+    out = {}
+    for f in inp.glob(f"{PAIRS}/replication/shi/*/both/*/replication_strata.npz"):
+        split = f.parts[-4]
+        z = np.load(f, allow_pickle=False)
+        part = pd.read_csv(listed(inp, f.with_name("replication_pairs.tsv")), sep="\t",
+                           usecols=["partition"]).partition.iloc[0]
+        mice = z["strata"]
+        for depth in ("shallow", "deep"):
+            arms = z[f"{depth}_arms"]
+            for r in ("sig_nt", "sig_tn"):
+                Dm, Vm = z[f"{depth}_{r}_D"], z[f"{depth}_{r}_V"]
+                out.setdefault(("shi", split, depth, r), {}).update({(part, a): (Dm[i], Vm[i], mice) for i, a in enumerate(arms)})
+    for f in inp.glob(f"{PAIRS}/etest/shi/*/*/*/etest_strata.npz"):
+        split, depth = f.parts[-4], f.parts[-3]
+        z = np.load(f, allow_pickle=False)
+        part = pd.read_csv(listed(inp, f.with_name("etest_pairs.tsv")), sep="\t",
+                           usecols=["partition"]).partition.iloc[0]
+        for k in (50, 100):
+            for ref in ("nt", "tn"):
+                Dm, Vm = z[f"pc{k}_{ref}_D"], z[f"pc{k}_{ref}_V"]
+                out.setdefault(("shi", split, depth, f"pc{k}_{ref}"), {}).update(
+                    {(part, a): (Dm[i], Vm[i], z["strata"]) for i, a in enumerate(z["arms"])})
+    return out
+
+
+def tests_in(d):
+    return [t for t in RANK if all(c in d.columns for c in RANK[t][0]) and d[RANK[t][0][0]].notna().any()]
+
+
+def check_inputs(d, strata):
+    """Stops on an incomplete grid, missing mouse moments or NaN primary readouts; reports the rest."""
+    issues, notes = [], []
+    for ds, g in d.groupby("dataset"):
+        n = g.groupby(["split", "depth", "partition"]).ngroups
+        if n != 18:
+            issues.append(f"{ds}: {n} of 18 (split, depth, partition) groups")
+        for (split, depth), gg in g.groupby(["split", "depth"]):
+            for t in tests_in(d):
+                miss = int(gg[RANK[t][0][0]].isna().sum())
+                if miss:
+                    issues.append(f"{ds} {split} {depth}: {miss} pairs without a {t} rank value")
+            for r in BOOT_READ:
+                S = strata.get((ds, split, depth, r), {})
+                gt = gg[~gg.tn]   # the bootstrap uses targeting pairs only
+                lost = sum((p_, a_) not in S for p_, a_ in zip(gt.partition, gt.arm))
+                if lost:
+                    issues.append(f"{ds} {split} {depth} {r}: {lost} pairs without mouse moments")
+    for r, col in READ.items():
+        miss = int(d[col].isna().sum())
+        if miss:
+            (issues if r in BOOT_READ else notes).append(f"readout {r}: {miss} pairs with NaN p (counted as not replicated)")
+    for m in notes:
+        print("NOTE:", m)
+    if issues:
+        raise SystemExit("incomplete inputs:\n  " + "\n  ".join(issues))
+
+
+def check_splits(d, inp):
+    """The per-pair tables agree with the split files: each (split, depth, cell type) holds exactly the
+    universe's pairs with >= 10 pilot and >= 10 held-out cells by the split files' cell counts, with
+    those counts and the universe's true-negative flags."""
+    u = pd.read_csv(inp.path(f"{SPLIT_DIR}/shi_universe.tsv"), sep="\t", dtype=str)
+    u["tn"] = u.tn.eq("True")
+    pc = pd.read_csv(inp.path(f"{SPLIT_DIR}/shi_pair_cells_by_role.tsv.gz"), sep="\t",
+                     dtype={"predicted_group": str, "gene_target": str})
+    pc = pc.rename(columns={"predicted_group": "partition", "gene_target": "arm"})
+    for split in SPLITS:
+        x = u.merge(pc[pc.split == split], on=KEY, how="left").fillna({"V": 0, "P1": 0, "P2x": 0})
+        for depth, _ in DEPTHS:
+            e = x[KEY + ["tn"]].copy()
+            e["n_pilot"] = (x.P1 if depth == "shallow" else x.P1 + x.P2x).astype(int)
+            e["n_val"] = x.V.astype(int)
+            e = e[(e.n_pilot >= N_MIN) & (e.n_val >= N_MIN)]
+            got = d[(d.split == split) & (d.depth == depth)][KEY + ["tn", "n_pilot", "n_val"]]
+            m = e.merge(got, on=KEY, how="outer", suffixes=("_split", ""), indicator=True)
+            bad = ((m._merge != "both") | (m.tn_split != m.tn) | (m.n_pilot_split != m.n_pilot)
+                   | (m.n_val_split != m.n_val))
+            if bad.any():
+                raise SystemExit(f"{split} {depth}: {int(bad.sum())} pairs disagree with the split files")
+
+
+# ------------------------------------------------------------------------------------------- lists
+
+def ranked(g, t):
+    cols, asc = RANK[t]
+    return g.sort_values(cols, ascending=asc, kind="mergesort", na_position="last")
+
+
+def summarize(t, chance):
+    r = dict(n=len(t), nodeg=int(t.nodeg.sum()), rep_nodeg_sig_nt=int((t.sig_nt & t.nodeg).sum()),
+             rep_nodeg_sig_tn=int((t.sig_tn & t.nodeg).sum()))
+    for c in READ:
+        r[c] = int(t[c].sum())
+        r[f"{c}_excess"] = r[c] - len(t) * chance[c]
+    return r
+
+
+def lists_for(g, tests):
+    out, tg = {}, g[~g.tn]
+    ratio = len(tg) / max(1, int(g.tn.sum()))
+    for t in tests:
+        sel = g[OWN[t](g)]
+        out[("own calls", t)] = sel[~sel.tn]
+        out[("own calls: true negatives", t)] = sel[sel.tn]
+        o = ranked(g, t)
+        cum_tn = np.cumsum(o.tn.values)
+        for k in K_GRID:
+            pre = o.iloc[:np.searchsorted(cum_tn, k + 1)]
+            out[(f"above TN #{k + 1}", t)] = pre[~pre.tn]
+        L = np.cumsum(~o.tn.values)
+        fdr = (cum_tn + 1) * ratio / np.maximum(L, 1)
+        for a in FDR_LEVELS:
+            okk = np.where(fdr <= a)[0]
+            pre = o.iloc[:okk.max() + 1] if len(okk) else o.iloc[:0]
+            out[(f"target-decoy <= {a:.0%}", t)] = pre[~pre.tn]
+        ot = ranked(tg, t)
+        for n in N_GRID:
+            out[(f"N={n}", t)] = ot.iloc[:n]
+    return out
+
+
+# ------------------------------------------------------------------------------------------- bootstrap
+
+def bootstrap(d, ds, depth, tests, strata, n_boot, seed=BOOT_SEED):
+    """Two-level bootstrap of replicated targeting pairs in each test's top N, mean over splits: genes resampled
+    (lists recomputed) and held-out mice (Poisson weights; normal approximation of the within-mouse
+    permutation test). Returns point estimates (exact p), the normal-approximation point estimate, draws."""
+    g = d[(d.dataset == ds) & (d.depth == depth) & ~d.tn]
+    genes = sorted(g.arm.unique())
+    gid = {a: i for i, a in enumerate(genes)}
+    rng = np.random.default_rng(seed)
+    C = rng.multinomial(len(genes), np.full(len(genes), 1.0 / len(genes)), size=n_boot).astype(np.float32)
+    mice_all = sorted({m for k, v in strata.items() if k[0] == ds for (_, _, ms) in v.values() for m in ms})
+    mid = {m: i for i, m in enumerate(mice_all)}
+    Wm = rng.poisson(1.0, size=(n_boot, len(mice_all))).astype(np.float32) if mice_all else None
+    splits = sorted(g.split.unique())
+    draws = {(t, n, r): np.zeros(n_boot) for t in tests for n in N_GRID for r in BOOT_READ}
+    point = {(t, n, r): 0.0 for t in tests for n in N_GRID for r in BOOT_READ}
+    napprox = {(t, n, r): 0.0 for t in tests for n in N_GRID for r in BOOT_READ}
+    for s in splits:
+        gs = g[g.split == s].reset_index(drop=True)
+        mult = C[:, gs.arm.map(gid).values]
+        fl_b, fl_n = {}, {}
+        for r in BOOT_READ:
+            key = (ds, s, depth, r)
+            if key in strata:
+                S = strata[key]
+                rowsD = [S[(p, a)] for p, a in zip(gs.partition, gs.arm)]
+                M = len(mice_all)
+                Dm = np.zeros((len(gs), M), np.float32)
+                Vm = np.zeros((len(gs), M), np.float32)
+                for i, (Dr, Vr, ms) in enumerate(rowsD):
+                    ix = [mid[m] for m in ms]
+                    Dm[i, ix], Vm[i, ix] = Dr, Vr
+                with np.errstate(all="ignore"):   # Apple's Accelerate sets spurious flags in float32 matmul
+                    num, den = Wm @ Dm.T, Wm @ Vm.T
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    fl_b[r] = np.where(den > 0, num / np.sqrt(den), 0) > Z95
+                z1 = Dm.sum(1) / np.sqrt(np.maximum(Vm.sum(1), 1e-30))
+                fl_n[r] = z1 > Z95
+            else:
+                fl_b[r] = np.broadcast_to(gs[r].values, (n_boot, len(gs)))
+                fl_n[r] = gs[r].values
+        for t in tests:
+            o = ranked(gs, t).index.values
+            Mo = mult[:, o]
+            cs = np.cumsum(Mo, axis=1)
+            for n in N_GRID:
+                taken = np.clip(n - (cs - Mo), 0, Mo)
+                for r in BOOT_READ:
+                    draws[(t, n, r)] += (taken * fl_b[r][:, o]).sum(1) / len(splits)
+                    point[(t, n, r)] += gs[r].values[o][:n].sum() / len(splits)
+                    napprox[(t, n, r)] += fl_n[r][o][:n].sum() / len(splits)
+    return point, napprox, draws
+
+
+def lead(e, lo, hi):
+    """+1 if pertscan leads (point estimate > 0 and the 95% interval excludes 0), -1 if the comparator leads, else 0."""
+    if e > 0 and lo > 0:
+        return 1
+    if e < 0 and hi < 0:
+        return -1
+    return 0
+
+
+def verdict_of(c, s, p):
+    """The verdict from the signature and PC leads s, p (+1 pertscan, -1 comparator, 0 none), symmetric."""
+    name = "DEG ranking" if c == "DEG" else c
+    if s == p:
+        return {1: "pertscan ahead", -1: f"{name} ahead", 0: "no difference"}[s]
+    if s * p == -1:
+        return (f"split: {'pertscan' if s == 1 else name} ahead on the signature, "
+                f"{'pertscan' if p == 1 else name} ahead on the PC readout")
+    who = "pertscan" if (s or p) == 1 else name
+    return f"{who} ahead on the {'signature' if s else 'PC'} readout only"
+
+
+def analysis_tables(d, strata, n_boot):
+    """calibration, rule 1, lists, bootstrap and verdicts."""
+    tests = tests_in(d)
+    calib = []
+    for (ds, split, depth), g in d.groupby(["dataset", "split", "depth"], sort=False):
+        for flag, gg in (("targeting", g[~g.tn]), ("true negative", g[g.tn])):
+            calib.append(dict(dataset=ds, split=split, depth=depth, arms=flag, n=len(gg),
+                              median_pilot_cells=gg.n_pilot.median(), median_val_cells=gg.n_val.median(),
+                              nodeg_rate=gg.nodeg.mean(), absent_gene_share=gg.sig_absent_frac.mean(),
+                              absent_gene_share_welch=gg.sigW_absent_frac.mean(), **{f"{c}_rate": gg[c].mean() for c in READ}))
+    K = pd.DataFrame(calib)
+    rule1 = (K[K.arms == "true negative"].groupby(["dataset", "depth"]).sig_nt_rate.mean().rename("tn_rate_sig_nt").reset_index())
+    rule1["primary_reference"] = np.where(rule1.tn_rate_sig_nt > 0.10, "tn", "nt")
+    ref_of = {(r.dataset, r.depth): r.primary_reference for r in rule1.itertuples()}
+    rows = []
+    chance_of = {(ds, depth): {c: g.loc[g.tn, c].mean() for c in READ} for (ds, depth), g in d.groupby(["dataset", "depth"])}
+    for (ds, split, depth), g in d.groupby(["dataset", "split", "depth"], sort=False):
+        chance = chance_of[(ds, depth)]
+        tests_g = [t for t in tests if g[RANK[t][0][0]].notna().all()]
+        for (setting, t), sel in lists_for(g, tests_g).items():
+            rows.append(dict(dataset=ds, split=split, depth=depth, setting=setting, test=t, **summarize(sel, chance)))
+    R = pd.DataFrame(rows)
+    brow, vrow = [], []
+    for ds in d.dataset.unique():
+        for depth in ("shallow", "deep"):
+            point, napprox, draws = bootstrap(d, ds, depth, tests, strata, n_boot)
+            ref = ref_of[(ds, depth)]
+            for (t, n, r), v in draws.items():
+                lo, hi = np.percentile(v, [2.5, 97.5])
+                brow.append(dict(dataset=ds, depth=depth, N=n, readout=r, test=t, estimate=point[(t, n, r)],
+                                 normal_approx=napprox[(t, n, r)], lo=lo, hi=hi))
+            for n in N_GRID:
+                for c in ("E50", "E100", "DEG"):
+                    res = {}
+                    for r in BOOT_READ:
+                        diff = draws[("pertscan", n, r)] - draws[(c, n, r)]
+                        lo, hi = np.percentile(diff, [2.5, 97.5])
+                        res[r] = (point[("pertscan", n, r)] - point[(c, n, r)], lo, hi)
+                    pc = f"pc{50 if c != 'E100' else 100}_{ref}"
+                    sg = f"sig_{ref}"
+                    (es, ls, hs), (ep, lp, hp) = res[sg], res[pc]
+                    verdict = verdict_of(c, lead(es, ls, hs), lead(ep, lp, hp))
+                    vrow.append(dict(dataset=ds, depth=depth, N=n, comparator=c, reference=ref, sig_diff=es, sig_lo=ls,
+                                     sig_hi=hs, pc_readout=pc, pc_diff=ep, pc_lo=lp, pc_hi=hp, verdict=verdict,
+                                     **{f"diff_{r}": res[r][0] for r in BOOT_READ}))
+    return {"calibration": K, "rule1_reference": rule1, "lists": R, "bootstrap_topN": pd.DataFrame(brow),
+            "verdicts": pd.DataFrame(vrow)}
+
+
+# ------------------------------------------------------------------------------------------- the paper's items
+
+def tn_count(cnt):
+    """calibration.tsv prints the rates with 4 significant digits: recover each split's count."""
+    assert ((cnt - cnt.round()).abs() < 0.05).all(), list(cnt)
+    return cnt.round()
+
+
+def curves(A, tests):
+    """Fig. 2e and Extended Data Fig. 2e: 100 x replicated / N, pooled over the three splits (= the mean
+    of the splits' shares), N = 10 ... 500, each ranking's own 95% interval, and the true-negative
+    perturbations' replication rate pooled over the splits (the dotted line)."""
+    lists = A["lists"]
+    lists = lists[(lists.dataset == "shi") & lists.setting.str.startswith("N=")].copy()
+    lists["N"] = lists.setting.str[2:].astype(int)
+    cal = A["calibration"]
+    tn = cal[(cal.dataset == "shi") & (cal.arms == "true negative")]
+    boot = A["bootstrap_topN"]
+    boot = boot[boot.dataset == "shi"].set_index(["depth", "readout", "test", "N"])
+    rec = []
+    for dep, dlab in DEPTHS:
+        t = tn[tn.depth == dep]
+        assert sorted(t.split) == SPLITS, (dep, list(t.split))
+        for rd, rlab in FIG_READOUTS:
+            chance = 100 * tn_count(t[f"{rd}_rate"] * t.n).sum() / t.n.sum()
+            for te, lab in tests:
+                for n in N_GRID:
+                    s = lists[(lists.depth == dep) & (lists.test == te) & (lists.N == n)].set_index("split")
+                    assert sorted(s.index) == SPLITS, (dep, te, n)
+                    s = s.loc[SPLITS]
+                    assert (s.n == n).all(), (dep, te, n, list(s.n))
+                    b = boot.loc[(dep, rd, te, n)]          # the table prints 4 significant digits
+                    assert abs(b.estimate - s[rd].mean()) < 0.051, (dep, rd, te, n, b.estimate, s[rd].mean())
+                    rec.append(dict(dataset="Shi", pilot=dep, pilot_label=dlab, readout=rd, readout_label=rlab,
+                                    test=te, test_label=lab, N=n,
+                                    replicated_per_split="/".join(str(int(v)) for v in s[rd]),
+                                    replicated_mean=s[rd].mean(), share_pct=100 * s[rd].sum() / s.n.sum(),
+                                    ci95_lo_pct=100 * b.lo / n, ci95_hi_pct=100 * b.hi / n,
+                                    true_negative_pct=chance, true_negative_n_per_split="/".join(
+                                        str(int(v)) for v in t.set_index("split").loc[SPLITS].n)))
+    return comparison_bands(pd.DataFrame(rec), A["verdicts"])
+
+
+def comparison_bands(T, v):
+    """Difference-adjusted 95% bands of pertscan and the 50-PC E-test: each curve carries half of the
+    bootstrap interval of the paired difference (control reference), centered on its own point, so the two
+    bands separate exactly where the difference's interval excludes 0. Other rankings get no band."""
+    v = v[(v.dataset == "shi") & (v.reference == "nt") & (v.comparator == "E50")].set_index(["depth", "N"])
+    T["cmp95_lo_pct"], T["cmp95_hi_pct"] = float("nan"), float("nan")
+    cols = {"sig_nt": ("sig_diff", "sig_lo", "sig_hi"), "pc50_nt": ("pc_diff", "pc_lo", "pc_hi")}
+    for (dep, rd, n), g in T.groupby(["pilot", "readout", "N"]):
+        if not {"pertscan", "E50"} <= set(g.test):
+            continue
+        r = v.loc[(dep, n)]
+        assert rd != "pc50_nt" or r.pc_readout == "pc50_nt"
+        d, lo, hi = (r[c] for c in cols[rd])
+        ip, ie = g.index[g.test == "pertscan"][0], g.index[g.test == "E50"][0]
+        p, e = T.at[ip, "replicated_mean"], T.at[ie, "replicated_mean"]
+        assert abs((p - e) - d) < 0.11, (dep, rd, n, p, e, d)          # verdicts.tsv prints 4 significant digits
+
+        def pct(x):
+            return min(max(100 * x / n, 0.0), 100.0)
+
+        T.at[ip, "cmp95_lo_pct"], T.at[ip, "cmp95_hi_pct"] = pct(p + (lo - d) / 2), pct(p + (hi - d) / 2)
+        T.at[ie, "cmp95_lo_pct"], T.at[ie, "cmp95_hi_pct"] = pct(e - (hi - d) / 2), pct(e - (lo - d) / 2)
+        apart = T.at[ip, "cmp95_lo_pct"] > T.at[ie, "cmp95_hi_pct"] + 1e-9
+        assert apart == (lo > 1e-9), (dep, rd, n, lo, apart)            # apart <=> the interval excludes 0
+    return T
+
+
+def supp_table_15(A):
+    """(a) the differences pertscan - each other ranking at N = 50, 100, 200 with their 95% intervals and
+    the verdict (control reference); (b) replicated perturbations among each ranking's top N on the three
+    readouts, and the expected number (N x the true negatives' rate); (c) each ranking's calls in the pilot
+    and the share of them that replicated on the gene signature. Also returns the largest change of a
+    difference with the true-negative reference (the caption)."""
+    v = A["verdicts"]
+    v = v[(v.reference == "nt") & v.N.isin(N_MAIN)]
+    cal = A["calibration"]
+    cal = cal[cal.arms == "true negative"]
+    lists = A["lists"]
+    own = lists[lists.setting == "own calls"]
+    b = lists[lists.setting.isin([f"N={n}" for n in N_MAIN])].copy()
+    b["N"] = b.setting.str[2:].astype(int)
+    rec = []
+    tn_shift = {"sig": 0.0, "pc": 0.0}
+    for ds, dep, lab in ST_SETTINGS:
+        for n in N_MAIN:
+            for comp, clab in ST_COMPS:
+                r = v[(v.dataset == ds) & (v.depth == dep) & (v.N == n) & (v.comparator == comp)]
+                assert len(r) == 1, (ds, dep, n, comp)
+                r = r.iloc[0]
+                assert r.pc_readout == ("pc100_nt" if comp == "E100" else "pc50_nt"), (comp, r.pc_readout)
+                bs = r.sig_lo > 0 or r.sig_hi < 0
+                bp = r.pc_lo > 0 or r.pc_hi < 0
+                ahead = (r.sig_lo > 0) and (r.pc_lo > 0) and (r.pc_diff > 0)
+                assert (r.verdict == "pertscan ahead") == ahead, (ds, dep, n, comp, r.verdict)
+                pcr = r.pc_readout.replace("_nt", "")
+                tn_shift["sig"] = max(tn_shift["sig"], abs(r.diff_sig_tn - r.diff_sig_nt))
+                tn_shift["pc"] = max(tn_shift["pc"], abs(r[f"diff_{pcr}_tn"] - r[f"diff_{pcr}_nt"]))
+                for rd, d, lo, hi, bo in (("gene signature", r.sig_diff, r.sig_lo, r.sig_hi, bs),
+                                          (f"PC space, {pcr[2:]} PCs", r.pc_diff, r.pc_lo, r.pc_hi, bp)):
+                    rec.append(dict(part="a", dataset=ds, pilot=dep, setting=lab, N=n, readout=rd, column=clab,
+                                    value=d, lo=lo, hi=hi, bold=bo, verdict=r.verdict))
+            for te, tlab in ST_RANKINGS:
+                for rd in ST_READOUTS:
+                    q = b[(b.dataset == ds) & (b.depth == dep) & (b.N == n) & (b.test == te)]
+                    assert len(q) == 3 and (q.n == n).all(), (ds, dep, n, rd, te)
+                    rec.append(dict(part="b", dataset=ds, pilot=dep, setting=lab, N=n, readout=rd, column=tlab,
+                                    value=q[rd].mean(), lo=np.nan, hi=np.nan, bold=False, verdict=""))
+            t = cal[(cal.dataset == ds) & (cal.depth == dep)]
+            assert len(t) == 3, (ds, dep)
+            for rd in ST_READOUTS:
+                rec.append(dict(part="b", dataset=ds, pilot=dep, setting=lab, N=n, readout=rd, column="expected",
+                                value=n * tn_count(t[f"{rd}_rate"] * t.n).sum() / t.n.sum(), lo=np.nan, hi=np.nan,
+                                bold=False, verdict=""))
+        o = own[(own.dataset == ds) & (own.depth == dep)]
+        for te, tlab in ST_RANKINGS:
+            q = o[o.test == te]
+            assert len(q) == 3, (ds, dep, te)
+            rec.append(dict(part="c", dataset=ds, pilot=dep, setting=lab, N=np.nan, readout="gene signature",
+                            column=tlab, value=q.n.mean(), lo=np.nan, hi=np.nan, bold=False, verdict="",
+                            replicated_share=q.sig_nt.sum() / q.n.sum()))
+    return pd.DataFrame(rec), tn_shift
+
+
+def text_numbers(fig, tn_shift, summary):
+    rows = []
+
+    def add(item, quantity, value):
+        rows.append(dict(item=item, quantity=quantity, value=value))
+
+    q = fig[(fig.pilot == "shallow") & (fig.readout == "sig_nt") & (fig.N == 100)].set_index("test")
+    add("Results", "a quarter of the mice: replicated among pertscan's top 100, gene signature (mean of the splits)",
+        q.loc["pertscan", "replicated_mean"])
+    add("Results", "a quarter of the mice: replicated among the E-test's (50 PCs) top 100, gene signature",
+        q.loc["E50", "replicated_mean"])
+    add("Results", "a quarter of the mice: expected by chance among 100 (100 x the true negatives' rate)",
+        q.loc["pertscan", "true_negative_pct"])
+    mice = summary.drop_duplicates("split").set_index("split")
+    for lab, m in (("held out", mice.mice_V), ("pilot, a quarter", mice.mice_P1),
+                   ("pilot, half", mice.mice_P1 + mice.mice_P2x)):
+        add("Methods", f"mice {lab}, fewest over the splits", int(m.min()))
+        add("Methods", f"mice {lab}, most over the splits", int(m.max()))
+    add("Methods", "mice in all", int(mice.mice_V.iloc[0] + mice.mice_P1.iloc[0] + mice.mice_P2x.iloc[0]))
+    add("Supplementary Table 15", "largest change of a difference with the true-negative reference, gene signature",
+        tn_shift["sig"])
+    add("Supplementary Table 15", "largest change of a difference with the true-negative reference, PC space",
+        tn_shift["pc"])
+    return pd.DataFrame(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--inputs", required=True, help="deposit root")
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--check-md5", action="store_true",
+                    help="compare every input's size and md5 with inputs.tsv first")
+    a = ap.parse_args()
+    inp = Inputs(HERE, a.inputs, check=a.check_md5)
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    d = load(inp)
+    strata = load_strata(inp)
+    check_inputs(d, strata)
+    check_splits(d, inp)
+    for name, t in analysis_tables(d, strata, N_BOOT).items():
+        t.to_csv(out / f"{name}.tsv", sep="\t", index=False, float_format="%.4g")
+    # the paper's items come from the tables as written, as the paper's did
+    A = {name: pd.read_csv(out / f"{name}.tsv", sep="\t")
+         for name in ("lists", "calibration", "bootstrap_topN", "verdicts")}
+    fig = curves(A, FIG2_TESTS)
+    ed = curves(A, ED2_TESTS).drop(columns=["ci95_lo_pct", "ci95_hi_pct", "cmp95_lo_pct", "cmp95_hi_pct"])
+    st, tn_shift = supp_table_15(A)
+    summary = pd.read_csv(inp.path(f"{SPLIT_DIR}/shi_split_summary.tsv"), sep="\t")
+    for name, t in (("fig2e", fig), ("ed_fig2e", ed), ("supp_table_15", st),
+                    ("text_numbers", text_numbers(fig, tn_shift, summary))):
+        t.to_csv(out / f"{name}.tsv", sep="\t", index=False, float_format="%.6g")
+        print(f"[summarise] {name}.tsv: {len(t)} rows")
+
+
+if __name__ == "__main__":
+    main()

@@ -12,6 +12,7 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Fig. 1d | [`pertscan_vs_etest`](pertscan_vs_etest/) |
 | Fig. 2a, 2b, 2d | [`pertscan_vs_etest`](pertscan_vs_etest/) |
 | Fig. 2c | [`call_evidence`](call_evidence/) |
+| Fig. 2e | [`heldout_pilot`](heldout_pilot/) |
 | Fig. 3b, 3c | [`sim_ladders`](sim_ladders/) |
 | Fig. 3d, 3e, 3f | [`santinha_example`](santinha_example/) |
 | Fig. 4a, 4b, 4c | [`latent_benchmark`](latent_benchmark/); the dagger of 4a: [`heldout_ablation_budget`](heldout_ablation_budget/) |
@@ -27,6 +28,7 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Extended Data Fig. 2b | [`pertscan_vs_etest`](pertscan_vs_etest/); the shared-space rows: [`etest_ablations`](etest_ablations/) |
 | Extended Data Fig. 2c | [`pc_capture`](pc_capture/) |
 | Extended Data Fig. 2d | [`pertscan_vs_etest`](pertscan_vs_etest/) |
+| Extended Data Fig. 2e | [`heldout_pilot`](heldout_pilot/) |
 | Extended Data Fig. 3a | [`santinha_example`](santinha_example/) (Santinha), [`posterior_response`](posterior_response/) (Replogle essential) |
 | Extended Data Fig. 3b, 3c | [`posterior_response`](posterior_response/) |
 | Extended Data Fig. 4a, 4b | [`latent_benchmark`](latent_benchmark/); the dagger of 4b: [`heldout_ablation_budget`](heldout_ablation_budget/) |
@@ -51,6 +53,7 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Supplementary Tables 11a, 11b | [`heldout_ablation_budget`](heldout_ablation_budget/) |
 | Supplementary Tables 12a–c, 13 | [`reconstruction_metrics`](reconstruction_metrics/); the zero-fraction row of 13: [`zero_fraction_mechanism`](zero_fraction_mechanism/) |
 | Supplementary Table 14a–c | [`confounding`](confounding/) |
+| Supplementary Table 15a–c | [`heldout_pilot`](heldout_pilot/) |
 | Supplementary Note 1 | [`pertscan_vs_etest`](pertscan_vs_etest/) (real screens), [`semisynthetic_benchmark`](semisynthetic_benchmark/) (simulations) |
 
 ## The folders
@@ -62,6 +65,7 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | `call_evidence` | independent support for each detection group: replication on a held-out guide or cell half, complex partners, growth defects |
 | `etest_ablations` | the E-test and pertscan one component at a time, and the shared-space ablation |
 | `pc_capture` | the share of each perturbation's expression shift that lies in the E-test's 50-PC space |
+| `heldout_pilot` | how many of a pilot screen's top-ranked perturbations replicate in held-out mice |
 | `sim_ladders` | gpAE and its backbones on simulated screens with planted effects of graded size and cell number |
 | `santinha_example` | the Santinha example: UMAPs, energy z-scores and pseudo-posteriors |
 | `posterior_response` | how closely the pseudo-posteriors track each cell's response |

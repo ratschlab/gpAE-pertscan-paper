@@ -17,7 +17,7 @@ This script
    `scripts/screen_files.tsv` list (size and md5),
 4. copies the label tables that ship with this repository into --out, where the analyses read them.
 
-    python scripts/fetch_data.py --out data/                      # all analyses, about 0.95 GB
+    python scripts/fetch_data.py --out data/                      # all analyses, about 1 GB
     python scripts/fetch_data.py --out data/ --only latent_benchmark rank_ratio   # what they read
     python scripts/fetch_data.py --out data/ --only screens       # the simulated screens, 5.7 GB
     python scripts/fetch_data.py --out data/ --from-dir <folder with the archives>
@@ -37,8 +37,8 @@ REPO = Path(__file__).resolve().parents[1]
 ARCHIVES = REPO / "scripts" / "deposit_archives.tsv"
 SCREEN_ARCHIVES = REPO / "scripts" / "screen_archives.tsv"
 SCREEN_FILES = REPO / "scripts" / "screen_files.tsv"
-# The Zenodo record of the deposit (https://doi.org/10.5281/zenodo.25022427).
-ZENODO_RECORD = 25022427
+# The Zenodo record of the deposit (https://doi.org/10.5281/zenodo.25381579).
+ZENODO_RECORD = 25381579
 URL = "https://zenodo.org/records/{record}/files/{name}?download=1"
 
 

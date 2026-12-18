@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpAE-pertscan-paper"
-version = "0.1.0"
+version = "0.2.0"
 description = "The code behind the gpAE and pertscan paper"
 readme = "README.md"
 license = "MIT"

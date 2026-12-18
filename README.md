@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.09.772780-b31b1b.svg)](https://doi.org/10.64898/2026.12.09.772780)
-[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25022427-1682d4.svg)](https://doi.org/10.5281/zenodo.25022427)
+[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25022426-1682d4.svg)](https://doi.org/10.5281/zenodo.25022426)
 
 **Authors**: Florian Hugi, Julius von Kügelgen, Yannik Collenberg, Antoine Argante,
 Randall J. Platt, Gunnar Rätsch and Tanmay Tanna
@@ -48,12 +48,12 @@ contrastiveVI+ and the foundation models need their own environments, which
 ## Data
 
 The five datasets are public, and [`data_prep/`](data_prep/) says where each comes from. The data
-deposit on Zenodo ([10.5281/zenodo.25022427](https://doi.org/10.5281/zenodo.25022427)) holds what the analyses read: the
+deposit on Zenodo ([10.5281/zenodo.25022426](https://doi.org/10.5281/zenodo.25022426)) holds what the analyses read: the
 per-pair scores, the intermediate tables and the larger label files. It also holds the simulated
-screens and the v0.1.0 releases of gpAE, pertscan and this repository.
+screens, the v0.1.0 releases of gpAE and pertscan and the v0.2.0 release of this repository.
 
 ```bash
-python scripts/fetch_data.py --out data/                          # all analyses, about 0.95 GB
+python scripts/fetch_data.py --out data/                          # all analyses, about 1 GB
 python scripts/fetch_data.py --out data/ --only latent_benchmark  # one analysis
 python scripts/fetch_data.py --out data/ --only screens           # the simulated screens, 5.7 GB
 ```
