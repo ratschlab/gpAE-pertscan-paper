@@ -1,10 +1,12 @@
 """Shared code of the cluster steps of the held-out pilot screens (Shi).
 
 Each cell has one role per split (make_splits.py), given by its mouse: V, held out (never used to
-rank, only to test whether a top-ranked perturbation replicates); P1, the pilot with a quarter of the
-mice; P2x, the quarter that the pilot with half of the mice adds. The shallow pilot is P1, the deep
-pilot P1 + P2x. A perturbation of the universe (the tested pairs of the master table) is evaluable
-in a split and pilot depth when it has at least 10 cells in the pilot and in the held-out part.
+rank, only to test whether a top-ranked perturbation replicates); P1a and P1b, the two halves of the
+pilot with a quarter of the mice; P2x, the quarter that the pilot with half of the mice adds. The
+pilots (depths) are eighth_a (P1a) and eighth_b (P1b), each with an eighth of the mice, shallow
+(P1a + P1b, a quarter) and deep (P1a + P1b + P2x, half). A perturbation of the universe (the tested
+pairs of the master table) is evaluable in a split and pilot when it has at least 10 cells in the
+pilot and in the held-out part.
 """
 import hashlib
 import os
@@ -29,7 +31,7 @@ K_SIG = 100           # genes in the pilot signature
 DET_MIN = 0.05        # signature genes: detected in >= 5% of the arm's or of the controls' pilot cells
 N_PERM_REP = 2000     # permutations of the held-out replication test (control reference)
 N_PERM_TNREF = 1000   # permutations with the true-negative-cell reference (larger reference, slower)
-DEPTHS = {"shallow": ("P1",), "deep": ("P1", "P2x")}
+DEPTHS = {"eighth_a": ("P1a",), "eighth_b": ("P1b",), "shallow": ("P1a", "P1b"), "deep": ("P1a", "P1b", "P2x")}
 
 T0 = time.time()
 
@@ -91,7 +93,7 @@ def load_partition(h5ad, partition, u):
 
 
 def roles(splits_dir, split, o):
-    """Role of each cell (V / P1 / P2x) in one split, from its mouse; every cell has one."""
+    """Role of each cell (V / P1a / P1b / P2x) in one split, from its mouse; every cell has one."""
     mr = pd.read_csv(os.path.join(splits_dir, MOUSE_ROLES), sep="\t", dtype=str)
     mr = mr[mr.split == split]
     r = o[STRATUM_COL].astype(str).map(dict(zip(mr.source, mr.role)))

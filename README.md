@@ -50,7 +50,7 @@ contrastiveVI+ and the foundation models need their own environments, which
 The five datasets are public, and [`data_prep/`](data_prep/) says where each comes from. The data
 deposit on Zenodo ([10.5281/zenodo.25022426](https://doi.org/10.5281/zenodo.25022426)) holds what the analyses read: the
 per-pair scores, the intermediate tables and the larger label files. It also holds the simulated
-screens, the v0.1.0 releases of gpAE and pertscan and the v0.2.0 release of this repository.
+screens, the v0.1.0 releases of gpAE and pertscan and the v0.3.0 release of this repository.
 
 ```bash
 python scripts/fetch_data.py --out data/                          # all analyses, about 1 GB

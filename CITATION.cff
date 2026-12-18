@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper given under preferred-citation."
 title: "gpAE-pertscan-paper: the code behind the gpAE and pertscan paper"
 type: software
-version: 0.2.0
+version: 0.3.0
 doi: 10.5281/zenodo.25022426
 date-released: "2026-12-18"
 license: MIT

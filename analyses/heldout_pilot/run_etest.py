@@ -18,7 +18,8 @@ true-negative perturbations, own arm excluded (_tn). The per-mouse permutation m
 go to etest_strata.npz for the mouse bootstrap of summarise.py.
 
 Writes etest_pairs.tsv, etest_strata.npz and etest_meta.json into --out, which must not hold a
-table yet; summarise.py reads them from <pairs>/etest/shi/<split>/<depth>/<005|052|151>/.
+table yet; summarise.py reads them from <pairs>/etest/shi/<split>/<depth>/<005|052|151>/
+(depth: eighth_a, eighth_b, shallow or deep).
 
     python -m analyses.heldout_pilot.run_etest --h5ad shi_005.h5ad --splits <splits dir> \\
         --split s1 --depth shallow --cell-type "005 L4-5 IT CTX Glut" \\

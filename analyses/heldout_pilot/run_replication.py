@@ -1,6 +1,7 @@
 """Gene-signature replication and pilot Wilcoxon DEGs of one split and cell type of the held-out
-pilot screens, both pilot depths (cluster). Every evaluable perturbation is scored, whichever
-ranking lists it.
+pilot screens, for the pilots given by --depths (cluster): shallow,deep (a quarter and half of the
+mice) or eighth_a,eighth_b (the two pilots with an eighth). Every evaluable perturbation is scored,
+whichever ranking lists it.
 
 Per perturbation and pilot depth (pilot = its pilot cells against the pilot controls; held out = its
 held-out cells):
@@ -23,10 +24,14 @@ replication_strata.npz for the mouse bootstrap of summarise.py.
 
 Writes replication_pairs.tsv, replication_strata.npz and replication_meta.json into --out, which
 must not hold a table yet; summarise.py reads them from
-<pairs>/replication/shi/<split>/both/<005|052|151>/.
+<pairs>/replication/shi/<split>/both/<005|052|151>/ (shallow,deep) and
+<pairs>/replication/shi/<split>/eighth_a+eighth_b/<005|052|151>/ (eighth_a,eighth_b).
 
     python -m analyses.heldout_pilot.run_replication --h5ad shi_005.h5ad --splits <splits dir> \\
         --split s1 --cell-type "005 L4-5 IT CTX Glut" --out <pairs>/replication/shi/s1/both/005
+    python -m analyses.heldout_pilot.run_replication --h5ad shi_005.h5ad --splits <splits dir> \\
+        --split s1 --cell-type "005 L4-5 IT CTX Glut" --depths eighth_a,eighth_b \\
+        --out <pairs>/replication/shi/s1/eighth_a+eighth_b/005
 """
 import argparse
 import json
@@ -44,8 +49,13 @@ def main():
     ap.add_argument("--splits", required=True, help="folder of shi_universe.tsv and shi_mouse_roles.tsv")
     ap.add_argument("--split", required=True, choices=H.SPLITS)
     ap.add_argument("--cell-type", required=True, choices=H.PARTITIONS)
+    ap.add_argument("--depths", default="shallow,deep",
+                    help="comma-separated pilots of pilot_common.DEPTHS (shallow,deep or eighth_a,eighth_b)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    depths = args.depths.split(",")
+    if not depths or any(d not in H.DEPTHS for d in depths):
+        raise SystemExit(f"--depths: {args.depths} (choose from {', '.join(H.DEPTHS)})")
     ds, split, part, out = H.DATASET, args.split, args.cell_type, args.out
     H.refuse_existing(f"{out}/replication_pairs.tsv")
     os.makedirs(out, exist_ok=True)
@@ -57,7 +67,7 @@ def main():
     val = role.eq("V").values
     strata_names, st_code = H.strata_codes(o, role)
     res, dv = [], {}
-    for depth in ("shallow", "deep"):
+    for depth in depths:
         ev = H.evaluable(u, part, o, role, depth)
         ev = ev[ev.evaluable].reset_index(drop=True)
         arms = list(ev.arm)
@@ -141,7 +151,7 @@ def main():
               f"{last.sigW_absent_frac.mean():.3f}); arms with >= 1 DEG {int((degs > 0).sum())}")
     pd.DataFrame(res).to_csv(f"{out}/replication_pairs.tsv", sep="\t", index=False, float_format="%.6g")
     np.savez_compressed(f"{out}/replication_strata.npz", strata=strata_names.astype(str), **dv)
-    meta = dict(dataset=ds, split=split, partition=part, k_signature=H.K_SIG, det_min=H.DET_MIN, n_perm=H.N_PERM_REP,
+    meta = dict(dataset=ds, split=split, partition=part, depths=depths, k_signature=H.K_SIG, det_min=H.DET_MIN, n_perm=H.N_PERM_REP,
                 n_perm_tnref=H.N_PERM_TNREF, n_min=H.N_MIN, n_strata=len(strata_names),
                 **H.provenance([args.h5ad, __file__, H.__file__] + H.split_files(args.splits)))
     json.dump(meta, open(f"{out}/replication_meta.json", "w"), indent=2, default=str)

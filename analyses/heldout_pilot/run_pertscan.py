@@ -8,7 +8,8 @@ into --out, which must not hold a table yet:
                             true negative, pertscan's z (z_l2) and q (qval_l2_sam);
   pertscan_cell_counts.tsv  pertscan's cell counts;
   pertscan_meta.json        the parameters, call numbers, package versions and input md5s.
-summarise.py reads the tables from <pairs>/pertscan/shi/<split>/<depth>/<005|052|151>/.
+summarise.py reads the tables from <pairs>/pertscan/shi/<split>/<depth>/<005|052|151>/
+(depth: eighth_a, eighth_b, shallow or deep).
 
     python -m analyses.heldout_pilot.run_pertscan --h5ad shi_005.h5ad --splits <splits dir> \\
         --split s1 --depth shallow --cell-type "005 L4-5 IT CTX Glut" \\
