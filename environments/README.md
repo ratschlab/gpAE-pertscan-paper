@@ -10,6 +10,7 @@ own, because they pin other versions of scvi-tools or torch. Each file says how 
 | [`uce.txt`](uce.txt) | pip | UCE |
 | [`transcriptformer.txt`](transcriptformer.txt) | pip (Python 3.11) | TranscriptFormer |
 | [`state.txt`](state.txt) | pip | STATE |
+| [`trade_r.yml`](trade_r.yml) | conda (R 4.4) | TRADE in the held-out pilot screens (`analyses/heldout_pilot/run_trade.R`) |
 
 The files for UCE, TranscriptFormer and STATE list the versions the runs recorded, not a full
 package list.

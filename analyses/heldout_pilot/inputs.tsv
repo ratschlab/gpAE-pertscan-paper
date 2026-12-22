@@ -1,150 +1,186 @@
-path	bytes	md5
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/005/etest_pairs.tsv	487845	295fc932c9ab7eb53e52baff25f917b0
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/005/etest_strata.npz	1618803	d5c853bfd64e448d53530d26807a0df6
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/052/etest_pairs.tsv	474323	ccda3c99dfce9ca81012dc0beca46ee4
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/052/etest_strata.npz	1579368	cfc115da0bafcc790cded04c465a1c34
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/151/etest_pairs.tsv	506566	4e05797f73b4715570d2562bff19766f
-analyses/heldout_pilot/pairs/etest/shi/s1/deep/151/etest_strata.npz	1961034	679d9d20b25018fddf9ab78580d592a9
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/005/etest_pairs.tsv	386977	ba98baf6e488a209c18357914e1208c1
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/005/etest_strata.npz	1306216	96b36d64b91cb80053c9de75df96af54
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/052/etest_pairs.tsv	345568	5d3344f2d9a7feaa03d4a8b30c841ebc
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/052/etest_strata.npz	1182525	959f2ec7bc3ccd17af4b84f42767a6c8
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/151/etest_pairs.tsv	482934	8b374212537039051e80453f7906a754
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/151/etest_strata.npz	1874570	e50cd129eb7d001bc524fd4d96e1f765
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/005/etest_pairs.tsv	400242	918352028e0410c1f7c826bc103ae6ae
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/005/etest_strata.npz	1345139	8ddff1319c74d768db100587f831812a
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/052/etest_pairs.tsv	349966	398cc1f22db5ff9b2c468760198efaef
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/052/etest_strata.npz	1190317	f5a95fe04bfd0a19a52e1302863e9af4
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/151/etest_pairs.tsv	485106	b161a4424cfacbfbc8424fb28ebb5d27
-analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/151/etest_strata.npz	1876654	0786338e8c229406acf200eae76d93b9
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/005/etest_pairs.tsv	489354	58f4e70d92b6c7fbcc44748bdb027dcd
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/005/etest_strata.npz	1609056	c08fd93bae57f3feebcf4872fb820426
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/052/etest_pairs.tsv	471575	9c76730a5d500d9ec2fe735c8c84b431
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/052/etest_strata.npz	1560258	5090cc815c0058799305760ade7961ad
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/151/etest_pairs.tsv	509466	b66a7e79a902701eb2ca8ab4f6fc9f63
-analyses/heldout_pilot/pairs/etest/shi/s1/shallow/151/etest_strata.npz	1959513	a2423f031706a23557ec8b43e7af3d7d
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/005/etest_pairs.tsv	487275	9712e7dc15916ef88d28e4ed74c883dd
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/005/etest_strata.npz	1615028	7bb35868debe1a10f1bd461096267adb
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/052/etest_pairs.tsv	473995	062a510d4c26166ef020c4bca430706b
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/052/etest_strata.npz	1564322	d065a241234eb969efa217332f73d097
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/151/etest_pairs.tsv	506608	a62b4c862c03c6b0e9d476ec993724f2
-analyses/heldout_pilot/pairs/etest/shi/s2/deep/151/etest_strata.npz	1905616	fa30dbddff137839b0a2e883aa83b6bd
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/005/etest_pairs.tsv	386021	55794d944312ddc7d95fbc03a6df0cc0
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/005/etest_strata.npz	1298159	d387fb62ae323f057054298067ca1ecc
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/052/etest_pairs.tsv	353593	9bb97ac38b98b718aab6f2917cc0d2a6
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/052/etest_strata.npz	1191063	241bece1af16302b9b4bc4a41d6d7d3a
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/151/etest_pairs.tsv	486505	6288a7f6e0f559d13ae380bd27d431fe
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/151/etest_strata.npz	1825096	5568a7d310fbb269486cc5bbd87e943c
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/005/etest_pairs.tsv	398481	b971fe7a079a2d26a63ef210fb4335de
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/005/etest_strata.npz	1338197	4768a8e00d54aa3d9c4225558e0d18b4
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/052/etest_pairs.tsv	337131	cd8782e007db78b5c9fd930bb3da65d4
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/052/etest_strata.npz	1142852	99c98ce6bd3bcd90b90029527e29826a
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/151/etest_pairs.tsv	487119	991df3d6f25d34cdcd402e025a91c27a
-analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/151/etest_strata.npz	1823603	6edc4dc8746300987705c80e232ee5ea
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/005/etest_pairs.tsv	486690	d620ee42f9680854224a067c09268ca4
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/005/etest_strata.npz	1597820	c19a71cc4b46d170d827f58d8badc029
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/052/etest_pairs.tsv	470248	47fabd75dcf022e82f076643b64bb1c5
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/052/etest_strata.npz	1539198	22aa435266e648a329808f9ec5c614d3
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/151/etest_pairs.tsv	508589	9b321de7c0c8cbaf580a5b88099d24fe
-analyses/heldout_pilot/pairs/etest/shi/s2/shallow/151/etest_strata.npz	1901019	7fc695c5f6311ed7b48b3f0a9f756188
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/005/etest_pairs.tsv	488051	e18b07f383ca7dd9e93118342a9d3ed0
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/005/etest_strata.npz	1606168	e53d8fe68ec6b7785c29ca819c2b8476
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/052/etest_pairs.tsv	473487	c057ec1353e8a99cb3e14725824b459c
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/052/etest_strata.npz	1558537	0a8f9e9bc898fcb5cfa6eb78e5658a75
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/151/etest_pairs.tsv	507496	7c0028b8f6cb706ecb3f92612e701538
-analyses/heldout_pilot/pairs/etest/shi/s3/deep/151/etest_strata.npz	1947014	eb146717fe6cda3177bc0cb41fc63da5
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/005/etest_pairs.tsv	386011	133802438d3a0fd1c6f4a5aff392fb05
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/005/etest_strata.npz	1295949	ec59a9787383f8960967b1a71526569e
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/052/etest_pairs.tsv	336255	1feb371c7f16427fa7a400e580ab527d
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/052/etest_strata.npz	1140835	1815a81911f482340a362e687ff6baf4
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/151/etest_pairs.tsv	488570	825b64e103fc673d6c99967f84f75551
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/151/etest_strata.npz	1866664	f11b222b0751f89d362e95fccdbdae91
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/005/etest_pairs.tsv	383064	76269553d78d0bace203e3827dedc40a
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/005/etest_strata.npz	1279612	e812119afb881527ba58b6c57093b66a
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/052/etest_pairs.tsv	347696	9d37b108a575792c1c7c48749f545fba
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/052/etest_strata.npz	1169484	684ddd015e0d6b91389547d3632974c7
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/151/etest_pairs.tsv	484257	d0cd3c301c9df1e09edcfd8c06c89208
-analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/151/etest_strata.npz	1855834	a5a09648b3c73ea386db8e455abc5120
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/005/etest_pairs.tsv	487090	c1f5d078ea807e07fbc55af900ce19ab
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/005/etest_strata.npz	1591768	a499c2d4128dfe955e58dd1fe79a0fef
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/052/etest_pairs.tsv	471537	b8ac838d1a5a3116c90a5353211aa665
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/052/etest_strata.npz	1539609	3766133b72d17e182339a86873b392f7
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/151/etest_pairs.tsv	511316	2a7c620317b121a4af23fac68c03608d
-analyses/heldout_pilot/pairs/etest/shi/s3/shallow/151/etest_strata.npz	1944945	2e08ab97a600d3accc4b20947d4f1e4c
-analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/005/pertscan_pairs.tsv	181798	c79fbe909435f0dac30143f2dd87c401
-analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/052/pertscan_pairs.tsv	168093	b5a0c20f9888e307cc38799303095ee2
-analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/151/pertscan_pairs.tsv	192669	c42f5d0c4c2167af37b45f040db89e24
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/005/pertscan_pairs.tsv	148321	5d371abb1e1fc36ebf0fd580ce05c4af
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/052/pertscan_pairs.tsv	126512	53069ffda73a07aa78ce2fd9b2a546c7
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/151/pertscan_pairs.tsv	189161	9fd178ba69d4c0811a9fb0c4e6426950
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/005/pertscan_pairs.tsv	153132	ea5555b55cf683b9243fc8b14d14022f
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/052/pertscan_pairs.tsv	127763	50493909f6748c5f3ae37492aba5286d
-analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/151/pertscan_pairs.tsv	189875	3df5ab08d3380f99e1f5b71c4269d06b
-analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/005/pertscan_pairs.tsv	186259	84cd3a5aad8fef5f02cbfb81a65e8a0b
-analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/052/pertscan_pairs.tsv	171326	624161012404876d0e6ae925e38306db
-analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/151/pertscan_pairs.tsv	198351	ed18872da762bd87fcd65b6f04e18b55
-analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/005/pertscan_pairs.tsv	181740	7c0372cbf61b4556072e27c7cf9cdf93
-analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/052/pertscan_pairs.tsv	167330	84467a87a4ff6842447d6c4acdb0d752
-analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/151/pertscan_pairs.tsv	192526	eae7d0a2977b78accd9a78c65fe28872
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/005/pertscan_pairs.tsv	147887	8907a02f54c89d4e3650fdbdf23e558c
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/052/pertscan_pairs.tsv	129253	f4d5c133b8e3a5e7c378a2c1b5d30ec2
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/151/pertscan_pairs.tsv	190568	6d0bd5a47262e5f8a67903a5d55686dc
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/005/pertscan_pairs.tsv	152661	6e4fee86bc2b2fc745f813aa01f297e2
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/052/pertscan_pairs.tsv	123455	53df0dafeace255e5fc62e51c3ad2a91
-analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/151/pertscan_pairs.tsv	190863	b422fe4e82949fbc65bb45b4ffffd05b
-analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/005/pertscan_pairs.tsv	185197	fffbdb629f30b201429d2da16089eac1
-analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/052/pertscan_pairs.tsv	170599	30758590109fbf65f9dc426940af9922
-analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/151/pertscan_pairs.tsv	198151	f00f5f88972c45cf6c32ebc72afc6504
-analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/005/pertscan_pairs.tsv	181856	1a5593bec3044f0c704f0b48d72b83ae
-analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/052/pertscan_pairs.tsv	167971	1d832ac64a7c83cd1fc2ad7973efd2e1
-analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/151/pertscan_pairs.tsv	192586	a0e4b63bf5d8153f6cc4a2a17dfa54a6
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/005/pertscan_pairs.tsv	148459	2c0460ea2c0212746cb0898a711f79ea
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/052/pertscan_pairs.tsv	123267	a355021920a10c09281c11e47ecbe865
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/151/pertscan_pairs.tsv	190772	4deeb4ca799bdd07e7d3c74312b30914
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/005/pertscan_pairs.tsv	146411	d8c4f0adf50942811c575e46eddc9d7d
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/052/pertscan_pairs.tsv	127307	ff3dd1fbb3776dd50e6381d2d19dcf45
-analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/151/pertscan_pairs.tsv	189659	c316890dda68fda72aef698b1a26e376
-analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/005/pertscan_pairs.tsv	185647	dee8e5abbf7650abbc38f69fc02af5c2
-analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/052/pertscan_pairs.tsv	171260	b022125fcc5b918fec75ac7f8d344b28
-analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/151/pertscan_pairs.tsv	198504	eaede46c28f94ccbe34b02562a29ab65
-analyses/heldout_pilot/pairs/replication/shi/s1/both/005/replication_pairs.tsv	837543	7e7f7454c51f27f5abb846eb329e1572
-analyses/heldout_pilot/pairs/replication/shi/s1/both/005/replication_strata.npz	1620500	bdc9372932199001f5fc9988184b5e2f
-analyses/heldout_pilot/pairs/replication/shi/s1/both/052/replication_pairs.tsv	805171	2a43cdf48cbc0b448fc8d1fe5a16d1d7
-analyses/heldout_pilot/pairs/replication/shi/s1/both/052/replication_strata.npz	1572428	d11d976b969b7f1cbcf8319bde00f8be
-analyses/heldout_pilot/pairs/replication/shi/s1/both/151/replication_pairs.tsv	870531	a205cef3fbed12136c69921cd82c07f4
-analyses/heldout_pilot/pairs/replication/shi/s1/both/151/replication_strata.npz	1965681	e3904143600bc2983a9e60383bcb71b0
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/005/replication_pairs.tsv	678002	b46ef31e97932e14efcd1534e3b0b882
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/005/replication_strata.npz	1331818	a19e5ccb9a09e8a7605b1858ad930519
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/052/replication_pairs.tsv	595401	5442097e474b32ae1082d450c6fb0e3c
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/052/replication_strata.npz	1188571	94f906baeb43d05bc0f3535f6a95de2c
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/151/replication_pairs.tsv	835855	19458d4fce210dc81daf7b04d62d433c
-analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/151/replication_strata.npz	1880008	8e01f4e3c3e163238cd81285bc415c3d
-analyses/heldout_pilot/pairs/replication/shi/s2/both/005/replication_pairs.tsv	835464	161ee0a133f2b887c2fad5a465a6d3b0
-analyses/heldout_pilot/pairs/replication/shi/s2/both/005/replication_strata.npz	1613277	3e54271aae642081c3b78b289e6fc573
-analyses/heldout_pilot/pairs/replication/shi/s2/both/052/replication_pairs.tsv	802760	0e12c9b7ab42c12b087e644f0fe15244
-analyses/heldout_pilot/pairs/replication/shi/s2/both/052/replication_strata.npz	1554903	359a00e1d87b551c99ecbd498d9bfdf2
-analyses/heldout_pilot/pairs/replication/shi/s2/both/151/replication_pairs.tsv	870298	e918a96f19fe78ad1a636fe6829bb6ca
-analyses/heldout_pilot/pairs/replication/shi/s2/both/151/replication_strata.npz	1909142	ac2a77b6790961adcc25b91f3fce3b4b
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/005/replication_pairs.tsv	676544	675b85a4c9330ef32c44d4d44fed96b1
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/005/replication_strata.npz	1324390	8010a18403c679cc4a3758e4e412ddad
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/052/replication_pairs.tsv	590813	f0f1a4c74cca0e99082daaf69c217486
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/052/replication_strata.npz	1169920	5401d1bbb1f7d393084eaaf43e6c3a3f
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/151/replication_pairs.tsv	838120	99987748825e24932c5c2804b2ff1360
-analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/151/replication_strata.npz	1829120	b776749b3a79df15a57acf16438f0650
-analyses/heldout_pilot/pairs/replication/shi/s3/both/005/replication_pairs.tsv	835893	16f5adb913fda52d321d017669d5306c
-analyses/heldout_pilot/pairs/replication/shi/s3/both/005/replication_strata.npz	1604923	b0781d63b5c0c75a966556f3e6f0ae3a
-analyses/heldout_pilot/pairs/replication/shi/s3/both/052/replication_pairs.tsv	804697	e129834261555ece282f58d99c735567
-analyses/heldout_pilot/pairs/replication/shi/s3/both/052/replication_strata.npz	1551362	8962fc650487c702edb10a43f3c5378b
-analyses/heldout_pilot/pairs/replication/shi/s3/both/151/replication_pairs.tsv	871375	7ecb9f0d3cc3b806f1aed7275d0aa824
-analyses/heldout_pilot/pairs/replication/shi/s3/both/151/replication_strata.npz	1950879	1036580aa77e15b926ae32d8755a93a3
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/005/replication_pairs.tsv	663558	a66989e1fcfe743719af4e1bd42be81d
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/005/replication_strata.npz	1292425	48e718008fa776abffe4dde7cac9eb26
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/052/replication_pairs.tsv	586435	39fefe573c3723f3e5906cadcc133aeb
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/052/replication_strata.npz	1157181	ffa111885fca55fc2a9a5e1850d6a264
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/151/replication_pairs.tsv	836750	ac47a7f259e65fdf32d94ea1c4a747f0
-analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/151/replication_strata.npz	1865156	969b7caeec824441ae96bb034f9ee071
-analyses/heldout_pilot/splits/shi_mouse_roles.tsv	5720	40caa4a6da28362e7a35f7ab07dd2007
-analyses/heldout_pilot/splits/shi_pair_cells_by_role.tsv.gz	156338	04ef828b0d36cf1972de5266f44fce3d
-analyses/heldout_pilot/splits/shi_split_summary.tsv	818	e40bdab1e1f153233829059b5bd60861
-analyses/heldout_pilot/splits/shi_split_summary_eighth.tsv	876	f733affecd75e7f241f4d0a3d162874b
-analyses/heldout_pilot/splits/shi_universe.tsv	197996	00da77a5d332c5d666109549b1794851
+path	bytes	md5	archive
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/005/etest_pairs.tsv	487845	295fc932c9ab7eb53e52baff25f917b0	
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/005/etest_strata.npz	1618803	d5c853bfd64e448d53530d26807a0df6	
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/052/etest_pairs.tsv	474323	ccda3c99dfce9ca81012dc0beca46ee4	
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/052/etest_strata.npz	1579368	cfc115da0bafcc790cded04c465a1c34	
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/151/etest_pairs.tsv	506566	4e05797f73b4715570d2562bff19766f	
+analyses/heldout_pilot/pairs/etest/shi/s1/deep/151/etest_strata.npz	1961034	679d9d20b25018fddf9ab78580d592a9	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/005/etest_pairs.tsv	386977	ba98baf6e488a209c18357914e1208c1	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/005/etest_strata.npz	1306216	96b36d64b91cb80053c9de75df96af54	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/052/etest_pairs.tsv	345568	5d3344f2d9a7feaa03d4a8b30c841ebc	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/052/etest_strata.npz	1182525	959f2ec7bc3ccd17af4b84f42767a6c8	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/151/etest_pairs.tsv	482934	8b374212537039051e80453f7906a754	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_a/151/etest_strata.npz	1874570	e50cd129eb7d001bc524fd4d96e1f765	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/005/etest_pairs.tsv	400242	918352028e0410c1f7c826bc103ae6ae	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/005/etest_strata.npz	1345139	8ddff1319c74d768db100587f831812a	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/052/etest_pairs.tsv	349966	398cc1f22db5ff9b2c468760198efaef	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/052/etest_strata.npz	1190317	f5a95fe04bfd0a19a52e1302863e9af4	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/151/etest_pairs.tsv	485106	b161a4424cfacbfbc8424fb28ebb5d27	
+analyses/heldout_pilot/pairs/etest/shi/s1/eighth_b/151/etest_strata.npz	1876654	0786338e8c229406acf200eae76d93b9	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/005/etest_pairs.tsv	489354	58f4e70d92b6c7fbcc44748bdb027dcd	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/005/etest_strata.npz	1609056	c08fd93bae57f3feebcf4872fb820426	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/052/etest_pairs.tsv	471575	9c76730a5d500d9ec2fe735c8c84b431	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/052/etest_strata.npz	1560258	5090cc815c0058799305760ade7961ad	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/151/etest_pairs.tsv	509466	b66a7e79a902701eb2ca8ab4f6fc9f63	
+analyses/heldout_pilot/pairs/etest/shi/s1/shallow/151/etest_strata.npz	1959513	a2423f031706a23557ec8b43e7af3d7d	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/005/etest_pairs.tsv	487275	9712e7dc15916ef88d28e4ed74c883dd	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/005/etest_strata.npz	1615028	7bb35868debe1a10f1bd461096267adb	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/052/etest_pairs.tsv	473995	062a510d4c26166ef020c4bca430706b	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/052/etest_strata.npz	1564322	d065a241234eb969efa217332f73d097	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/151/etest_pairs.tsv	506608	a62b4c862c03c6b0e9d476ec993724f2	
+analyses/heldout_pilot/pairs/etest/shi/s2/deep/151/etest_strata.npz	1905616	fa30dbddff137839b0a2e883aa83b6bd	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/005/etest_pairs.tsv	386021	55794d944312ddc7d95fbc03a6df0cc0	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/005/etest_strata.npz	1298159	d387fb62ae323f057054298067ca1ecc	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/052/etest_pairs.tsv	353593	9bb97ac38b98b718aab6f2917cc0d2a6	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/052/etest_strata.npz	1191063	241bece1af16302b9b4bc4a41d6d7d3a	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/151/etest_pairs.tsv	486505	6288a7f6e0f559d13ae380bd27d431fe	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_a/151/etest_strata.npz	1825096	5568a7d310fbb269486cc5bbd87e943c	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/005/etest_pairs.tsv	398481	b971fe7a079a2d26a63ef210fb4335de	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/005/etest_strata.npz	1338197	4768a8e00d54aa3d9c4225558e0d18b4	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/052/etest_pairs.tsv	337131	cd8782e007db78b5c9fd930bb3da65d4	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/052/etest_strata.npz	1142852	99c98ce6bd3bcd90b90029527e29826a	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/151/etest_pairs.tsv	487119	991df3d6f25d34cdcd402e025a91c27a	
+analyses/heldout_pilot/pairs/etest/shi/s2/eighth_b/151/etest_strata.npz	1823603	6edc4dc8746300987705c80e232ee5ea	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/005/etest_pairs.tsv	486690	d620ee42f9680854224a067c09268ca4	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/005/etest_strata.npz	1597820	c19a71cc4b46d170d827f58d8badc029	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/052/etest_pairs.tsv	470248	47fabd75dcf022e82f076643b64bb1c5	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/052/etest_strata.npz	1539198	22aa435266e648a329808f9ec5c614d3	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/151/etest_pairs.tsv	508589	9b321de7c0c8cbaf580a5b88099d24fe	
+analyses/heldout_pilot/pairs/etest/shi/s2/shallow/151/etest_strata.npz	1901019	7fc695c5f6311ed7b48b3f0a9f756188	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/005/etest_pairs.tsv	488051	e18b07f383ca7dd9e93118342a9d3ed0	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/005/etest_strata.npz	1606168	e53d8fe68ec6b7785c29ca819c2b8476	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/052/etest_pairs.tsv	473487	c057ec1353e8a99cb3e14725824b459c	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/052/etest_strata.npz	1558537	0a8f9e9bc898fcb5cfa6eb78e5658a75	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/151/etest_pairs.tsv	507496	7c0028b8f6cb706ecb3f92612e701538	
+analyses/heldout_pilot/pairs/etest/shi/s3/deep/151/etest_strata.npz	1947014	eb146717fe6cda3177bc0cb41fc63da5	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/005/etest_pairs.tsv	386011	133802438d3a0fd1c6f4a5aff392fb05	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/005/etest_strata.npz	1295949	ec59a9787383f8960967b1a71526569e	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/052/etest_pairs.tsv	336255	1feb371c7f16427fa7a400e580ab527d	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/052/etest_strata.npz	1140835	1815a81911f482340a362e687ff6baf4	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/151/etest_pairs.tsv	488570	825b64e103fc673d6c99967f84f75551	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_a/151/etest_strata.npz	1866664	f11b222b0751f89d362e95fccdbdae91	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/005/etest_pairs.tsv	383064	76269553d78d0bace203e3827dedc40a	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/005/etest_strata.npz	1279612	e812119afb881527ba58b6c57093b66a	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/052/etest_pairs.tsv	347696	9d37b108a575792c1c7c48749f545fba	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/052/etest_strata.npz	1169484	684ddd015e0d6b91389547d3632974c7	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/151/etest_pairs.tsv	484257	d0cd3c301c9df1e09edcfd8c06c89208	
+analyses/heldout_pilot/pairs/etest/shi/s3/eighth_b/151/etest_strata.npz	1855834	a5a09648b3c73ea386db8e455abc5120	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/005/etest_pairs.tsv	487090	c1f5d078ea807e07fbc55af900ce19ab	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/005/etest_strata.npz	1591768	a499c2d4128dfe955e58dd1fe79a0fef	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/052/etest_pairs.tsv	471537	b8ac838d1a5a3116c90a5353211aa665	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/052/etest_strata.npz	1539609	3766133b72d17e182339a86873b392f7	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/151/etest_pairs.tsv	511316	2a7c620317b121a4af23fac68c03608d	
+analyses/heldout_pilot/pairs/etest/shi/s3/shallow/151/etest_strata.npz	1944945	2e08ab97a600d3accc4b20947d4f1e4c	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/005/pertscan_pairs.tsv	181798	c79fbe909435f0dac30143f2dd87c401	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/052/pertscan_pairs.tsv	168093	b5a0c20f9888e307cc38799303095ee2	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/deep/151/pertscan_pairs.tsv	192669	c42f5d0c4c2167af37b45f040db89e24	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/005/pertscan_pairs.tsv	148321	5d371abb1e1fc36ebf0fd580ce05c4af	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/052/pertscan_pairs.tsv	126512	53069ffda73a07aa78ce2fd9b2a546c7	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_a/151/pertscan_pairs.tsv	189161	9fd178ba69d4c0811a9fb0c4e6426950	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/005/pertscan_pairs.tsv	153132	ea5555b55cf683b9243fc8b14d14022f	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/052/pertscan_pairs.tsv	127763	50493909f6748c5f3ae37492aba5286d	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/eighth_b/151/pertscan_pairs.tsv	189875	3df5ab08d3380f99e1f5b71c4269d06b	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/005/pertscan_pairs.tsv	186259	84cd3a5aad8fef5f02cbfb81a65e8a0b	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/052/pertscan_pairs.tsv	171326	624161012404876d0e6ae925e38306db	
+analyses/heldout_pilot/pairs/pertscan/shi/s1/shallow/151/pertscan_pairs.tsv	198351	ed18872da762bd87fcd65b6f04e18b55	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/005/pertscan_pairs.tsv	181740	7c0372cbf61b4556072e27c7cf9cdf93	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/052/pertscan_pairs.tsv	167330	84467a87a4ff6842447d6c4acdb0d752	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/deep/151/pertscan_pairs.tsv	192526	eae7d0a2977b78accd9a78c65fe28872	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/005/pertscan_pairs.tsv	147887	8907a02f54c89d4e3650fdbdf23e558c	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/052/pertscan_pairs.tsv	129253	f4d5c133b8e3a5e7c378a2c1b5d30ec2	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_a/151/pertscan_pairs.tsv	190568	6d0bd5a47262e5f8a67903a5d55686dc	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/005/pertscan_pairs.tsv	152661	6e4fee86bc2b2fc745f813aa01f297e2	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/052/pertscan_pairs.tsv	123455	53df0dafeace255e5fc62e51c3ad2a91	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/eighth_b/151/pertscan_pairs.tsv	190863	b422fe4e82949fbc65bb45b4ffffd05b	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/005/pertscan_pairs.tsv	185197	fffbdb629f30b201429d2da16089eac1	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/052/pertscan_pairs.tsv	170599	30758590109fbf65f9dc426940af9922	
+analyses/heldout_pilot/pairs/pertscan/shi/s2/shallow/151/pertscan_pairs.tsv	198151	f00f5f88972c45cf6c32ebc72afc6504	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/005/pertscan_pairs.tsv	181856	1a5593bec3044f0c704f0b48d72b83ae	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/052/pertscan_pairs.tsv	167971	1d832ac64a7c83cd1fc2ad7973efd2e1	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/deep/151/pertscan_pairs.tsv	192586	a0e4b63bf5d8153f6cc4a2a17dfa54a6	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/005/pertscan_pairs.tsv	148459	2c0460ea2c0212746cb0898a711f79ea	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/052/pertscan_pairs.tsv	123267	a355021920a10c09281c11e47ecbe865	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_a/151/pertscan_pairs.tsv	190772	4deeb4ca799bdd07e7d3c74312b30914	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/005/pertscan_pairs.tsv	146411	d8c4f0adf50942811c575e46eddc9d7d	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/052/pertscan_pairs.tsv	127307	ff3dd1fbb3776dd50e6381d2d19dcf45	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/eighth_b/151/pertscan_pairs.tsv	189659	c316890dda68fda72aef698b1a26e376	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/005/pertscan_pairs.tsv	185647	dee8e5abbf7650abbc38f69fc02af5c2	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/052/pertscan_pairs.tsv	171260	b022125fcc5b918fec75ac7f8d344b28	
+analyses/heldout_pilot/pairs/pertscan/shi/s3/shallow/151/pertscan_pairs.tsv	198504	eaede46c28f94ccbe34b02562a29ab65	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/005/replication_pairs.tsv	837543	7e7f7454c51f27f5abb846eb329e1572	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/005/replication_strata.npz	1620500	bdc9372932199001f5fc9988184b5e2f	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/052/replication_pairs.tsv	805171	2a43cdf48cbc0b448fc8d1fe5a16d1d7	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/052/replication_strata.npz	1572428	d11d976b969b7f1cbcf8319bde00f8be	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/151/replication_pairs.tsv	870531	a205cef3fbed12136c69921cd82c07f4	
+analyses/heldout_pilot/pairs/replication/shi/s1/both/151/replication_strata.npz	1965681	e3904143600bc2983a9e60383bcb71b0	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/005/replication_pairs.tsv	678002	b46ef31e97932e14efcd1534e3b0b882	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/005/replication_strata.npz	1331818	a19e5ccb9a09e8a7605b1858ad930519	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/052/replication_pairs.tsv	595401	5442097e474b32ae1082d450c6fb0e3c	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/052/replication_strata.npz	1188571	94f906baeb43d05bc0f3535f6a95de2c	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/151/replication_pairs.tsv	835855	19458d4fce210dc81daf7b04d62d433c	
+analyses/heldout_pilot/pairs/replication/shi/s1/eighth_a+eighth_b/151/replication_strata.npz	1880008	8e01f4e3c3e163238cd81285bc415c3d	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/005/replication_pairs.tsv	835464	161ee0a133f2b887c2fad5a465a6d3b0	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/005/replication_strata.npz	1613277	3e54271aae642081c3b78b289e6fc573	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/052/replication_pairs.tsv	802760	0e12c9b7ab42c12b087e644f0fe15244	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/052/replication_strata.npz	1554903	359a00e1d87b551c99ecbd498d9bfdf2	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/151/replication_pairs.tsv	870298	e918a96f19fe78ad1a636fe6829bb6ca	
+analyses/heldout_pilot/pairs/replication/shi/s2/both/151/replication_strata.npz	1909142	ac2a77b6790961adcc25b91f3fce3b4b	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/005/replication_pairs.tsv	676544	675b85a4c9330ef32c44d4d44fed96b1	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/005/replication_strata.npz	1324390	8010a18403c679cc4a3758e4e412ddad	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/052/replication_pairs.tsv	590813	f0f1a4c74cca0e99082daaf69c217486	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/052/replication_strata.npz	1169920	5401d1bbb1f7d393084eaaf43e6c3a3f	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/151/replication_pairs.tsv	838120	99987748825e24932c5c2804b2ff1360	
+analyses/heldout_pilot/pairs/replication/shi/s2/eighth_a+eighth_b/151/replication_strata.npz	1829120	b776749b3a79df15a57acf16438f0650	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/005/replication_pairs.tsv	835893	16f5adb913fda52d321d017669d5306c	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/005/replication_strata.npz	1604923	b0781d63b5c0c75a966556f3e6f0ae3a	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/052/replication_pairs.tsv	804697	e129834261555ece282f58d99c735567	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/052/replication_strata.npz	1551362	8962fc650487c702edb10a43f3c5378b	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/151/replication_pairs.tsv	871375	7ecb9f0d3cc3b806f1aed7275d0aa824	
+analyses/heldout_pilot/pairs/replication/shi/s3/both/151/replication_strata.npz	1950879	1036580aa77e15b926ae32d8755a93a3	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/005/replication_pairs.tsv	663558	a66989e1fcfe743719af4e1bd42be81d	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/005/replication_strata.npz	1292425	48e718008fa776abffe4dde7cac9eb26	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/052/replication_pairs.tsv	586435	39fefe573c3723f3e5906cadcc133aeb	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/052/replication_strata.npz	1157181	ffa111885fca55fc2a9a5e1850d6a264	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/151/replication_pairs.tsv	836750	ac47a7f259e65fdf32d94ea1c4a747f0	
+analyses/heldout_pilot/pairs/replication/shi/s3/eighth_a+eighth_b/151/replication_strata.npz	1865156	969b7caeec824441ae96bb034f9ee071	
+analyses/heldout_pilot/pairs/trade/shi/s1/deep/005/trade_pairs.tsv	671176	b7fd721f1dec7476e90812532ecca44b	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/deep/052/trade_pairs.tsv	654436	d04ea6460ae8a0ef871cf166dd5cc530	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/deep/151/trade_pairs.tsv	695071	641b5df406457ae5c69bc7248629fb68	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_a/005/trade_pairs.tsv	418553	59327a70530842fadbc5f26e32c48279	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_a/052/trade_pairs.tsv	372502	48f82330f1a8880b7582b99f8463bdd0	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_a/151/trade_pairs.tsv	543115	e3475537b58d1d3dcfc9c14f9bfc865c	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_b/005/trade_pairs.tsv	457973	024f125bb1234a8c419031b1ee478d3c	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_b/052/trade_pairs.tsv	391617	a4b36c1e4fd5a59d1f08d212a718ef08	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/eighth_b/151/trade_pairs.tsv	570177	382ab424fb788f38d38695ae94347418	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/shallow/005/trade_pairs.tsv	668596	dad93db67822ba1606d83b6af5f270b0	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/shallow/052/trade_pairs.tsv	640889	57853367e52dd170e765ffd1ecf7ea47	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s1/shallow/151/trade_pairs.tsv	702367	700cb604f92f637a8b884c8ab8ba271d	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/deep/005/trade_pairs.tsv	673060	93df1f4735b92f7267e86535168d5457	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/deep/052/trade_pairs.tsv	654923	cf040bee358c60f846287b97a0ef862a	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/deep/151/trade_pairs.tsv	694157	b41b4d91d14a812db4b9ba505e5336e6	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_a/005/trade_pairs.tsv	438520	7de1c761345d056b82713f8402153b12	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_a/052/trade_pairs.tsv	396354	d2eace50c9526056bfd6cfc8b3726a5e	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_a/151/trade_pairs.tsv	585519	cbd7fafca5038fc35a12246b83c6b9d3	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_b/005/trade_pairs.tsv	427475	231413343310321e86640eb970f4281d	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_b/052/trade_pairs.tsv	368930	fd2c15ef58969db9f96e6351bae27ba2	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/eighth_b/151/trade_pairs.tsv	560530	6f825f711de95f6010e3e680358116e8	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/shallow/005/trade_pairs.tsv	662472	c1cf42f625d572e558b8bcce93646d16	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/shallow/052/trade_pairs.tsv	640924	470a94b929877e9d56cec2a873751635	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s2/shallow/151/trade_pairs.tsv	702658	cee38743e06eefe0a40075e129748232	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/deep/005/trade_pairs.tsv	671612	816d6df2fafe9eb575afc7651c603902	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/deep/052/trade_pairs.tsv	654393	67f894ce9a8ae80c2f00f648dd800ddd	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/deep/151/trade_pairs.tsv	693948	5769372e71335a1cfa5bde722b8922d3	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_a/005/trade_pairs.tsv	433168	bf380998f31445b3bfc31631cb92eebc	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_a/052/trade_pairs.tsv	383379	f12635b9f17b4c21aa71362f2f4df871	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_a/151/trade_pairs.tsv	575575	358373de30c8e27f1cd2580aaa3c2997	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_b/005/trade_pairs.tsv	440017	e3b2d3ef81a9325ce4f868a3bb01e97e	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_b/052/trade_pairs.tsv	404855	e635c2e7d32efd7298c7b36aeae6a6b6	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/eighth_b/151/trade_pairs.tsv	574295	9b5c622d3d8e132c84b3bbc2354b492a	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/shallow/005/trade_pairs.tsv	670239	02255a466c054af124cd1b7f5e52dbed	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/shallow/052/trade_pairs.tsv	647530	4f987553aef7ac5de7cb7e70d1fdc3fc	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/pairs/trade/shi/s3/shallow/151/trade_pairs.tsv	702620	02ee5c8ec7b0e1e1fa87cb4e0c084338	analyses-heldout_pilot_trade.tar.gz
+analyses/heldout_pilot/splits/shi_mouse_roles.tsv	5720	40caa4a6da28362e7a35f7ab07dd2007	
+analyses/heldout_pilot/splits/shi_pair_cells_by_role.tsv.gz	156338	04ef828b0d36cf1972de5266f44fce3d	
+analyses/heldout_pilot/splits/shi_split_summary.tsv	818	e40bdab1e1f153233829059b5bd60861	
+analyses/heldout_pilot/splits/shi_split_summary_eighth.tsv	876	f733affecd75e7f241f4d0a3d162874b	
+analyses/heldout_pilot/splits/shi_universe.tsv	197996	00da77a5d332c5d666109549b1794851	

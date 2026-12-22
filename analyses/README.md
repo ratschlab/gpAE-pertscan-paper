@@ -53,7 +53,7 @@ the numbers of its figure panels and tables from the data deposit (see the top-l
 | Supplementary Tables 11a, 11b | [`heldout_ablation_budget`](heldout_ablation_budget/) |
 | Supplementary Tables 12a–c, 13 | [`reconstruction_metrics`](reconstruction_metrics/); the zero-fraction row of 13: [`zero_fraction_mechanism`](zero_fraction_mechanism/) |
 | Supplementary Table 14a–c | [`confounding`](confounding/) |
-| Supplementary Table 15a–d | [`heldout_pilot`](heldout_pilot/) |
+| Supplementary Table 15a–e | [`heldout_pilot`](heldout_pilot/) |
 | Supplementary Note 1 | [`pertscan_vs_etest`](pertscan_vs_etest/) (real screens), [`semisynthetic_benchmark`](semisynthetic_benchmark/) (simulations) |
 
 ## The folders

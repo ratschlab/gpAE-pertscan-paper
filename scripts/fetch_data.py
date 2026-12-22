@@ -4,7 +4,9 @@ The deposit holds what is too large for this repository. These are the per-pair 
 intermediate tables each analysis reads, the larger label files and the simulated screens.
 
 - The first three are split into archives, one per analysis folder with files of its own, plus
-  `scores` and `labels`. `scripts/deposit_archives.tsv` lists them with their md5.
+  `scores` and `labels`. `scripts/deposit_archives.tsv` lists them with their md5. A file whose row
+  in inputs.tsv names an archive (column `archive`) is in that archive, added in a later version of
+  the deposit (`analyses-heldout_pilot_trade.tar.gz`, the TRADE tables of the held-out pilots).
 - Each simulated screen is an archive of its own (`scripts/screen_archives.tsv`, with its files in
   `scripts/screen_files.tsv`). Only a rebuild of their scores needs them, so they are fetched only
   with `--only screens`.
@@ -74,8 +76,11 @@ def selected_files(inputs, only):
     return files
 
 
-def archive_of(path):
-    """The deposit archive that holds a deposit path."""
+def archive_of(path, row=None):
+    """The deposit archive that holds a deposit path: the one its inputs.tsv row names, if any, else
+    the archive of its analysis folder (or of scores, labels)."""
+    if row is not None and row.get("archive"):
+        return row["archive"]
     parts = path.split("/")
     return f"analyses-{parts[1]}.tar.gz" if parts[0] == "analyses" else f"{parts[0]}.tar.gz"
 
@@ -112,7 +117,7 @@ def main():
     if not only or only - {"screens"}:
         files = selected_files(inputs, only - {"screens"})
         # the label tables that ship with this repository are copied, not downloaded
-        needed = {archive_of(path) for path in files if not (REPO / path).is_file()}
+        needed = {archive_of(path, r) for path, r in files.items() if not (REPO / path).is_file()}
         rows = [r for r in read_tsv(ARCHIVES) if r["archive"] in needed]
         missing = sorted(needed - {r["archive"] for r in rows})
         if missing:

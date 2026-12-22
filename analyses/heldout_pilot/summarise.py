@@ -3,34 +3,42 @@ screens in Shi.
 
 Each of three splits holds out half of the mice (V) and runs pilots on part of the other half
 (make_splits.py): an eighth of the mice (P1a, depth "eighth_a", and P1b, "eighth_b", so two pilots
-per split), a quarter (P1a + P1b, "shallow") or half (P1a + P1b + P2x, "deep"). Four rankings order
+per split), a quarter (P1a + P1b, "shallow") or half (P1a + P1b + P2x, "deep"). Six rankings order
 a pilot's evaluable perturbations (>= 10 pilot and >= 10 held-out cells): pertscan (q, then -z), the
-E-test on 50 or 100 PCs (q, then p, then -edist_z) and the pilot's Wilcoxon DEG count (-count, then
-the smallest gene p). The held-out cells of every evaluable perturbation are tested once per readout,
-whichever ranking lists it (run_replication.py, run_etest.py): on the pilot's gene signature (sig)
-and along the pilot's mean shift in the E-test's 50- or 100-PC space (pc50, pc100), against the
-held-out controls (_nt) or the held-out cells of the true-negative perturbations (_tn). A
-perturbation replicates when that one-sided permutation test (labels shuffled within mouse) gives
+E-test on 50 or 100 PCs (q, then p, then -edist_z), the pilot's Wilcoxon DEG count (-count, then
+the smallest gene p) and TRADE's transcriptome-wide impact (run_trade.R), by the impact's z-score
+(-z, then -impact; "TRADE") or by the impact (-impact, then -z; "TRADE_TI"). z is the impact over
+its jackknife standard error and is missing with fewer than three pilot mice or a standard error of
+0; those perturbations are ranked last. The held-out cells of every evaluable perturbation are tested
+once per readout, whichever ranking lists it (run_replication.py, run_etest.py): on the pilot's gene
+signature (sig) and along the pilot's mean shift in the E-test's 50- or 100-PC space (pc50, pc100),
+against the held-out controls (_nt) or the held-out cells of the true-negative perturbations (_tn).
+A perturbation replicates when that one-sided permutation test (labels shuffled within mouse) gives
 p < 0.05.
 
 The lists of each ranking are its top N targeting perturbations (N = 10 ... 500), its own calls
-(q < 0.05, or at least one DEG), the targeting perturbations it ranks above its k-th true negative
-(k = 1 ... 11) and those within a target-decoy FDR of 10% or 20% (true negatives as decoys).
+(q < 0.05, or at least one DEG; for TRADE, BH q < 0.05 of the one-sided p of z over the pilot's
+perturbations of a cell type, p = 1 where z is missing), the targeting perturbations it ranks
+above its k-th true negative (k = 1 ... 11) and those within a target-decoy FDR of 10% or 20% (true
+negatives as decoys).
 Replicated perturbations are counted per list and pilot and averaged over the pilots of a size
 (six with an eighth of the mice, three with a quarter or half). Uncertainty comes from one two-level
 bootstrap (2,000 draws) shared by all pilots, which resamples the target genes (a gene's
 perturbations in the three cell types together, lists recomputed) and the held-out mice (Poisson
 weights on the per-mouse moments of the permutation test, through its normal approximation).
 pertscan is ahead of another ranking at a given N when the 95% interval of the difference excludes
-0 in its favor on the gene signature and on the PC readout. With an eighth of the mice, each
+0 in its favor on the gene signature and on the PC readout. The differences against TRADE add the
+pilots' draws exactly (float64, a bound within 1e-9 of 0 is 0); the others add float32 quotients,
+which can move a bound of exactly 0 by about 2e-6. With an eighth of the mice, each
 interval is also given widened by the variation between the two pilots of a split (*_wide,
 verdict_with_pilot_variance). The reference is the held-out controls unless the true negatives
 replicate more often than 10% against them (rule 1), and it is the controls at every pilot size.
 A pilot's follow-ups are the number of its top-ranked targeting perturbations needed to obtain 50
 or 100 replicated ones (L_50, L_100).
 
-Reads only the files listed in inputs.tsv (the per-pair tables of run_pertscan.py, run_etest.py and
-run_replication.py with the per-mouse moments, and the split files) and writes into --out-dir:
+Reads only the files listed in inputs.tsv (the per-pair tables of run_pertscan.py, run_etest.py,
+run_replication.py and run_trade.R, the per-mouse moments and the split files) and writes into
+--out-dir:
   lists.tsv, calibration.tsv, rule1_reference.tsv, bootstrap_topN.tsv, verdicts.tsv, follow_ups.tsv
       the analysis tables (4 significant digits). Tables per pilot give its depth (eighth_a,
       eighth_b, shallow, deep), tables per pilot size the size (eighth, shallow, deep);
@@ -51,6 +59,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
+from statsmodels.stats.multitest import multipletests
 
 from analyses.common.deposit import Inputs
 from analyses.heldout_pilot.pilot_common import DEPTHS as ROLES_OF      # pilot depth -> its roles
@@ -75,9 +84,13 @@ RANK = {  # test -> (columns, ascending)
     "E50": (["q_50", "p_50", "edist_z_50"], [True, True, False]),
     "E100": (["q_100", "p_100", "edist_z_100"], [True, True, False]),
     "DEG": (["pilot_deg_n", "pilot_deg_minp"], [False, True]),
+    "TRADE": (["trade_z", "trade_ti"], [False, False]),
+    "TRADE_TI": (["trade_ti", "trade_z"], [False, False]),
 }
 OWN = {"pertscan": lambda g: g.ps_q < .05, "E50": lambda g: g.q_50 < .05, "E100": lambda g: g.q_100 < .05,
-       "DEG": lambda g: g.pilot_deg_n >= 1}
+       "DEG": lambda g: g.pilot_deg_n >= 1, "TRADE": lambda g: g.trade_q < .05, "TRADE_TI": lambda g: g.trade_q < .05}
+TRADE = ("TRADE", "TRADE_TI")      # rank values missing by design (no z); differences from exact sums
+COMPARATORS = ("E50", "E100", "DEG", "TRADE_TI", "TRADE")       # pertscan minus each
 READ = {"sig_nt": "rep_sig_p", "sig_tn": "rep_sig_tn_p", "pc50_nt": "rep_pc50_nt_p", "pc50_tn": "rep_pc50_tn_p",
         "pc100_nt": "rep_pc100_nt_p", "pc100_tn": "rep_pc100_tn_p", "sigW_nt": "rep_sigW_p", "all_nt": "rep_all_p",
         "pc50kt_nt": "rep_pc50_kt_nt_p", "pc100kt_nt": "rep_pc100_kt_nt_p"}
@@ -94,12 +107,15 @@ PILOTS = {size: [(s, p) for s in SPLITS for p in pilots] for size, pilots in SIZ
 # the paper's items
 FIG_READOUTS = [("sig_nt", "gene signature"), ("pc50_nt", "PC space")]
 FIG2_TESTS = [("E50", "E-test"), ("pertscan", "pertscan")]      # Fig. 2e calls the 50-PC E-test "E-test"
-ED2_TESTS = [("DEG", "DEG count"), ("E100", "E-test, 100 PCs"), ("E50", "E-test, 50 PCs"), ("pertscan", "pertscan")]
+ED2_TESTS = [("TRADE", "TRADE, z-score"), ("TRADE_TI", "TRADE, impact"), ("DEG", "DEG count"),
+             ("E100", "E-test, 100 PCs"), ("E50", "E-test, 50 PCs"), ("pertscan", "pertscan")]
 ST_SETTINGS = [("shi", "eighth", "Shi, an eighth of the mice"), ("shi", "shallow", "Shi, a quarter of the mice"),
                ("shi", "deep", "Shi, half of the mice")]
 ST_COMPS = [("E50", "E-test, 50 PCs"), ("E100", "E-test, 100 PCs"), ("DEG", "DEG count")]
 ST_RANKINGS = [("pertscan", "pertscan"), ("E50", "E-test, 50 PCs"), ("E100", "E-test, 100 PCs"), ("DEG", "DEG count")]
 ST_READOUTS = ["sig_nt", "pc50_nt", "pc100_nt"]
+ST_TRADE = [("TRADE_TI", "TRADE, impact"), ("TRADE", "TRADE, z-score")]
+N_TRADE = [50, 100, 200, 300, 400, 500]       # part e
 
 
 # ------------------------------------------------------------------------------------------- inputs
@@ -137,10 +153,36 @@ def load(inp):
     if set(d.depth) - set(SIZE_OF):
         raise SystemExit(f"unknown pilot depths {sorted(set(d.depth) - set(SIZE_OF))}")
     d["tn"] = d["tn"].astype(str).eq("True")
+    tr = load_trade(inp, key)
+    kd, kt = set(map(tuple, d[key].values)), set(map(tuple, tr[key].values))
+    if kd != kt:
+        raise SystemExit(f"{len(kd - kt)} pairs without a TRADE row, {len(kt - kd)} TRADE rows of other pairs")
+    d = d.merge(tr, on=key, how="left", validate="one_to_one", suffixes=("", "_tr"))     # keeps the order
+    for c in ("tn", "n_pilot", "n_val"):
+        if (d[c] != d[c + "_tr"]).any():
+            raise SystemExit(f"{c} differs between the pertscan and the TRADE tables")
+    d = d.drop(columns=[c + "_tr" for c in ("tn", "n_pilot", "n_val")])
     for r, col in READ.items():
         d[r] = d[col] < ALPHA
     d["nodeg"] = d.pilot_deg_n == 0
     return d
+
+
+def load_trade(inp, key):
+    """TRADE per pair (run_trade.R, merge_trade.py): the transcriptome-wide impact (trade_ti), its z-score over the
+    jackknife standard error (trade_z), the one-sided p of z (trade_p) and the BH q of p over the pilot's pairs of a
+    cell type (trade_q, with p = 1 where z is missing)."""
+    t = cat(inp.glob(f"{PAIRS}/trade/*/*/*/*/trade_pairs.tsv"))
+    if t.duplicated(key).any():
+        raise SystemExit("duplicate pairs in trade")
+    t = t.rename(columns={"ti": "trade_ti", "z": "trade_z", "p": "trade_p", "status": "trade_status",
+                          "status_jk": "trade_status_jk"})
+    t["tn"] = t["tn"].astype(str).str.upper().eq("TRUE")
+    t["trade_q"] = np.nan
+    for _, g in t.groupby(["split", "depth", "partition"]):
+        t.loc[g.index, "trade_q"] = multipletests(g.trade_p.fillna(1.0).values, method="fdr_bh")[1]
+    return t[key + ["tn", "n_pilot", "n_val", "trade_ti", "trade_z", "trade_p", "trade_q", "trade_status",
+                    "trade_status_jk"]]
 
 
 def load_strata(inp):
@@ -186,8 +228,10 @@ def check_inputs(d, strata):
         for (split, depth), gg in g.groupby(["split", "depth"]):
             for t in tests_in(d):
                 miss = int(gg[RANK[t][0][0]].isna().sum())
-                if miss:
+                if miss and t not in TRADE:
                     issues.append(f"{ds} {split} {depth}: {miss} pairs without a {t} rank value")
+            if gg.trade_ti.isna().any() or (gg.trade_status != "ok").any():
+                issues.append(f"{ds} {split} {depth}: TRADE did not fit every pair")
             for r in BOOT_READ:
                 S = strata.get((ds, split, depth, r), {})
                 gt = gg[~gg.tn]   # the bootstrap uses targeting pairs only
@@ -198,6 +242,7 @@ def check_inputs(d, strata):
         miss = int(d[col].isna().sum())
         if miss:
             (issues if r in BOOT_READ else notes).append(f"readout {r}: {miss} pairs with NaN p (counted as not replicated)")
+    notes.append(f"TRADE: {int(d.trade_z.isna().sum())} pairs without a z-score (ranked last by the z-score)")
     for m in notes:
         print("NOTE:", m)
     if issues:
@@ -339,6 +384,23 @@ def size_means(res, size, tests, n_boot):
     return draws, point, napprox
 
 
+def exact_sums(res, size, tests):
+    """The pilots' draws and exact counts summed exactly (float64; the draws are integers)."""
+    sums, counts = {}, {}
+    for t in tests:
+        for n in N_GRID:
+            for r in BOOT_READ:
+                sums[(t, n, r)] = np.sum([res[(s, depth, t, n, r)][0].astype(np.float64) for s, depth in PILOTS[size]],
+                                         axis=0)
+                counts[(t, n, r)] = int(sum(res[(s, depth, t, n, r)][1] for s, depth in PILOTS[size]))
+    return sums, counts
+
+
+def snap(x):
+    """Exact bounds are multiples of 0.025 / k (k <= 6 pilots), so anything within 1e-9 of 0 is 0."""
+    return 0.0 if abs(x) < 1e-9 else float(x)
+
+
 def between_pilots(res, c, n, r):
     """With an eighth of the mice: the variance of one pilot's difference pertscan - c, from the two pilots
     of each split (mean over the splits of (X_a - X_b)^2 / 2, exact counts)."""
@@ -412,7 +474,7 @@ def analysis_tables(d, strata, n_boot):
     for k in pilots:
         g = group[k]
         chance = chance_of[(k[0], SIZE_OF[k[2]])]
-        tests_g = [t for t in tests if g[RANK[t][0][0]].notna().all()]
+        tests_g = [t for t in tests if t in TRADE or g[RANK[t][0][0]].notna().all()]
         for (setting, t), sel in lists_for(g, tests_g).items():
             rows.append(dict(dataset=k[0], split=k[1], depth=k[2], setting=setting, test=t, **summarize(sel, chance)))
     R = pd.DataFrame(rows)
@@ -420,22 +482,31 @@ def analysis_tables(d, strata, n_boot):
     brow, vrow = [], []
     for size in SIZES:
         draws, point, napprox = size_means(res, size, tests, n_boot)
+        sums, counts = exact_sums(res, size, tests)
+        k = len(PILOTS[size])
         ref = ref_of[("shi", size)]
         for (t, n, r), v in draws.items():
             lo, hi = np.percentile(v, [2.5, 97.5])
             brow.append(dict(dataset="shi", depth=size, N=n, readout=r, test=t, estimate=point[(t, n, r)],
                              normal_approx=napprox[(t, n, r)], lo=lo, hi=hi))
         for n in N_GRID:
-            for c in ("E50", "E100", "DEG"):
+            for c in [c for c in COMPARATORS if c in tests]:
                 res_ = {}
                 for r in BOOT_READ:
-                    lo, hi = np.percentile(draws[("pertscan", n, r)] - draws[(c, n, r)], [2.5, 97.5])
-                    e = point[("pertscan", n, r)] - point[(c, n, r)]
+                    if c in TRADE:       # exact sums of the pilots' draws
+                        lo, hi = np.percentile(sums[("pertscan", n, r)] / k - sums[(c, n, r)] / k, [2.5, 97.5])
+                        e = (counts[("pertscan", n, r)] - counts[(c, n, r)]) / k
+                        e, lo, hi = snap(e), snap(lo), snap(hi)
+                    else:
+                        lo, hi = np.percentile(draws[("pertscan", n, r)] - draws[(c, n, r)], [2.5, 97.5])
+                        e = point[("pertscan", n, r)] - point[(c, n, r)]
                     wide = (np.nan, np.nan)
                     if size == "eighth":
                         # the between-pilot term added in quadrature to each end's distance from the estimate
                         add = Z975 ** 2 * between_pilots(res, c, n, r) / len(PILOTS[size])
                         wide = (e - np.sqrt((e - lo) ** 2 + add), e + np.sqrt((hi - e) ** 2 + add))
+                        if c in TRADE:
+                            wide = (snap(wide[0]), snap(wide[1]))
                     res_[r] = (e, lo, hi, *wide)
                 pc = f"pc{50 if c != 'E100' else 100}_{ref}"
                 sg = f"sig_{ref}"
@@ -571,19 +642,23 @@ def supp_table_15(A):
     the verdict (control reference); (b) replicated perturbations among each ranking's top N on the three
     readouts, and the expected number (N x the true negatives' rate); (c) each ranking's calls in the pilot
     and the share of them that replicated on the gene signature; (d) the follow-ups needed to obtain 50 or
-    100 replicated perturbations (gene signature / PC space, 50 PCs). Means over the pilots of a size.
-    Also returns the numbers its caption states."""
-    v = A["verdicts"]
-    v = v[(v.reference == "nt") & v.N.isin(N_MAIN)]
+    100 replicated perturbations (gene signature / PC space, 50 PCs), with TRADE's two rankings as the last
+    columns; (e) TRADE's impact and z-score rankings at
+    N = 50 ... 500: their replicated perturbations among the top N (column replicated) and pertscan minus each, with
+    the 95% intervals and the verdict. Means over the pilots of a size. Also returns the numbers its caption
+    states."""
+    v_all = A["verdicts"][A["verdicts"].reference == "nt"]
+    v = v_all[v_all.N.isin(N_MAIN)]
     cal = A["calibration"]
     cal = cal[cal.arms == "true negative"]
     lists = A["lists"]
     own = lists[lists.setting == "own calls"]
-    b = lists[lists.setting.isin([f"N={n}" for n in N_MAIN])].copy()
-    b["N"] = b.setting.str[2:].astype(int)
+    b_all = lists[lists.setting.str.startswith("N=")].copy()
+    b_all["N"] = b_all.setting.str[2:].astype(int)
+    b = b_all[b_all.N.isin(N_MAIN)]
     fu = A["follow_ups"]
     rec = []
-    cap = {"tn_shift_sig": 0.0, "tn_shift_pc": 0.0, "wide_lo_min": np.inf}
+    cap = {"tn_shift_sig": 0.0, "tn_shift_pc": 0.0, "wide_lo_min": np.inf, "trade_wide_lo_min": np.inf}
     for ds, size, lab in ST_SETTINGS:
         pil = list(SIZES[size])
         for n in N_MAIN:
@@ -626,7 +701,7 @@ def supp_table_15(A):
                             replicated_share=q.sig_nt.sum() / q.n.sum()))
         k = fu[(fu.dataset == ds) & fu.depth.isin(pil)]
         for L in L_GRID:
-            for te, tlab in ST_RANKINGS:
+            for te, tlab in ST_RANKINGS + ST_TRADE:
                 for rd in ("sig_nt", "pc50_nt"):
                     q = k[(k.test == te) & (k.readout == rd)]
                     assert len(q) == len(PILOTS[size]) and q[f"L_{L}"].notna().all(), (size, te, rd, L)
@@ -635,6 +710,30 @@ def supp_table_15(A):
         for rd in ("sig_nt", "pc50_nt"):     # pilots in which pertscan needed fewer follow-ups than the E-test
             x = k[k.readout == rd].pivot_table(index=["split", "depth"], columns="test", values="L_100")
             cap[f"fewer_{size}_{rd}"] = (int((x.pertscan < x.E50).sum()), len(x))
+    for ds, size, lab in ST_SETTINGS:                      # (e) TRADE
+        pil = list(SIZES[size])
+        for n in N_TRADE:
+            for rd, col, rlab in (("sig", "sig_nt", "gene signature"), ("pc", "pc50_nt", "PC space, 50 PCs")):
+                for comp, clab in ST_TRADE:
+                    r = v_all[(v_all.dataset == ds) & (v_all.depth == size) & (v_all.N == n)
+                              & (v_all.comparator == comp)]
+                    assert len(r) == 1, (ds, size, n, comp)
+                    r = r.iloc[0]
+                    assert r.pc_readout == "pc50_nt", (comp, r.pc_readout)
+                    ahead = (r.sig_lo > 0) and (r.pc_lo > 0) and (r.pc_diff > 0)
+                    assert (r.verdict == "pertscan ahead") == ahead, (ds, size, n, comp, r.verdict)
+                    q = b_all[(b_all.dataset == ds) & b_all.depth.isin(pil) & (b_all.N == n) & (b_all.test == comp)]
+                    assert len(q) == len(PILOTS[size]) and (q.n == n).all(), (ds, size, n, comp)
+                    if size == "eighth":
+                        cap["trade_wide_lo_min"] = min(cap["trade_wide_lo_min"], r[f"{rd}_lo_wide"])
+                    lo, hi = r[f"{rd}_lo"], r[f"{rd}_hi"]
+                    rec.append(dict(part="e", dataset=ds, pilot=size, setting=lab, N=n, readout=rlab, column=clab,
+                                    value=r[f"{rd}_diff"], lo=lo, hi=hi, bold=lo > 0 or hi < 0, verdict=r.verdict,
+                                    replicated=q[col].mean()))
+            for comp, clab in ST_TRADE:
+                w = v_all[(v_all.dataset == ds) & (v_all.depth == size) & v_all.N.isin(N_TRADE)
+                          & (v_all.comparator == comp)].set_index("N").loc[N_TRADE]
+                cap[f"trade_verdicts_{size}_{comp}"] = " / ".join(w.verdict)
     return pd.DataFrame(rec), cap
 
 
@@ -664,6 +763,12 @@ def text_numbers(fig, med, st, cap, mice):
             "pertscan (mean of the pilots)", ps)
         add("Results, Discussion", f"{lab} of the mice: the same for the E-test (50 PCs)", et)
         add("Discussion", f"{lab} of the mice: ratio pertscan / E-test (50 PCs) of these follow-ups", ps / et)
+    for col, clab in (("DEG count", "the DEG count"), ("TRADE, impact", "TRADE's impact")):
+        add("Results", f"an eighth of the mice: follow-ups to obtain 100 replicated, gene signature, {clab} (mean of the "
+            "pilots)", d[("eighth", col)])
+    n100 = st[(st.part == "b") & (st.pilot == "eighth") & (st.N == 100) & (st.readout == "sig_nt")]
+    add("Results", "an eighth of the mice: replicated among the DEG count's top 100, gene signature (mean of the pilots)",
+        n100.set_index("column").value["DEG count"])
     for size, lab in (("held out", "held out"), ("eighth", "pilot, an eighth"), ("shallow", "pilot, a quarter"),
                       ("deep", "pilot, half"), ("all", "in all")):
         add("Methods", f"mice {lab} (fewest-most over the splits and pilots)", mice[size])
@@ -678,6 +783,18 @@ def text_numbers(fig, med, st, cap, mice):
             k, n = cap[f"fewer_{size}_{rd}"]
             add("Supplementary Table 15", f"{lab} of the mice: pilots in which pertscan needed fewer follow-ups than "
                 f"the E-test (50 PCs) to obtain 100 replicated, {rlab}", f"{k} of {n}")
+    e = st[(st.part == "e") & (st.pilot == "eighth") & (st.N == 100) & (st.readout == "gene signature")]
+    e = e.set_index("column").replicated
+    add("Results", "an eighth of the mice: replicated among TRADE's top 100 by the impact, gene signature (mean of "
+        "the pilots)", e["TRADE, impact"])
+    add("Results", "an eighth of the mice: replicated among TRADE's top 100 by the z-score, gene signature",
+        e["TRADE, z-score"])
+    add("Supplementary Table 15", "(e) an eighth of the mice: lowest lower end of the intervals against TRADE widened "
+        "by the variation between the pilots (N = 50 ... 500; both readouts)", cap["trade_wide_lo_min"])
+    for size, lab in (("eighth", "an eighth"), ("shallow", "a quarter"), ("deep", "half")):
+        for comp, clab in (("TRADE_TI", "impact"), ("TRADE", "z-score")):
+            add("Results, Supplementary Table 15", f"(e) {lab} of the mice: verdict against TRADE's {clab} ranking at "
+                f"N = {', '.join(map(str, N_TRADE))}", cap[f"trade_verdicts_{size}_{comp}"])
     return pd.DataFrame(rows)
 
 

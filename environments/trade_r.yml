@@ -1,0 +1,21 @@
+# R for TRADE in the held-out pilot screens (analyses/heldout_pilot/run_trade.R).
+#
+#     conda env create -f environments/trade_r.yml
+#     conda activate gpae-pertscan-paper-trade
+#     curl -Ls https://api.github.com/repos/ajaynadig/TRADEtools/tarball/3432d108c4 -o TRADEtools-3432d108c4.tar.gz
+#     R CMD INSTALL --no-test-load TRADEtools-3432d108c4.tar.gz
+#
+# The versions of the paper's run: R 4.4.3, DESeq2 1.46.0, ashr 2.2.63, rhdf5 2.50.0 and TRADEtools 0.99.0 at
+# commit 3432d108c4 of its GitHub repository. mashr, doBy and ggplot2 are TRADEtools' dependencies.
+name: gpae-pertscan-paper-trade
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.4.3
+  - bioconductor-deseq2=1.46.0
+  - bioconductor-rhdf5=2.50.0
+  - r-ashr=2.2_63
+  - r-mashr
+  - r-doby
+  - r-ggplot2
+  - r-data.table
+  - r-jsonlite

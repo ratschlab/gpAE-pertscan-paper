@@ -13,7 +13,8 @@ objects from the shards and lists of their cells and genes (extract_lists.py wri
 Each object holds the listed cells over the listed genes, with every shard obs column and the
 list's var columns. X is log1p CP10K over these genes (float32 CSR) by --x-convention (default
 f32_div_log1p64, the convention of the redraw; X may differ from the published objects' by 1
-float32 ulp); layers['counts'] (model input only) holds int32 counts. umi_rank_z is gpae's
+float32 ulp); layers['counts'] holds int32 counts in the model input and, with --label-counts, in
+the label input (TRADE in analyses/heldout_pilot reads them; about 50 GB more). umi_rank_z is gpae's
 add_umi_rank_z over the model input's cells by gene_target; --umi-rank-z picks the recomputed
 values, the list's, or 'auto' (default: the recomputed values, or the list's if they differ).
 
@@ -228,6 +229,8 @@ def main(argv=None):
     ap.add_argument("--umi-rank-z", choices=["auto", "recompute", "list"], default="auto")
     ap.add_argument("--x-convention", choices=X_CONVENTIONS, default="f32_div_log1p64")
     ap.add_argument("--block-rows", type=int, default=20_000, help="shard rows per read")
+    ap.add_argument("--label-counts", action="store_true",
+                    help="also write the counts layer into the label input (for analyses/heldout_pilot's TRADE)")
     a = ap.parse_args(argv)
     out_dir = Path(a.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -368,6 +371,10 @@ def main(argv=None):
                 obs["train_split"] = pd.Categorical(t["train_split"].to_numpy())
             C = sp.csr_matrix((data, indices, indptr), shape=(len(pos), len(gl)))
             A = ad.AnnData(X=X, obs=categorise(obs, cat_cols), var=var, layers={"counts": C})
+        elif a.label_counts:
+            C = sp.csr_matrix((data, indices, indptr), shape=(len(pos), len(gl)))
+            A = ad.AnnData(X=X, obs=categorise(obs, cat_cols), var=var, layers={"counts": C})
+            rep["counts_layer"] = True
         else:
             A = ad.AnnData(X=X, obs=categorise(obs, cat_cols), var=var)
         for c in A.obs.columns:

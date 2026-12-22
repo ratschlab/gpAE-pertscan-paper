@@ -29,6 +29,10 @@ OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 \
     python -m data_prep.shi.02_redraw_own_target --input <out>/shi_model_input_before_redraw.h5ad
 ```
 
+TRADE in the held-out pilot screens ([`analyses/heldout_pilot`](../analyses/heldout_pilot/)) needs the
+label input's raw counts. Add `--label-counts` to step 01, and the label input also holds them
+(`layers['counts']`, about 50 GB more).
+
 ## Santinha
 
 Source: Santinha et al., Nature 622, 367-375 (2023), GEO GSE236519, as scPerturb's copy
